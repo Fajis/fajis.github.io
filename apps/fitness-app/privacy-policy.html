@@ -347,7 +347,7 @@
         <div class="app-tag">com.fajis.fitnessapp</div>
       </div>
     </div>
-    <div class="meta">EFFECTIVE 2 DEC 2026<br>VERSION 1.8</div>
+    <div class="meta">EFFECTIVE 5 DEC 2026<br>VERSION 1.9</div>
   </div>
 
   <div class="eyebrow">Legal · Data handling</div>
@@ -408,7 +408,7 @@
         <tr><td>Progress photos (optional)</td><td>Photos you take with the camera or pick from your gallery to track progress</td><td class="where">On device</td></tr>
         <tr><td>Meal photos (optional)</td><td>A photo you take or pick to estimate a meal's calories and nutrients; the photo itself is not saved by Stay Fit, only the result you choose to log</td><td class="where">Sent for analysis, see section 04</td></tr>
         <tr><td>Recovery</td><td>Water intake, sleep duration, bedtime / wake time</td><td class="where">On device</td></tr>
-        <tr><td>Health data (optional)</td><td>Steps, active and total energy burned, sleep; workouts with their type, duration, distance, calories and heart rate; resting heart rate, heart rate variability (HRV), VO2 max, breathing rate and skin temperature, plus your weight and height — from Apple Health / Health Connect; your phone's own step counter, if you allow it</td><td class="where">On device</td></tr>
+        <tr><td>Health data (optional)</td><td>Steps, active and total energy burned, sleep; workouts with their type, duration, distance, calories and heart rate; resting heart rate, heart rate variability (HRV), VO2 max, breathing rate and skin temperature, plus your weight and height — from Apple Health / Health Connect; your phone's own step counter, if you allow it</td><td class="where">On device; a short summary goes to the weekly review only if you allow it, see section 04</td></tr>
         <tr><td>Feedback (optional)</td><td>A message you choose to send from the Feedback &amp; Ideas page, with its type, your app version and phone platform</td><td class="where">Sent to us, see section 07</td></tr>
         <tr><td>Settings</td><td>Units, reminders, your Ask AI data-sharing choice, cached Premium status</td><td class="where">On device</td></tr>
       </tbody>
@@ -422,7 +422,7 @@
     <p>On Android, Stay Fit also asks permission to <strong>save your workouts to Health Connect</strong>. When it's allowed, each workout you log in Stay Fit is added there as a strength training session with its name, start and end time, and a short list of the exercises and sets you did, so other fitness apps you've connected can see it. Editing or deleting the workout in Stay Fit updates or removes it there too. You can turn this off at any time by removing Stay Fit's permission to write exercise in Health Connect.</p>
     <p>On Android, Stay Fit can also count your steps with your phone's own step counter, which needs the <strong>Physical activity</strong> permission. The count is worked out and kept on your phone, never uploaded, and you can turn it off at any time in your phone's settings or in Stay Fit.</p>
     <p>Imported workouts and daily figures are saved in the app's local database so your history and trends load instantly and build up over time. This is used to show your cardio sessions, heart and recovery trends, and readiness score inside the app. Weight and height are never copied into your profile automatically: Stay Fit shows the numbers it found and asks you first, because they change your daily calorie goal.</p>
-    <div class="callout"><strong>It stays on your phone.</strong> The only thing Stay Fit writes is your own workouts into Health Connect, on your phone, with your permission. Health data is never uploaded to any server, never sent to Ask AI, and never used for advertising.</div>
+    <div class="callout"><strong>It stays on your phone.</strong> The only thing Stay Fit writes is your own workouts into Health Connect, on your phone, with your permission. Health data is never uploaded to any server that keeps it, never sent to Ask AI chat, and never used for advertising. The one exception is the optional weekly review (Premium): only if you tick steps, heart rate and watch workouts on the personalise screen, it sends a short summary of your last 7 days of that data to produce the review (see section 04).</div>
   </section>
 
   <section id="camera">
@@ -441,9 +441,9 @@
     <p>Ask AI answers fitness, nutrition and recovery questions using an AI model provided by <strong>Groq</strong>. It's optional, and nothing is sent until you've seen a screen explaining what's shared and made a choice.</p>
     <ul>
       <li><strong>Always sent when you ask:</strong> your question and the earlier messages in that chat.</li>
-      <li><strong>Also sent, only if you allow personalised answers:</strong> your name, age, gender, height, weight, target weight and BMI; your workout streak, total workouts logged and your last 5 workouts (date, name, duration and volume); and today's calories and your calorie target.</li>
-      <li><strong>Weekly review (Premium), only if you allow personalised answers:</strong> for each of the last 7 days, your total calories and protein, your workouts (name, duration and volume), water and hours of sleep; plus your goals (calories, protein, water, sleep, target weight and date), your weight change that week and your workout streak. The finished review is saved on your phone.</li>
-      <li><strong>Never sent to Ask AI:</strong> individual meals or food names, progress photos, body measurements, exercise notes, or any Apple Health / Health Connect data.</li>
+      <li><strong>Also sent, only for the kinds of data you tick on the personalise screen (profile, body, workouts, calories and protein):</strong> your name, age, gender, height, weight, target weight and BMI; your workout streak, total workouts logged and your last 5 workouts (date, name, duration and volume); and today's calories and your calorie target.</li>
+      <li><strong>Weekly review (Premium), only for the kinds of data you tick on the personalise screen:</strong> for each of the last 7 days, your total calories and protein, your workouts (name, duration and volume), water and hours of sleep; plus your goals (calories, protein, water, sleep, target weight and date), your weight change that week and your workout streak. If you have connected Apple Health or Health Connect and ticked steps, heart rate and watch workouts, the summary also includes, for each of those days, your steps, resting heart rate and heart rate variability (HRV), and the name and duration of workouts imported from your watch, together with this week's averages for steps, resting heart rate and HRV against last week's, and a short note on whether your average resting heart rate and sleep fall in the typical range for adults of your sex. Nothing else from Apple Health or Health Connect is included. Each kind of data has its own checkbox (name, age and gender; height, weight and BMI; workouts; calories and protein; sleep and water; and steps, heart rate and watch workouts from your health app), the screen says how far back each one looks, and anything you leave unticked is not sent. Steps, heart rate and watch workouts start unticked. The finished review is saved on your phone.</li>
+      <li><strong>Never sent to Ask AI:</strong> individual meals or food names, progress photos, body measurements, exercise notes, or any Apple Health / Health Connect data in the Ask AI chat. The weekly review is the only place any of that data is sent, and only what is listed above.</li>
     </ul>
     <p>Requests pass through a small server Stay Fit runs on <strong>Cloudflare</strong>, which holds the AI provider's key so it isn't stored in the app. That server forwards your request to Groq and returns the answer; it does not store your questions or data, and keeps only a count of requests per day, overall and per IP address, to enforce usage limits. These counts hold no questions or other data and are deleted automatically after two days. As the host, Cloudflare handles basic connection data such as your IP address under its own <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">privacy policy</a>. Groq processes the request to generate the answer under its own <a href="https://groq.com/privacy-policy" target="_blank" rel="noopener">privacy policy</a>. Chats are not saved — closing Ask AI clears the conversation.</p>
     <p><strong>Meal photos.</strong> To estimate a meal from a photo, Stay Fit sends that one photo, shrunk to a small size, to an AI model provided by <strong>Google (Gemini)</strong>, through the same Cloudflare server. Nothing else is sent with it: no name, profile details or other data. The server doesn't store the photo or the result, and keeps only a count of requests per day, overall and per IP address, to enforce usage limits, deleted automatically after two days. Google processes the photo under its own <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>. The estimate is a guess and can be wrong, so check it before you log it.</p>
@@ -537,6 +537,7 @@
   <section id="changes">
     <h2><span class="num">14</span> Changes to this policy</h2>
     <p>If this policy changes, we'll update the effective date above. Meaningful changes — anything that changes what we collect or how it's used — will also be called out in the app's release notes.</p>
+    <p class="muted">Version 1.9 (5 Dec 2026): the personalise screen for Ask AI and the weekly review now has a checkbox for each kind of data, so you choose what is sent, and says how many days each one covers. This page now says plainly that the optional weekly review (Premium), only if you allow personalised answers, also sends your steps, resting heart rate, HRV and imported watch workouts for the last 7 days, plus a note on whether your resting heart rate and sleep are in the typical range for adults. It was already doing this; the earlier text said no Apple Health or Health Connect data was sent. Ask AI chat is unchanged. Also added to the app: typical-range comparisons and a skin temperature card, which are worked out on your phone.</p>
     <p class="muted">Version 1.8 (2 Dec 2026): on Android, Stay Fit can also read breathing rate, skin temperature, total and resting energy burned, weight and height from Health Connect, with your permission. Like everything else from Health Connect, it stays on your phone and is never uploaded or sent to Ask AI.</p>
     <p class="muted">Version 1.7 (30 Nov 2026): added the Feedback &amp; Ideas page (a message you send is emailed to us through Resend and kept for 180 days), typing or speaking a workout to log or build it (the text is sent to Groq), and automatic app updates through Expo. Also fixed the version shown at the top of this page.</p>
     <p class="muted">Version 1.6 (24 Oct 2026): added meal photos, which are sent to Google (Gemini) to estimate a meal's nutrition. Also added the phone's own step counter, which stays on your device and is never uploaded.</p>
@@ -561,7 +562,7 @@
 
   <footer>
     <span>© 2026 Stay Fit. Your logs and health data stay on your device and in your own device backups; data leaves it only as described above.</span>
-    <span>Effective 2 Dec 2026</span>
+    <span>Effective 5 Dec 2026</span>
   </footer>
 
 </div>
