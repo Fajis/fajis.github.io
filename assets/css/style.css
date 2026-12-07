@@ -1159,6 +1159,20 @@ textarea.input {
     width: 100%;
 }
 
+.btn--outline {
+    flex-shrink: 0;
+    border-color: var(--fg);
+    background: transparent;
+    color: var(--fg);
+    white-space: nowrap;
+}
+
+.btn--outline:hover {
+    border-color: var(--accent);
+    background: transparent;
+    color: var(--accent);
+}
+
 .btn.is-success {
     border-color: var(--fg);
     background: var(--fg);
