@@ -1,6 +1,3 @@
-const metalSelect = document.getElementById('metalSelect');
-const metalEyebrow = document.getElementById('metalEyebrow');
-const metalTitle = document.getElementById('metalTitle');
 const currencySelect = document.getElementById('currencySelect');
 const unitSelect = document.getElementById('unitSelect');
 const alertEnabled = document.getElementById('alertEnabled');
@@ -22,23 +19,6 @@ function populateCurrencies() {
     currencySelect.replaceChildren(...options);
 }
 
-function populatePurities(preferred) {
-    const metal = METALS[metalSelect.value] || METALS.XAU;
-    metalEyebrow.textContent = `${metalSelect.value} LIVE`;
-    metalTitle.textContent = `${metal.name} Price`;
-
-    const options = metal.purities.map(p => new Option(p.label, p.label));
-    alertPurity.replaceChildren(...options);
-    if (preferred && metal.purities.some(p => p.label === preferred)) {
-        alertPurity.value = preferred;
-    }
-
-    const nameEls = document.querySelectorAll('#karatGrid .purity-name');
-    metal.purities.forEach((p, idx) => {
-        if (nameEls[idx]) nameEls[idx].textContent = p.label;
-    });
-}
-
 function updateUnitLabels() {
     const unitLabel = (GOLD_UNITS[unitSelect.value] || GOLD_UNITS.gram).label;
     document.querySelectorAll('.unit-tag').forEach(el => {
@@ -51,17 +31,16 @@ function renderQuote(quote) {
     currentQuote = quote;
     if (!quote) return;
 
-    const metalKey = quote.metal || metalSelect.value;
-    const metal = METALS[metalKey] || METALS.XAU;
+    const purities = METALS.XAU.purities;
     const valueEls = document.querySelectorAll('#karatGrid .purity-value');
 
-    metal.purities.forEach((p, idx) => {
-        const value = computeGoldPrice(quote.spotUsd, quote.fxRate, unitSelect.value, p.label, metalKey);
+    purities.forEach((p, idx) => {
+        const value = computeGoldPrice(quote.spotUsd, quote.fxRate, unitSelect.value, p.label, 'XAU');
         if (valueEls[idx]) valueEls[idx].textContent = `${formatGoldValue(value)} ${quote.currency}`;
     });
 
     const target = parseFloat(targetPriceInput.value) || 0;
-    const tracked = computeGoldPrice(quote.spotUsd, quote.fxRate, unitSelect.value, alertPurity.value, metalKey);
+    const tracked = computeGoldPrice(quote.spotUsd, quote.fxRate, unitSelect.value, alertPurity.value, 'XAU');
     const hit = alertEnabled.checked && target > 0 && tracked <= target;
 
     alertStateEl.classList.toggle('is-active', alertEnabled.checked && !hit);
@@ -80,7 +59,7 @@ function renderQuote(quote) {
 
 async function saveSettings(triggerCheck = false) {
     const settings = {
-        metal: metalSelect.value,
+        metal: 'XAU',
         currency: currencySelect.value,
         unit: unitSelect.value,
         alertPurity: alertPurity.value,
@@ -103,7 +82,7 @@ async function refreshLive(silent = false) {
     isFetching = true;
     if (!silent) statusText.textContent = 'Updating…';
     try {
-        const quote = await fetchGoldQuote(currencySelect.value, metalSelect.value);
+        const quote = await fetchGoldQuote(currencySelect.value, 'XAU');
         await chrome.storage.local.set({ lastQuote: quote });
         renderQuote(quote);
         chrome.runtime.sendMessage({ type: 'CHECK_NOW' }).catch(() => {});
@@ -120,22 +99,19 @@ async function init() {
     const localData = await chrome.storage.local.get({ ...DEFAULT_SETTINGS, lastQuote: null });
     const settings = { ...DEFAULT_SETTINGS, ...localData };
 
-    metalSelect.value = METALS[settings.metal] ? settings.metal : 'XAU';
     currencySelect.value = settings.currency;
     unitSelect.value = settings.unit;
-    populatePurities(settings.alertPurity);
+    if (METALS.XAU.purities.some(p => p.label === settings.alertPurity)) {
+        alertPurity.value = settings.alertPurity;
+    }
     alertEnabled.checked = Boolean(settings.alertEnabled);
     targetPriceInput.value = settings.targetPrice > 0 ? String(settings.targetPrice) : '';
 
     updateUnitLabels();
-    if (localData.lastQuote && localData.lastQuote.currency === settings.currency && localData.lastQuote.metal === metalSelect.value) {
+    if (localData.lastQuote && localData.lastQuote.currency === settings.currency) {
         renderQuote(localData.lastQuote);
     }
 
-    metalSelect.addEventListener('change', () => {
-        populatePurities();
-        saveSettings(true);
-    });
     currencySelect.addEventListener('change', () => saveSettings(true));
     unitSelect.addEventListener('change', () => {
         saveSettings(false);

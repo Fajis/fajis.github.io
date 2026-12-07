@@ -9,23 +9,15 @@
     <main class="popup">
         <header class="header">
             <div>
-                <span class="eyebrow" id="metalEyebrow">XAU LIVE</span>
-                <h1 id="metalTitle">Gold Price</h1>
+                <span class="eyebrow">XAU LIVE</span>
+                <h1>Gold Price</h1>
             </div>
             <button type="button" id="refreshBtn" class="btn-ghost">Refresh</button>
         </header>
 
-        <section class="controls controls-3">
+        <section class="controls">
             <label class="field">
-                <span>Metal</span>
-                <select id="metalSelect">
-                    <option value="XAU">Gold (XAU)</option>
-                    <option value="XAG">Silver (XAG)</option>
-                    <option value="XPT">Platinum (XPT)</option>
-                </select>
-            </label>
-            <label class="field">
-                <span>Currency</span>
+                <span>Country / Currency</span>
                 <select id="currencySelect"></select>
             </label>
             <label class="field">
@@ -34,7 +26,7 @@
                     <option value="gram">Gram (1 g)</option>
                     <option value="pavan">Pavan (8 g)</option>
                     <option value="tola">Tola (11.6638 g)</option>
-                    <option value="oz">Troy Oz (31.1035 g)</option>
+                    <option value="oz">Troy Ounce (31.1035 g)</option>
                     <option value="kg">Kilogram (1,000 g)</option>
                 </select>
             </label>
@@ -69,8 +61,13 @@
             </div>
             <div class="alert-inputs">
                 <label class="field">
-                    <span>Purity</span>
-                    <select id="alertPurity"></select>
+                    <span>Karat</span>
+                    <select id="alertPurity">
+                        <option value="24K">24K</option>
+                        <option value="22K">22K</option>
+                        <option value="21K">21K</option>
+                        <option value="18K">18K</option>
+                    </select>
                 </label>
                 <label class="field">
                     <span>Target (<span id="targetUnitCurrency">pavan · BHD</span>)</span>
