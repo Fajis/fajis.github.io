@@ -3,6 +3,7 @@ const PRAYER_NAMES = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 const DEFAULT_PRAYER_SETTINGS = {
     city: 'Manama',
     country: 'Bahrain',
+    timeFormat: '24h',
     notifyEnabled: false,
     lastNotifiedKey: ''
 };
@@ -64,4 +65,17 @@ function formatCountdownLong(diffMinutes) {
     const h = Math.floor(diffMinutes / 60);
     const m = diffMinutes % 60;
     return h > 0 ? `${h}h ${m}m` : `${m}m`;
+}
+
+function formatPrayerTime(hhmm, timeFormat = '24h') {
+    const [hStr, mStr] = String(hhmm || '').split(':');
+    const h = Number(hStr);
+    const m = Number(mStr);
+    if (isNaN(h) || isNaN(m)) return hhmm || '—';
+    if (timeFormat !== '12h') {
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+    const suffix = h >= 12 ? 'PM' : 'AM';
+    const h12 = h % 12 || 12;
+    return `${h12}:${String(m).padStart(2, '0')} ${suffix}`;
 }

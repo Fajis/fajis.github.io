@@ -5,11 +5,15 @@ const countryInput = document.getElementById('countryInput');
 const timingsList = document.getElementById('timingsList');
 const notifyEnabled = document.getElementById('notifyEnabled');
 const statusText = document.getElementById('statusText');
+const formatBtn = document.getElementById('formatBtn');
 const refreshBtn = document.getElementById('refreshBtn');
 
+let currentCache = null;
+let currentFormat = '24h';
 let debounceTimer = null;
 
 function render(cache) {
+    currentCache = cache;
     dateLabel.textContent = cache.readable || cache.dateKey;
     const next = getNextPrayer(cache.timings);
     nextTitle.textContent = `${next.name} in ${formatCountdownLong(next.diffMinutes)}`;
@@ -21,7 +25,7 @@ function render(cache) {
         const label = document.createElement('span');
         label.textContent = name;
         const time = document.createElement('span');
-        time.textContent = cache.timings[name] || '—';
+        time.textContent = formatPrayerTime(cache.timings[name], currentFormat);
         li.append(label, time);
         return li;
     }));
@@ -55,7 +59,16 @@ async function init() {
     const settings = { ...DEFAULT_PRAYER_SETTINGS, ...(await chrome.storage.local.get(DEFAULT_PRAYER_SETTINGS)) };
     cityInput.value = settings.city;
     countryInput.value = settings.country;
+    currentFormat = settings.timeFormat === '12h' ? '12h' : '24h';
+    formatBtn.textContent = currentFormat;
     notifyEnabled.checked = Boolean(settings.notifyEnabled);
+
+    formatBtn.addEventListener('click', async () => {
+        currentFormat = currentFormat === '24h' ? '12h' : '24h';
+        formatBtn.textContent = currentFormat;
+        await chrome.storage.local.set({ timeFormat: currentFormat });
+        if (currentCache) render(currentCache);
+    });
 
     const onLocationInput = () => {
         clearTimeout(debounceTimer);

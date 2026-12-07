@@ -1,6 +1,7 @@
 :root {
     --bg: #0a0a0a;
     --bg-raised: #121212;
+    --bg-hover: #1a1a1a;
     --fg: #ededed;
     --muted: #949494;
     --line: #242424;
@@ -81,36 +82,96 @@ h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
 .tasks {
     list-style: none;
     margin-top: 14px;
-    max-height: 260px;
+    max-height: 280px;
     overflow-y: auto;
-    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
 .task {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 9px 0;
-    border-bottom: 1px solid var(--line);
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg-raised);
+    transition: border-color 0.15s, background-color 0.15s, opacity 0.15s;
+}
+
+.task:hover {
+    background: var(--bg-hover);
+}
+
+.task.is-dragging {
+    opacity: 0.45;
+}
+
+.task.is-over {
+    border-color: var(--accent);
+}
+
+.drag-handle {
+    display: inline-flex;
+    align-items: center;
+    color: var(--muted);
+    cursor: grab;
+    flex-shrink: 0;
+    opacity: 0.6;
+}
+
+.task:hover .drag-handle {
+    opacity: 1;
 }
 
 .task-label {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
     flex: 1;
     min-width: 0;
     cursor: pointer;
 }
 
-.task-label input {
-    accent-color: var(--accent);
+.task-check {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--muted);
+    border-radius: 4px;
+    background: transparent;
     flex-shrink: 0;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.task-check:hover {
+    border-color: var(--accent);
+}
+
+.task-check:checked {
+    border-color: var(--accent);
+    background: var(--accent);
+}
+
+.task-check:checked::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 1px;
+    width: 4px;
+    height: 8px;
+    border: solid var(--bg);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
 }
 
 .task-label span {
     word-break: break-word;
+    line-height: 1.35;
 }
 
 .task.is-done .task-label span {
@@ -119,13 +180,22 @@ h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
 }
 
 .task-del {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
     border: 0;
+    border-radius: 4px;
     background: none;
     color: var(--muted);
-    font-size: 15px;
     cursor: pointer;
+    flex-shrink: 0;
 }
-.task-del:hover { color: var(--accent); }
+
+.task-del:hover {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.12);
+}
 
 .empty {
     padding: 20px 0;

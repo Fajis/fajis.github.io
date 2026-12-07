@@ -20,7 +20,7 @@ async function updatePrayerBadge(force = false) {
                     type: 'basic',
                     iconUrl: chrome.runtime.getURL('icon.png'),
                     title: `${next.name} Prayer Time`,
-                    message: `${next.name} (${next.time}) in ${settings.city}, ${settings.country}.`,
+                    message: `${next.name} (${formatPrayerTime(next.time, settings.timeFormat)}) in ${settings.city}, ${settings.country}.`,
                     priority: 2
                 });
                 await chrome.storage.local.set({ lastNotifiedKey: key });

@@ -37,6 +37,12 @@ body {
 
 h1 { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
 
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
 .btn-ghost {
     padding: 6px 10px;
     border: 1px solid var(--line);
