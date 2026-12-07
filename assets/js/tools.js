@@ -600,8 +600,8 @@
 
     // ---------- Start ----------
 
-    initToolNavigation();
     initCalculators();
     initBudget();
     initGold();
+    initToolNavigation();
 })();
