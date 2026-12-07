@@ -211,6 +211,12 @@ input[type="number"]:focus {
     text-decoration: none;
 }
 
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
 .footer a:hover {
     text-decoration: underline;
 }
