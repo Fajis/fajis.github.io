@@ -57,7 +57,8 @@ async function fetchPairRate(baseCode, targetCode) {
 
 function formatFxBadge(rate) {
     if (isNaN(rate) || rate <= 0) return '';
-    if (rate >= 100) return rate.toFixed(1);
-    if (rate >= 10) return rate.toFixed(2);
-    return rate.toFixed(3);
+    if (rate >= 1000) return `${Math.round(rate / 1000)}k`;
+    if (rate >= 100) return String(Math.round(rate));
+    if (rate >= 10) return rate.toFixed(1);
+    return rate.toFixed(2);
 }
