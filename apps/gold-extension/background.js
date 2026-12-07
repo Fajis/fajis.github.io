@@ -88,12 +88,5 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         checkGoldAndNotify().then(() => sendResponse({ ok: true }));
         return true;
     }
-    if (message?.type === 'TEST_NOTIFICATION') {
-        showNotification(
-            'Gold Price Tracker',
-            'Notifications are working! You will be alerted when gold drops below your target.'
-        ).then(result => sendResponse(result));
-        return true;
-    }
     return false;
 });

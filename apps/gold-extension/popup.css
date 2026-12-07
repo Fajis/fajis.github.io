@@ -157,27 +157,6 @@ input[type="number"]:focus {
     margin-bottom: 10px;
 }
 
-.alert-head-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.btn-link {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--muted);
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
-    text-decoration: underline;
-    cursor: pointer;
-}
-
-.btn-link:hover {
-    color: var(--accent);
-}
-
 .toggle {
     display: flex;
     align-items: center;

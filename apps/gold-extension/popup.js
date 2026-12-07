@@ -7,7 +7,6 @@ const targetUnitCurrency = document.getElementById('targetUnitCurrency');
 const alertStateEl = document.getElementById('alertState');
 const statusText = document.getElementById('statusText');
 const refreshBtn = document.getElementById('refreshBtn');
-const testAlertBtn = document.getElementById('testAlertBtn');
 
 let currentQuote = null;
 let isFetching = false;
@@ -127,23 +126,6 @@ async function init() {
         checkDebounce = setTimeout(() => {
             chrome.runtime.sendMessage({ type: 'CHECK_NOW' }).catch(() => {});
         }, 600);
-    });
-    testAlertBtn.addEventListener('click', () => {
-        chrome.notifications.getPermissionLevel(level => {
-            if (level !== 'granted') {
-                statusText.textContent = `Notifications blocked (${level})`;
-                return;
-            }
-            chrome.runtime.sendMessage({ type: 'TEST_NOTIFICATION' }, response => {
-                if (chrome.runtime.lastError) {
-                    statusText.textContent = `Error: ${chrome.runtime.lastError.message}`;
-                } else if (response?.ok) {
-                    statusText.textContent = 'Test sent (check macOS Notifications)';
-                } else {
-                    statusText.textContent = `Failed: ${response?.error || 'unknown'}`;
-                }
-            });
-        });
     });
     refreshBtn.addEventListener('click', () => refreshLive(false));
 
