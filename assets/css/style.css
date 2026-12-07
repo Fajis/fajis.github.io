@@ -1686,6 +1686,28 @@ textarea.input {
     height: 100%;
 }
 
+.gold-ext-download {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-strong);
+}
+
+.gold-ext-note {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.gold-ext-note code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--fg);
+}
+
 /* ---------- Services ---------- */
 .offers {
     margin-top: 48px;
@@ -2484,6 +2506,11 @@ kbd {
 
     .gold-chart-wrap {
         height: 380px;
+    }
+
+    .gold-ext-download {
+        flex-direction: column;
+        align-items: flex-start;
     }
 
     .index-row {
