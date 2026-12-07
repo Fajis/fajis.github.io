@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Crypto Price Tracker",
+  "version": "1.0.0",
+  "description": "Track Bitcoin, Ethereum, and top coins in your preferred currency with toolbar badge and price alerts.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://api.coingecko.com/*"
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Crypto Price Tracker",
+    "default_icon": "icon.png"
+  }
+}

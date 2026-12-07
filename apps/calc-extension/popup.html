@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Financial Calculators</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <main class="popup">
+        <header class="header">
+            <div>
+                <span class="eyebrow">OFFLINE TOOLS</span>
+                <h1>Calculators</h1>
+            </div>
+            <a href="https://fajis.is-a.dev/tools" target="_blank" rel="noopener" class="header-link">Full Page ↗</a>
+        </header>
+
+        <nav class="tabs" id="calcTabs">
+            <button type="button" class="tab is-active" data-tab="emi">EMI</button>
+            <button type="button" class="tab" data-tab="sip">SIP</button>
+            <button type="button" class="tab" data-tab="lumpsum">Lumpsum</button>
+            <button type="button" class="tab" data-tab="goal">Goal</button>
+            <button type="button" class="tab" data-tab="afford">Afford</button>
+        </nav>
+
+        <section class="inputs">
+            <label class="field">
+                <span id="labelPrimary">Loan amount</span>
+                <input type="number" id="inputPrimary" step="any" value="10000">
+            </label>
+            <label class="field">
+                <span id="labelRate">Interest rate (% / yr)</span>
+                <input type="number" id="inputRate" step="0.1" value="8.5">
+            </label>
+            <div class="tenure-row">
+                <label class="field">
+                    <span>Years</span>
+                    <input type="number" id="inputYears" min="0" step="1" value="3">
+                </label>
+                <label class="field">
+                    <span>Months</span>
+                    <input type="number" id="inputMonths" min="0" step="1" value="0">
+                </label>
+            </div>
+        </section>
+
+        <section class="result-card">
+            <span class="eyebrow" id="resultLabel">Monthly payment</span>
+            <strong id="resultMain">0.00</strong>
+            <div class="breakdown" id="breakdownRow">
+                <div><span id="subLabel1">Total interest</span><strong id="subVal1">0.00</strong></div>
+                <div><span id="subLabel2">Total you pay</span><strong id="subVal2">0.00</strong></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="popup.js"></script>
+</body>
+</html>

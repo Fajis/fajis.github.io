@@ -30,14 +30,15 @@ function showNotification(title, message) {
 async function checkGoldAndNotify() {
     const settings = await getSettings();
     try {
-        const quote = await fetchGoldQuote(settings.currency);
+        const quote = await fetchGoldQuote(settings.currency, settings.metal);
         await chrome.storage.local.set({ lastQuote: quote });
 
         const trackedPrice = computeGoldPrice(
             quote.spotUsd,
             quote.fxRate,
             settings.unit,
-            settings.alertKarat
+            settings.alertPurity,
+            settings.metal
         );
 
         await chrome.action.setBadgeText({ text: formatBadgeValue(trackedPrice) });
@@ -49,9 +50,10 @@ async function checkGoldAndNotify() {
         if (settings.alertEnabled && settings.targetPrice > 0) {
             if (belowTarget && !settings.alertTriggered) {
                 const unitLabel = (GOLD_UNITS[settings.unit] || GOLD_UNITS.gram).label;
+                const metalName = (METALS[settings.metal] || METALS.XAU).name;
                 await showNotification(
-                    'Gold Price Target Reached',
-                    `${settings.alertKarat}K ${unitLabel} is ${formatGoldValue(trackedPrice)} ${quote.currency} (target: ${formatGoldValue(settings.targetPrice)} ${quote.currency}).`
+                    `${metalName} Price Target Reached`,
+                    `${settings.alertPurity} ${unitLabel} is ${formatGoldValue(trackedPrice)} ${quote.currency} (target: ${formatGoldValue(settings.targetPrice)} ${quote.currency}).`
                 );
                 await chrome.storage.local.set({ alertTriggered: true });
             } else if (!belowTarget && settings.alertTriggered) {

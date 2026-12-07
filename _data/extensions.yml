@@ -1,0 +1,35 @@
+- code: GLD
+  name: Gold Price Tracker
+  summary: Live gold rates (24K, 22K, 21K, 18K) by country, currency, and unit with target alerts
+  zip: /downloads/gold-price-tracker-extension.zip
+  icon: /apps/gold-extension/icon.png
+
+- code: BTC
+  name: Crypto Price Tracker
+  summary: Track Bitcoin, Ethereum, and top coins with 24h change and price alerts
+  zip: /downloads/crypto-price-tracker-extension.zip
+  icon: /apps/crypto-extension/icon.png
+
+- code: FX
+  name: FX Rate & Remittance Alert
+  summary: Live currency converter (BHD to INR and more) with target rate notifications
+  zip: /downloads/fx-rate-alert-extension.zip
+  icon: /apps/fx-extension/icon.png
+
+- code: CLC
+  name: Quick Financial Calculators
+  summary: Offline EMI, SIP, Lumpsum, Goal, and Loan Affordability calculators
+  zip: /downloads/financial-calculators-extension.zip
+  icon: /apps/calc-extension/icon.png
+
+- code: TSK
+  name: Quick Task List
+  summary: Minimal toolbar task list with pending count badge and local persistence
+  zip: /downloads/quick-tasks-extension.zip
+  icon: /apps/tasks-extension/icon.png
+
+- code: PRY
+  name: Prayer Times & Countdown
+  summary: Daily prayer times, live countdown badge, and optional prayer-time reminders
+  zip: /downloads/prayer-times-extension.zip
+  icon: /apps/prayer-extension/icon.png

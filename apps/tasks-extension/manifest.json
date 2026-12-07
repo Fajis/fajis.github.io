@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Quick Task List",
+  "version": "1.0.0",
+  "description": "Minimal browser toolbar task list with pending count badge and local persistence.",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Quick Task List",
+    "default_icon": "icon.png"
+  }
+}

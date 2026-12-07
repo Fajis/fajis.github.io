@@ -1,0 +1,29 @@
+---
+layout: default
+title: Chrome Extensions — Fajis PM
+description: Free Manifest V3 Chrome and Edge extensions for gold prices, crypto, FX alerts, calculators, tasks, and prayer times.
+social_description: Free Manifest V3 Chrome extensions by Fajis PM.
+permalink: /extensions/
+---
+        {% include page-hero.html path="~/fajis/extensions" note="Chrome · Edge · Manifest V3" title="Extensions"
+            lead="Lightweight browser extensions for prices, alerts, calculators, tasks, and prayer times. Download any zip and load it unpacked." %}
+
+        <section class="wrap page-content">
+            <ul class="index-list" data-reveal-stagger>
+                {%- for ext in site.data.extensions %}
+                <li>
+                    <a class="index-row ext-row" href="{{ ext.zip | relative_url }}" download>
+                        <img class="ext-icon" src="{{ ext.icon | relative_url }}" alt="" width="24" height="24" loading="lazy">
+                        <span class="index-name">{{ ext.name }}</span>
+                        <span class="index-desc">{{ ext.summary }}</span>
+                        <span class="index-go" aria-hidden="true">↓</span>
+                    </a>
+                </li>
+                {%- endfor %}
+            </ul>
+
+            <div class="ext-install-note">
+                <span class="result-label">How to install</span>
+                <p>Download and unzip any extension above, open <code>chrome://extensions</code> (or <code>edge://extensions</code>), enable <strong>Developer mode</strong>, and click <strong>Load unpacked</strong>.</p>
+            </div>
+        </section>

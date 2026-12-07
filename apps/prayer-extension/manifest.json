@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Prayer Times & Countdown",
+  "version": "1.0.0",
+  "description": "Daily prayer times, live countdown badge, and optional prayer-time notifications for any city.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://api.aladhan.com/*"
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Prayer Times & Countdown",
+    "default_icon": "icon.png"
+  }
+}

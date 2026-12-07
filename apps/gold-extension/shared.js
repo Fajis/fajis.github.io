@@ -1,7 +1,37 @@
-const GOLD_SPOT_URL = 'https://api.gold-api.com/price/XAU';
+const METAL_SPOT_URL = symbol => `https://api.gold-api.com/price/${symbol}`;
 const FX_RATES_URL = 'https://www.floatrates.com/daily/usd.json';
 const FX_FALLBACK_URL = 'https://open.er-api.com/v6/latest/USD';
 const TROY_OUNCE_GRAMS = 31.1034768;
+
+const METALS = {
+    XAU: {
+        name: 'Gold',
+        purities: [
+            { label: '24K', ratio: 1 },
+            { label: '22K', ratio: 22 / 24 },
+            { label: '21K', ratio: 21 / 24 },
+            { label: '18K', ratio: 18 / 24 }
+        ]
+    },
+    XAG: {
+        name: 'Silver',
+        purities: [
+            { label: '999', ratio: 0.999 },
+            { label: '950', ratio: 0.95 },
+            { label: '925', ratio: 0.925 },
+            { label: '900', ratio: 0.9 }
+        ]
+    },
+    XPT: {
+        name: 'Platinum',
+        purities: [
+            { label: '999', ratio: 0.999 },
+            { label: '950', ratio: 0.95 },
+            { label: '900', ratio: 0.9 },
+            { label: '850', ratio: 0.85 }
+        ]
+    }
+};
 
 const GOLD_CURRENCIES = [
     { code: 'USD', country: 'United States', name: 'US Dollar' },
@@ -40,17 +70,19 @@ const GOLD_UNITS = {
 const GOLD_KARATS = [24, 22, 21, 18];
 
 const DEFAULT_SETTINGS = {
+    metal: 'XAU',
     currency: 'BHD',
     unit: 'pavan',
-    alertKarat: 22,
+    alertPurity: '22K',
     alertEnabled: false,
     targetPrice: 0,
     alertTriggered: false
 };
 
-async function fetchGoldQuote(currencyCode) {
+async function fetchGoldQuote(currencyCode, metalSymbol = 'XAU') {
+    const metal = METALS[metalSymbol] ? metalSymbol : 'XAU';
     const target = (currencyCode || 'USD').toUpperCase();
-    const spotRes = await fetch(GOLD_SPOT_URL);
+    const spotRes = await fetch(METAL_SPOT_URL(metal));
     if (!spotRes.ok) throw new Error(`Spot HTTP ${spotRes.status}`);
     const spotData = await spotRes.json();
     const spotUsd = parseFloat(spotData.price);
@@ -76,13 +108,19 @@ async function fetchGoldQuote(currencyCode) {
         if (isNaN(fxRate)) throw new Error(`Missing rate for ${target}`);
     }
 
-    return { spotUsd, fxRate, currency: target, fetchedAt: Date.now() };
+    return { spotUsd, fxRate, currency: target, metal, fetchedAt: Date.now() };
 }
 
-function computeGoldPrice(spotUsd, fxRate, unitKey, karat) {
+function getPurityRatio(metalSymbol, purityLabel) {
+    const metal = METALS[metalSymbol] || METALS.XAU;
+    const found = metal.purities.find(p => p.label === String(purityLabel));
+    return (found || metal.purities[0]).ratio;
+}
+
+function computeGoldPrice(spotUsd, fxRate, unitKey, purityLabel, metalSymbol = 'XAU') {
     const unit = GOLD_UNITS[unitKey] || GOLD_UNITS.gram;
-    const perGram24 = (spotUsd * fxRate) / TROY_OUNCE_GRAMS;
-    return perGram24 * unit.grams * (Number(karat) / 24);
+    const perGramPure = (spotUsd * fxRate) / TROY_OUNCE_GRAMS;
+    return perGramPure * unit.grams * getPurityRatio(metalSymbol, purityLabel);
 }
 
 function formatGoldValue(value) {

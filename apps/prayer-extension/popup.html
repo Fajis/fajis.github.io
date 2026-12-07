@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prayer Times &amp; Countdown</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <main class="popup">
+        <header class="header">
+            <div>
+                <span class="eyebrow" id="dateLabel">PRAYER TIMES</span>
+                <h1 id="nextTitle">Next: —</h1>
+            </div>
+            <button type="button" id="refreshBtn" class="btn-ghost">Refresh</button>
+        </header>
+
+        <section class="location-row">
+            <label class="field">
+                <span>City</span>
+                <input type="text" id="cityInput" placeholder="Manama">
+            </label>
+            <label class="field">
+                <span>Country</span>
+                <input type="text" id="countryInput" placeholder="Bahrain">
+            </label>
+        </section>
+
+        <ul class="timings" id="timingsList"></ul>
+
+        <footer class="footer">
+            <label class="toggle">
+                <input type="checkbox" id="notifyEnabled">
+                <span>Notify at prayer time</span>
+            </label>
+            <span id="statusText">Aladhan</span>
+        </footer>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

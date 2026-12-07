@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Quick Financial Calculators",
+  "version": "1.0.0",
+  "description": "Offline EMI, SIP, Lumpsum, Goal, and Loan Affordability calculators in your browser toolbar.",
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Financial Calculators",
+    "default_icon": "icon.png"
+  }
+}

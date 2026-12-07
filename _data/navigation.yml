@@ -9,3 +9,4 @@
 - { label: Blog, url: /blog/, index: "05", key: b, summary: Notes on building websites and apps }
 - { label: Contact, url: /contact/, index: "06", key: c, summary: Open to freelance projects }
 - { label: Tools, url: /tools, icon: arrow-up-right, key: t }
+- { label: Extensions, url: /extensions/, icon: arrow-up-right, key: x }

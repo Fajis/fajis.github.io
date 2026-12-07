@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FX Rate &amp; Remittance Alert</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <main class="popup">
+        <header class="header">
+            <div>
+                <span class="eyebrow">FX LIVE</span>
+                <h1>Currency Rate</h1>
+            </div>
+            <button type="button" id="refreshBtn" class="btn-ghost">Refresh</button>
+        </header>
+
+        <section class="pair-row">
+            <label class="field">
+                <span>From</span>
+                <select id="baseSelect"></select>
+            </label>
+            <button type="button" id="swapBtn" class="btn-swap" title="Swap currencies">⇄</button>
+            <label class="field">
+                <span>To</span>
+                <select id="targetSelect"></select>
+            </label>
+        </section>
+
+        <section class="rate-card">
+            <span class="eyebrow" id="pairLabel">1 BHD =</span>
+            <strong id="rateValue">—</strong>
+        </section>
+
+        <section class="converter-row">
+            <label class="field">
+                <span>Amount (<span id="amountBaseLabel">BHD</span>)</span>
+                <input type="number" id="amountInput" min="0" step="any" value="100">
+            </label>
+            <div class="field">
+                <span>Converted (<span id="convertedTargetLabel">INR</span>)</span>
+                <div class="converted-out" id="convertedValue">—</div>
+            </div>
+        </section>
+
+        <section class="alert-box">
+            <div class="alert-head">
+                <label class="toggle">
+                    <input type="checkbox" id="alertEnabled">
+                    <span>Alert when rate ≥ target</span>
+                </label>
+                <span class="alert-state" id="alertState">Off</span>
+            </div>
+            <label class="field">
+                <span>Target Rate (1 <span id="targetPairHint">BHD → INR</span>)</span>
+                <input type="number" id="targetRateInput" step="0.0001" min="0" placeholder="0.0000">
+            </label>
+        </section>
+
+        <footer class="footer">
+            <span id="statusText">Loading rate…</span>
+            <a href="https://fajis.is-a.dev/tools#budgetTool" target="_blank" rel="noopener">Budget Tool ↗</a>
+        </footer>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

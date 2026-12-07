@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Crypto Price Tracker</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <main class="popup">
+        <header class="header">
+            <div>
+                <span class="eyebrow" id="coinSymbol">BTC LIVE</span>
+                <h1 id="coinTitle">Bitcoin</h1>
+            </div>
+            <button type="button" id="refreshBtn" class="btn-ghost">Refresh</button>
+        </header>
+
+        <section class="controls">
+            <label class="field">
+                <span>Coin</span>
+                <select id="coinSelect"></select>
+            </label>
+            <label class="field">
+                <span>Currency</span>
+                <select id="currencySelect"></select>
+            </label>
+        </section>
+
+        <section class="price-card">
+            <div class="price-row">
+                <strong id="priceValue">—</strong>
+                <span class="change" id="changeValue">—</span>
+            </div>
+        </section>
+
+        <section class="alert-box">
+            <div class="alert-head">
+                <label class="toggle">
+                    <input type="checkbox" id="alertEnabled">
+                    <span>Price alert</span>
+                </label>
+                <span class="alert-state" id="alertState">Off</span>
+            </div>
+            <div class="alert-inputs">
+                <label class="field">
+                    <span>Condition</span>
+                    <select id="alertDirection">
+                        <option value="below">Below ≤</option>
+                        <option value="above">Above ≥</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Target (<span id="targetCurrency">USD</span>)</span>
+                    <input type="number" id="targetPrice" step="any" min="0" placeholder="0.00">
+                </label>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <span id="statusText">Loading…</span>
+            <span>CoinGecko</span>
+        </footer>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

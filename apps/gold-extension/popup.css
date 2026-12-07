@@ -72,6 +72,10 @@ h1 {
     margin-top: 14px;
 }
 
+.controls-3 {
+    grid-template-columns: 0.9fr 1.2fr 1fr;
+}
+
 .field {
     display: flex;
     flex-direction: column;

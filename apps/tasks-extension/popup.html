@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quick Task List</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <main class="popup">
+        <header class="header">
+            <div>
+                <span class="eyebrow" id="countLabel">0 PENDING</span>
+                <h1>Tasks</h1>
+            </div>
+            <button type="button" id="clearDoneBtn" class="btn-ghost">Clear</button>
+        </header>
+
+        <form id="taskForm" class="task-form">
+            <input type="text" id="taskInput" maxlength="160" placeholder="Add a task…" autocomplete="off">
+            <button type="submit" class="btn-add">Add</button>
+        </form>
+
+        <ul id="taskList" class="tasks"></ul>
+    </main>
+
+    <script src="popup.js"></script>
+</body>
+</html>
