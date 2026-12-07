@@ -28,6 +28,8 @@ sitemap: false # personal tools, not listed for search engines
             {%- for tool in site.data.tools %}
             {%- if tool.custom == 'budget' %}
             {% include tool-budget.html tool=tool %}
+            {%- elsif tool.custom == 'gold' %}
+            {% include tool-gold.html tool=tool %}
             {%- else %}
             {% include tool-calculator.html tool=tool %}
             {%- endif %}

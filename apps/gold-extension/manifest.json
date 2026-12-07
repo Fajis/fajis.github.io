@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Gold Price Tracker",
+  "version": "1.0.0",
+  "description": "Live gold prices by country, currency, unit (gram, pavan, tola, oz, kg), and karat with target price alerts.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://api.gold-api.com/*",
+    "https://www.floatrates.com/*",
+    "https://open.er-api.com/*"
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Gold Price Tracker",
+    "default_icon": "icon.png"
+  }
+}

@@ -1,0 +1,36 @@
+{%- comment -%} Live gold price tracker and chart. Logic is handled by tools.js. {%- endcomment -%}
+{%- assign tool = include.tool -%}
+<!-- {{ tool.name }} -->
+            <div id="{{ tool.id }}" class="tool-view">
+                {% include tool-view-head.html tool=tool %}
+                <div class="gold-controls">
+                    {% include currency-select.html container="goldCurrencySelect" id="goldCurrencyName" label="Country or currency" value="USD" %}
+                    <div class="field">
+                        <label class="field-label" for="goldUnitSelect">Unit</label>
+                        <select id="goldUnitSelect" class="input gold-unit-select">
+                            <option value="gram">Gram (1 g)</option>
+                            <option value="pavan">Pavan (8 g)</option>
+                            <option value="tola">Tola (11.6638 g)</option>
+                            <option value="oz">Troy Ounce (31.1035 g)</option>
+                            <option value="kg">Kilogram (1,000 g)</option>
+                        </select>
+                    </div>
+                    <div class="gold-refresh-wrap">
+                        <button type="button" class="btn" id="goldRefreshBtn">Refresh</button>
+                    </div>
+                </div>
+
+                <div class="result-box">
+                    <span class="result-label" id="goldPrimaryLabel">24K gold per gram</span>
+                    <div class="result-value" id="goldPrimaryPrice">0.000</div>
+                    <div class="gold-karats-grid">
+                        <div><span class="result-label">24K <span class="gold-unit-tag">per gram</span></span><span id="goldPrice24k">0.000</span></div>
+                        <div><span class="result-label">22K <span class="gold-unit-tag">per gram</span></span><span id="goldPrice22k">0.000</span></div>
+                        <div><span class="result-label">21K <span class="gold-unit-tag">per gram</span></span><span id="goldPrice21k">0.000</span></div>
+                        <div><span class="result-label">18K <span class="gold-unit-tag">per gram</span></span><span id="goldPrice18k">0.000</span></div>
+                    </div>
+                </div>
+                <p class="gold-status" id="goldStatus">Select a country or currency to load live rates.</p>
+
+                <div class="gold-chart-wrap" id="goldChartWrap" aria-label="Live gold price chart"></div>
+            </div>

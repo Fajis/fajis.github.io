@@ -4,33 +4,49 @@
 
 (function () {
     const CURRENCIES = [
-        { code: 'USD', name: 'United States Dollar' },
-        { code: 'EUR', name: 'Euro' },
-        { code: 'GBP', name: 'British Pound Sterling' },
-        { code: 'JPY', name: 'Japanese Yen' },
-        { code: 'INR', name: 'Indian Rupee' },
-        { code: 'BHD', name: 'Bahraini Dinar' },
-        { code: 'AED', name: 'United Arab Emirates Dirham' },
-        { code: 'SAR', name: 'Saudi Riyal' },
-        { code: 'KWD', name: 'Kuwaiti Dinar' },
-        { code: 'OMR', name: 'Omani Rial' },
-        { code: 'QAR', name: 'Qatari Rial' },
-        { code: 'AUD', name: 'Australian Dollar' },
-        { code: 'CAD', name: 'Canadian Dollar' },
-        { code: 'CHF', name: 'Swiss Franc' },
-        { code: 'CNY', name: 'Chinese Yuan' },
-        { code: 'SGD', name: 'Singapore Dollar' },
-        { code: 'NZD', name: 'New Zealand Dollar' },
-        { code: 'HKD', name: 'Hong Kong Dollar' },
-        { code: 'MYR', name: 'Malaysian Ringgit' },
-        { code: 'THB', name: 'Thai Baht' },
-        { code: 'IDR', name: 'Indonesian Rupiah' },
-        { code: 'PHP', name: 'Philippine Peso' },
-        { code: 'PKR', name: 'Pakistani Rupee' },
-        { code: 'BDT', name: 'Bangladeshi Taka' },
-        { code: 'LKR', name: 'Sri Lankan Rupee' }
+        { code: 'USD', name: 'United States Dollar', country: 'United States' },
+        { code: 'EUR', name: 'Euro', country: 'Eurozone / Europe' },
+        { code: 'GBP', name: 'British Pound Sterling', country: 'United Kingdom' },
+        { code: 'JPY', name: 'Japanese Yen', country: 'Japan' },
+        { code: 'INR', name: 'Indian Rupee', country: 'India' },
+        { code: 'BHD', name: 'Bahraini Dinar', country: 'Bahrain' },
+        { code: 'AED', name: 'United Arab Emirates Dirham', country: 'UAE / Emirates' },
+        { code: 'SAR', name: 'Saudi Riyal', country: 'Saudi Arabia' },
+        { code: 'KWD', name: 'Kuwaiti Dinar', country: 'Kuwait' },
+        { code: 'OMR', name: 'Omani Rial', country: 'Oman' },
+        { code: 'QAR', name: 'Qatari Rial', country: 'Qatar' },
+        { code: 'AUD', name: 'Australian Dollar', country: 'Australia' },
+        { code: 'CAD', name: 'Canadian Dollar', country: 'Canada' },
+        { code: 'CHF', name: 'Swiss Franc', country: 'Switzerland' },
+        { code: 'CNY', name: 'Chinese Yuan', country: 'China' },
+        { code: 'SGD', name: 'Singapore Dollar', country: 'Singapore' },
+        { code: 'NZD', name: 'New Zealand Dollar', country: 'New Zealand' },
+        { code: 'HKD', name: 'Hong Kong Dollar', country: 'Hong Kong' },
+        { code: 'MYR', name: 'Malaysian Ringgit', country: 'Malaysia' },
+        { code: 'THB', name: 'Thai Baht', country: 'Thailand' },
+        { code: 'IDR', name: 'Indonesian Rupiah', country: 'Indonesia' },
+        { code: 'PHP', name: 'Philippine Peso', country: 'Philippines' },
+        { code: 'PKR', name: 'Pakistani Rupee', country: 'Pakistan' },
+        { code: 'BDT', name: 'Bangladeshi Taka', country: 'Bangladesh' },
+        { code: 'LKR', name: 'Sri Lankan Rupee', country: 'Sri Lanka' }
     ];
     const BUDGET_STORAGE_KEY = 'pishukkan_budget';
+    const GOLD_STORAGE_KEY = 'pishukkan_gold_currency';
+    const GOLD_UNIT_STORAGE_KEY = 'pishukkan_gold_unit';
+    const GOLD_SPOT_URL = 'https://api.gold-api.com/price/XAU';
+    const FX_FALLBACK_URL = 'https://open.er-api.com/v6/latest/USD';
+    const TV_XAU_CURRENCIES = new Set([
+        'USD', 'EUR', 'GBP', 'JPY', 'AUD', 'CAD', 'CHF', 'CNY',
+        'INR', 'AED', 'SAR', 'SGD', 'NZD', 'HKD', 'MYR', 'THB', 'IDR', 'PHP'
+    ]);
+    const TROY_OUNCE_GRAMS = 31.1034768;
+    const GOLD_UNITS = {
+        gram: { grams: 1, label: 'gram' },
+        pavan: { grams: 8, label: 'pavan' },
+        tola: { grams: 11.6638038, label: 'tola' },
+        oz: { grams: TROY_OUNCE_GRAMS, label: 'troy oz' },
+        kg: { grams: 1000, label: 'kg' }
+    };
     const RATES_URL = code => `https://www.floatrates.com/daily/${code}.json`;
 
     // ---------- Shared helpers ----------
@@ -170,6 +186,9 @@
                 v.style.display = v === view ? 'block' : 'none';
             });
             dashboard.style.display = view ? 'none' : 'grid';
+            if (view) {
+                view.dispatchEvent(new CustomEvent('tool:open'));
+            }
         }
 
         $$('[data-open-tool]').forEach(button => {
@@ -194,7 +213,9 @@
         function renderOptions(filter = '') {
             const query = filter.toLowerCase();
             const matches = CURRENCIES.filter(c =>
-                c.code.toLowerCase().includes(query) || c.name.toLowerCase().includes(query));
+                c.code.toLowerCase().includes(query) ||
+                c.name.toLowerCase().includes(query) ||
+                c.country.toLowerCase().includes(query));
 
             list.replaceChildren(...matches.map(currency => {
                 const option = document.createElement('li');
@@ -206,7 +227,7 @@
                 code.textContent = currency.code;
                 const name = document.createElement('span');
                 name.className = 'currency-name';
-                name.textContent = currency.name;
+                name.textContent = `${currency.country} — ${currency.name}`;
                 option.append(code, name);
 
                 option.addEventListener('click', () => {
@@ -398,9 +419,172 @@
         updateExchangeRate();
     }
 
+    // ---------- Gold price tracker ----------
+
+    function initGold() {
+        const tool = $('#goldTool');
+        if (!tool) return;
+
+        const currencyInput = $('#goldCurrencyName');
+        const unitSelect = $('#goldUnitSelect');
+        const refreshBtn = $('#goldRefreshBtn');
+        const statusEl = $('#goldStatus');
+        const chartWrap = $('#goldChartWrap');
+        const primaryLabel = $('#goldPrimaryLabel');
+        const unitTags = $$('.gold-unit-tag', tool);
+        let lastChartKey = '';
+        let lastSpotUsd = null;
+        let lastFxRate = null;
+        let lastCurrency = 'USD';
+
+        function renderPrices() {
+            const unitKey = GOLD_UNITS[unitSelect.value] ? unitSelect.value : 'gram';
+            const unit = GOLD_UNITS[unitKey];
+            storage.set(GOLD_UNIT_STORAGE_KEY, unitKey);
+
+            primaryLabel.textContent = `24K gold per ${unit.label}`;
+            unitTags.forEach(tag => {
+                tag.textContent = `per ${unit.label}`;
+            });
+
+            if (lastSpotUsd === null || lastFxRate === null) return;
+
+            const perOunce = lastSpotUsd * lastFxRate;
+            const perGram24 = perOunce / TROY_OUNCE_GRAMS;
+            const price24 = perGram24 * unit.grams;
+            const price22 = price24 * (22 / 24);
+            const price21 = price24 * (21 / 24);
+            const price18 = price24 * (18 / 24);
+            const fmt = value => `${formatCurrency(value)} ${lastCurrency}`;
+
+            $('#goldPrimaryPrice').textContent = fmt(price24);
+            $('#goldPrice24k').textContent = fmt(price24);
+            $('#goldPrice22k').textContent = fmt(price22);
+            $('#goldPrice21k').textContent = fmt(price21);
+            $('#goldPrice18k').textContent = fmt(price18);
+        }
+
+        function activeTheme() {
+            const explicit = document.documentElement.dataset.theme;
+            if (explicit === 'light' || explicit === 'dark') return explicit;
+            return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+
+        function chartSymbolFor(code) {
+            if (code === 'USD' || !TV_XAU_CURRENCIES.has(code)) return 'OANDA:XAUUSD';
+            return `FX_IDC:XAU${code}`;
+        }
+
+        function renderChart(code) {
+            const theme = activeTheme();
+            const symbol = chartSymbolFor(code);
+            const chartKey = `${symbol}:${theme}`;
+            if (lastChartKey === chartKey && chartWrap.childElementCount > 0) return;
+            lastChartKey = chartKey;
+
+            const container = document.createElement('div');
+            container.className = 'tradingview-widget-container';
+            const widget = document.createElement('div');
+            widget.className = 'tradingview-widget-container__widget';
+            const script = document.createElement('script');
+            script.type = 'text/javascript';
+            script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+            script.async = true;
+            script.textContent = JSON.stringify({
+                autosize: true,
+                symbol,
+                interval: 'D',
+                timezone: 'Etc/UTC',
+                theme,
+                style: '3',
+                locale: 'en',
+                allow_symbol_change: true,
+                calendar: false,
+                support_host: 'https://www.tradingview.com'
+            });
+            container.append(widget, script);
+            chartWrap.replaceChildren(container);
+        }
+
+        async function fetchUsdRate(target) {
+            if (target === 'USD') return 1;
+            try {
+                const res = await fetch(RATES_URL('usd'));
+                if (res.ok) {
+                    const rates = await res.json();
+                    const rate = parseFloat(rates[target.toLowerCase()]?.rate);
+                    if (!isNaN(rate)) return rate;
+                }
+            } catch (e) { /* fall through to backup FX API */ }
+
+            const fallbackRes = await fetch(FX_FALLBACK_URL);
+            if (!fallbackRes.ok) throw new Error(`FX HTTP ${fallbackRes.status}`);
+            const fallbackData = await fallbackRes.json();
+            const rate = parseFloat(fallbackData.rates?.[target]);
+            if (isNaN(rate)) throw new Error(`Missing rate for ${target}`);
+            return rate;
+        }
+
+        async function updatePrices(code) {
+            const target = code.toUpperCase();
+            storage.set(GOLD_STORAGE_KEY, target);
+            statusEl.textContent = 'Fetching live gold spot & FX rate…';
+            renderChart(target);
+
+            try {
+                const spotPromise = fetch(GOLD_SPOT_URL).then(r => {
+                    if (!r.ok) throw new Error(`Spot HTTP ${r.status}`);
+                    return r.json();
+                });
+                const [spotData, fxRate] = await Promise.all([spotPromise, fetchUsdRate(target)]);
+                const spotUsd = parseFloat(spotData.price);
+                if (isNaN(spotUsd)) throw new Error('Invalid spot price');
+
+                lastSpotUsd = spotUsd;
+                lastFxRate = fxRate;
+                lastCurrency = target;
+                renderPrices();
+
+                const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const chartNote = target !== 'USD' && !TV_XAU_CURRENCIES.has(target)
+                    ? ` · Chart in XAU/USD (converted to ${target} above)`
+                    : '';
+                statusEl.textContent = `Spot XAU/USD $${spotUsd.toFixed(2)} · 1 troy oz = 31.1035 g · 1 pavan = 8 g · 1 tola = 11.6638 g${chartNote} · Updated ${time}`;
+            } catch (error) {
+                console.error('Gold price error:', error);
+                statusEl.textContent = 'Could not load live spot rate right now. Chart remains interactive below.';
+            }
+        }
+
+        const saved = storage.get(GOLD_STORAGE_KEY);
+        if (saved && CURRENCIES.some(c => c.code === saved)) {
+            currencyInput.value = saved;
+        }
+        const savedUnit = storage.get(GOLD_UNIT_STORAGE_KEY);
+        if (savedUnit && GOLD_UNITS[savedUnit]) {
+            unitSelect.value = savedUnit;
+        }
+        renderPrices();
+
+        initCurrencyPicker($('#goldCurrencySelect'), code => updatePrices(code));
+        unitSelect.addEventListener('change', renderPrices);
+        refreshBtn.addEventListener('click', () => updatePrices(currencyInput.value));
+        tool.addEventListener('tool:open', () => updatePrices(currencyInput.value));
+
+        const themeBtn = $('#themeToggle');
+        if (themeBtn) {
+            themeBtn.addEventListener('click', () => {
+                if (tool.style.display === 'block') {
+                    setTimeout(() => renderChart(currencyInput.value), 0);
+                }
+            });
+        }
+    }
+
     // ---------- Start ----------
 
     initToolNavigation();
     initCalculators();
     initBudget();
+    initGold();
 })();

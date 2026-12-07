@@ -1625,6 +1625,67 @@ textarea.input {
     text-overflow: ellipsis;
 }
 
+/* Gold price tracker */
+.gold-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.gold-unit-select {
+    font-family: var(--font-mono);
+    cursor: pointer;
+}
+
+.gold-unit-select option {
+    background: var(--bg-raised);
+    color: var(--fg);
+}
+
+.gold-karats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 24px;
+    border-top: 1px solid var(--line);
+}
+
+.gold-karats-grid > div {
+    padding: 16px 16px 0 0;
+}
+
+.gold-karats-grid > div + div {
+    padding-left: 16px;
+    border-left: 1px solid var(--line);
+}
+
+.gold-karats-grid > div > span:last-child {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 17px;
+}
+
+.gold-status {
+    margin: 14px 0 32px;
+    color: var(--subtle);
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+.gold-chart-wrap {
+    height: 480px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-raised);
+}
+
+.gold-chart-wrap .tradingview-widget-container,
+.gold-chart-wrap .tradingview-widget-container__widget {
+    width: 100%;
+    height: 100%;
+}
+
 /* ---------- Services ---------- */
 .offers {
     margin-top: 48px;
@@ -2406,8 +2467,23 @@ kbd {
     }
 
     .budget-grid,
-    .budget-settings {
+    .budget-settings,
+    .gold-controls {
         grid-template-columns: 1fr;
+    }
+
+    .gold-karats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 0;
+    }
+
+    .gold-karats-grid > div:nth-child(3) {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .gold-chart-wrap {
+        height: 380px;
     }
 
     .index-row {

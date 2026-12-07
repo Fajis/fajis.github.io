@@ -81,3 +81,14 @@
   breakdown:
     - { id: totalIncome, label: Total income }
     - { id: totalExpenses, label: Total spending }
+
+# The gold price tracker has its own markup (_includes/tool-gold.html)
+- id: goldTool
+  code: GLD
+  name: Gold Price
+  summary: Live gold chart and rates by country, currency, and weight unit
+  custom: gold
+  result: { id: goldPrimaryPrice, label: 24K gold per gram }
+  breakdown:
+    - { id: goldPrice22k, label: 22K per gram }
+    - { id: goldPerOunce, label: Spot per troy oz }

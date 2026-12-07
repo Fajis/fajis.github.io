@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gold Price Tracker</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <main class="popup">
+        <header class="header">
+            <div>
+                <span class="eyebrow">XAU LIVE</span>
+                <h1>Gold Price</h1>
+            </div>
+            <button type="button" id="refreshBtn" class="btn-ghost">Refresh</button>
+        </header>
+
+        <section class="controls">
+            <label class="field">
+                <span>Country / Currency</span>
+                <select id="currencySelect"></select>
+            </label>
+            <label class="field">
+                <span>Unit</span>
+                <select id="unitSelect">
+                    <option value="gram">Gram (1 g)</option>
+                    <option value="pavan">Pavan (8 g)</option>
+                    <option value="tola">Tola (11.6638 g)</option>
+                    <option value="oz">Troy Ounce (31.1035 g)</option>
+                    <option value="kg">Kilogram (1,000 g)</option>
+                </select>
+            </label>
+        </section>
+
+        <section class="karat-grid" aria-live="polite">
+            <div class="karat-card is-primary">
+                <span class="karat-label">24K <span class="unit-tag">per pavan</span></span>
+                <strong id="price24k">—</strong>
+            </div>
+            <div class="karat-card">
+                <span class="karat-label">22K <span class="unit-tag">per pavan</span></span>
+                <strong id="price22k">—</strong>
+            </div>
+            <div class="karat-card">
+                <span class="karat-label">21K <span class="unit-tag">per pavan</span></span>
+                <strong id="price21k">—</strong>
+            </div>
+            <div class="karat-card">
+                <span class="karat-label">18K <span class="unit-tag">per pavan</span></span>
+                <strong id="price18k">—</strong>
+            </div>
+        </section>
+
+        <section class="alert-box">
+            <div class="alert-head">
+                <label class="toggle">
+                    <input type="checkbox" id="alertEnabled">
+                    <span>Alert when below target</span>
+                </label>
+                <div class="alert-head-right">
+                    <button type="button" id="testAlertBtn" class="btn-link">Test</button>
+                    <span class="alert-state" id="alertState">Off</span>
+                </div>
+            </div>
+            <div class="alert-inputs">
+                <label class="field">
+                    <span>Karat</span>
+                    <select id="alertKarat">
+                        <option value="24">24K</option>
+                        <option value="22">22K</option>
+                        <option value="21">21K</option>
+                        <option value="18">18K</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span>Target (<span id="targetUnitCurrency">pavan · BHD</span>)</span>
+                    <input type="number" id="targetPrice" step="0.001" min="0" placeholder="0.000">
+                </label>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <span id="statusText">Loading live spot…</span>
+            <a href="https://fajis.is-a.dev/tools" target="_blank" rel="noopener">Live Chart ↗</a>
+        </footer>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
