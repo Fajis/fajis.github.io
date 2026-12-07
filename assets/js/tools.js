@@ -191,6 +191,15 @@
             }
         }
 
+        function openFromHash() {
+            const id = window.location.hash.slice(1);
+            if (!id) return;
+            const target = document.getElementById(id);
+            if (target && target.classList.contains('tool-view')) {
+                showView(target);
+            }
+        }
+
         $$('[data-open-tool]').forEach(button => {
             button.addEventListener('click', () => {
                 showView(document.getElementById(button.dataset.openTool));
@@ -198,8 +207,16 @@
             });
         });
         $$('[data-close-tool]').forEach(button => {
-            button.addEventListener('click', () => showView(null));
+            button.addEventListener('click', () => {
+                if (window.location.hash) {
+                    history.replaceState(null, '', window.location.pathname);
+                }
+                showView(null);
+            });
         });
+
+        openFromHash();
+        window.addEventListener('hashchange', openFromHash);
     }
 
     // ---------- Searchable currency picker ----------
