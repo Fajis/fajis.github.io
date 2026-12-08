@@ -28,7 +28,20 @@ function darkenElement(el) {
 
     const cs = getComputedStyle(el);
     const bg = parseRgb(cs.backgroundColor);
-    if (bg && bg.lum > 0.52) {
+    const hasGradient = cs.backgroundImage && cs.backgroundImage.includes('gradient(');
+
+    if (hasGradient) {
+        if (!el.hasAttribute('data-dm-bgimg')) {
+            el.setAttribute('data-dm-bgimg', el.style.getPropertyValue('background-image'));
+        }
+        el.style.setProperty('background-image', 'none', 'important');
+        if (!bg || bg.lum > 0.45) {
+            if (!el.hasAttribute('data-dm-bg')) {
+                el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
+            }
+            el.style.setProperty('background-color', '#161616', 'important');
+        }
+    } else if (bg && bg.lum > 0.5) {
         if (!el.hasAttribute('data-dm-bg')) {
             el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
         }
@@ -37,11 +50,19 @@ function darkenElement(el) {
     }
 
     const fg = parseRgb(cs.color);
-    if (fg && fg.lum < 0.45) {
+    if (fg && fg.lum < 0.55) {
         if (!el.hasAttribute('data-dm-fg')) {
             el.setAttribute('data-dm-fg', el.style.getPropertyValue('color'));
         }
         el.style.setProperty('color', tag === 'A' ? '#ffb000' : '#e5e5e5', 'important');
+    }
+
+    const border = parseRgb(cs.borderTopColor);
+    if (border && border.lum > 0.6) {
+        if (!el.hasAttribute('data-dm-bd')) {
+            el.setAttribute('data-dm-bd', el.style.getPropertyValue('border-color'));
+        }
+        el.style.setProperty('border-color', '#2c2c2c', 'important');
     }
 }
 
@@ -60,6 +81,12 @@ function darkenTree(root) {
 }
 
 function restoreTree() {
+    document.querySelectorAll('[data-dm-bgimg]').forEach(el => {
+        const prev = el.getAttribute('data-dm-bgimg');
+        if (prev) el.style.setProperty('background-image', prev);
+        else el.style.removeProperty('background-image');
+        el.removeAttribute('data-dm-bgimg');
+    });
     document.querySelectorAll('[data-dm-bg]').forEach(el => {
         const prev = el.getAttribute('data-dm-bg');
         if (prev) el.style.setProperty('background-color', prev);
@@ -71,6 +98,12 @@ function restoreTree() {
         if (prev) el.style.setProperty('color', prev);
         else el.style.removeProperty('color');
         el.removeAttribute('data-dm-fg');
+    });
+    document.querySelectorAll('[data-dm-bd]').forEach(el => {
+        const prev = el.getAttribute('data-dm-bd');
+        if (prev) el.style.setProperty('border-color', prev);
+        else el.style.removeProperty('border-color');
+        el.removeAttribute('data-dm-bd');
     });
 }
 
