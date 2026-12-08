@@ -77,55 +77,6 @@
 
     <!-- Center Hero -->
     <section class="hero">
-      <!-- Inline Startup Setup (non-blocking, shows live interactive background) -->
-      <div id="guide-inline" class="guide-card hidden" role="region" aria-label="FocusTab Setup">
-        <div class="guide-top">
-          <span class="guide-badge">FocusTab Setup</span>
-          <button id="guide-skip" class="text-btn" type="button">Skip</button>
-        </div>
-        <div class="guide-progress">
-          <div id="guide-progress-bar" class="guide-progress-bar"></div>
-        </div>
-
-        <div class="guide-step" data-step="0">
-          <h2 id="guide-title">Welcome to FocusTab</h2>
-          <p class="guide-sub">Your interactive New Tab dashboard with clock, Hijri date, focus, prayer countdown, Calc, FX, Gold, Crypto, and Tasks.</p>
-          <div class="guide-field">
-            <label for="guide-name">What should we call you?</label>
-            <input id="guide-name" type="text" placeholder="Your name" maxlength="28">
-          </div>
-          <label class="toggle-row"><input id="guide-24h" type="checkbox" checked> Use 24-hour clock</label>
-        </div>
-
-        <div class="guide-step hidden" data-step="1">
-          <h2>Choose Your Atmosphere</h2>
-          <p class="guide-sub">Move your cursor or click the sky to interact with the live backdrop.</p>
-          <div id="guide-themes" class="guide-themes"></div>
-        </div>
-
-        <div class="guide-step hidden" data-step="2">
-          <h2>Quick Tour &amp; Location</h2>
-          <p class="guide-sub">Set your city for live Prayer Times and see where everything lives:</p>
-          <div class="guide-loc-row">
-            <input id="guide-city" type="text" placeholder="City (e.g. Riyadh)">
-            <select id="guide-country" aria-label="Country"></select>
-            <button id="guide-detect" class="pill-btn" type="button">Auto-detect</button>
-          </div>
-          <div id="guide-detect-status" class="detect-status"></div>
-          <div class="tour-grid">
-            <div class="tour-item"><strong>Top Bar</strong><span>Quick Links, Multi-Search &amp; Prayer Countdown</span></div>
-            <div class="tour-item"><strong>Center</strong><span>Click clock for 12h/24h · Set Daily Focus</span></div>
-            <div class="tour-item"><strong>Widget Dock</strong><span>Calc, FX &amp; Gold, Crypto &amp; Quick Tasks</span></div>
-            <div class="tour-item"><strong>Bottom Bar</strong><span>Animated Themes, Quotes &amp; Settings</span></div>
-          </div>
-        </div>
-
-        <div class="guide-actions">
-          <button id="guide-back" class="pill-btn hidden" type="button">Back</button>
-          <button id="guide-next" class="btn-primary guide-next" type="button">Continue</button>
-        </div>
-      </div>
-
       <div id="hero-main" class="hero-main">
         <div id="clock" class="clock anim-in" style="--delay: 0.1s" title="Click to toggle 12h / 24h">00:00</div>
         <div class="greeting-row anim-in" style="--delay: 0.18s">
@@ -252,8 +203,62 @@
             <form id="task-form" class="task-form">
               <input id="task-input" type="text" placeholder="New task..." maxlength="80" autocomplete="off">
             </form>
+        <!-- Dark Mode / Display -->
+        <div class="popover-anchor" id="darkmode-wrap">
+          <button id="darkmode-btn" class="dock-pill icon-pill" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <span>Dark Mode</span>
+          </button>
+          <div id="darkmode-popover" class="popover popover-up popover-right hidden">
+            <div class="popover-header">
+              <span>Smart Dark Mode</span>
+              <button id="dm-reset" class="text-btn" type="button">Reset</button>
+            </div>
+            <div class="settings-body">
+              <div class="setting-field">
+                <span>Brightness (<span id="dm-b-val">100</span>%)</span>
+                <input id="dm-brightness" type="range" min="60" max="125" value="100">
+              </div>
+              <div class="setting-field">
+                <span>Contrast (<span id="dm-c-val">100</span>%)</span>
+                <input id="dm-contrast" type="range" min="75" max="125" value="100">
+              </div>
+              <div class="setting-field">
+                <span>Warmth / Sepia (<span id="dm-s-val">0</span>%)</span>
+                <input id="dm-sepia" type="range" min="0" max="60" value="0">
+              </div>
+              <a class="dm-ext-link" href="https://fajis.github.io/downloads/smart-dark-mode-extension.zip" target="_blank" rel="noopener">Get Smart Dark Mode for all websites ↗</a>
+            </div>
           </div>
         </div>
+        </div>
+      </div>
+
+      <!-- Non-modal Floating Quick Setup Strip -->
+      <div id="guide-strip" class="guide-strip hidden" role="region" aria-label="Quick Setup">
+        <div class="guide-tabs">
+          <button type="button" class="guide-tab active" data-tab="0">1. Profile</button>
+          <button type="button" class="guide-tab" data-tab="1">2. Atmosphere</button>
+          <button type="button" class="guide-tab" data-tab="2">3. Location</button>
+          <button type="button" id="guide-done" class="btn-primary guide-done-btn">Done</button>
+        </div>
+
+        <div class="guide-pane" data-pane="0">
+          <input id="guide-name" type="text" placeholder="Your name" maxlength="28">
+          <label class="toggle-row"><input id="guide-24h" type="checkbox" checked> 24h clock</label>
+          <span class="guide-hint">Tip: Click the clock or name above anytime to edit.</span>
+        </div>
+
+        <div class="guide-pane hidden" data-pane="1">
+          <div id="guide-themes" class="guide-swatches"></div>
+          <span class="guide-hint">Move cursor or click empty sky to interact.</span>
+        </div>
+
+        <div class="guide-pane hidden" data-pane="2">
+          <input id="guide-city" type="text" placeholder="City">
+          <select id="guide-country" aria-label="Country"></select>
+          <button id="guide-detect" class="pill-btn" type="button">Auto-detect</button>
+          <span id="guide-detect-status" class="guide-hint"></span>
         </div>
       </div>
     </section>

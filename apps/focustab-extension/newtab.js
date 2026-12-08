@@ -143,6 +143,9 @@
     fxCache: null,
     goldCache: null,
     cryptoCache: null,
+    dmBrightness: 100,
+    dmContrast: 100,
+    dmSepia: 0,
     showSearch: true,
     showLinks: true,
     showPrayer: true,
@@ -766,14 +769,29 @@
     renderPrayerUI();
   }
 
-  /* Startup Guide */
+  function renderDarkModeFilter() {
+    const b = state.dmBrightness ?? 100;
+    const c = state.dmContrast ?? 100;
+    const s = state.dmSepia ?? 0;
+    document.documentElement.style.filter = (b === 100 && c === 100 && s === 0)
+      ? ''
+      : `brightness(${b}%) contrast(${c}%) sepia(${s}%)`;
+    $('dm-brightness').value = b;
+    $('dm-contrast').value = c;
+    $('dm-sepia').value = s;
+    $('dm-b-val').textContent = b;
+    $('dm-c-val').textContent = c;
+    $('dm-s-val').textContent = s;
+  }
+
+  /* Non-modal Floating Guide Strip */
   function renderGuideThemes() {
     const wrap = $('guide-themes');
     wrap.innerHTML = '';
     THEMES.forEach((t, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'guide-theme-card' + (state.themeIdx === idx && !state.customBgUrl ? ' active' : '');
+      btn.className = 'guide-swatch' + (state.themeIdx === idx && !state.customBgUrl ? ' active' : '');
       btn.style.background = t.bg;
       btn.textContent = t.name;
       btn.addEventListener('click', () => {
@@ -789,12 +807,12 @@
 
   function showGuideStep(step) {
     guideStep = Math.max(0, Math.min(2, step));
-    document.querySelectorAll('.guide-step').forEach(el => {
-      el.classList.toggle('hidden', Number(el.dataset.step) !== guideStep);
+    document.querySelectorAll('.guide-tab').forEach(el => {
+      el.classList.toggle('active', Number(el.dataset.tab) === guideStep);
     });
-    $('guide-progress-bar').style.width = `${((guideStep + 1) / 3) * 100}%`;
-    $('guide-back').classList.toggle('hidden', guideStep === 0);
-    $('guide-next').textContent = guideStep === 2 ? 'Launch FocusTab' : 'Continue';
+    document.querySelectorAll('.guide-pane').forEach(el => {
+      el.classList.toggle('hidden', Number(el.dataset.pane) !== guideStep);
+    });
   }
 
   function openGuide() {
@@ -804,8 +822,7 @@
     $('guide-detect-status').textContent = '';
     renderGuideThemes();
     showGuideStep(0);
-    $('hero-main').classList.add('hidden');
-    $('guide-inline').classList.remove('hidden');
+    $('guide-strip').classList.remove('hidden');
   }
 
   function finishGuide() {
@@ -819,8 +836,7 @@
     state.prayerCountry = $('guide-country').value || state.prayerCountry;
     state.guideSeen = true;
     saveState();
-    $('guide-inline').classList.add('hidden');
-    $('hero-main').classList.remove('hidden');
+    $('guide-strip').classList.add('hidden');
     syncLocationInputs();
     renderClockAndGreeting();
     renderVisibility();
@@ -851,6 +867,7 @@
     togglePopover('fx-btn', 'fx-popover');
     togglePopover('crypto-btn', 'crypto-popover');
     togglePopover('tasks-btn', 'tasks-popover');
+    togglePopover('darkmode-btn', 'darkmode-popover');
     togglePopover('settings-btn', 'settings-popover');
 
     document.addEventListener('click', e => {
@@ -1039,13 +1056,49 @@
       reader.readAsDataURL(file);
     });
 
-    $('open-guide-btn').addEventListener('click', openGuide);
-    $('guide-skip').addEventListener('click', finishGuide);
-    $('guide-back').addEventListener('click', () => showGuideStep(guideStep - 1));
-    $('guide-next').addEventListener('click', () => {
-      if (guideStep < 2) showGuideStep(guideStep + 1);
-      else finishGuide();
+    $('dm-brightness').addEventListener('input', () => {
+      state.dmBrightness = Number($('dm-brightness').value);
+      saveState();
+      renderDarkModeFilter();
     });
+    $('dm-contrast').addEventListener('input', () => {
+      state.dmContrast = Number($('dm-contrast').value);
+      saveState();
+      renderDarkModeFilter();
+    });
+    $('dm-sepia').addEventListener('input', () => {
+      state.dmSepia = Number($('dm-sepia').value);
+      saveState();
+      renderDarkModeFilter();
+    });
+    $('dm-reset').addEventListener('click', () => {
+      state.dmBrightness = 100;
+      state.dmContrast = 100;
+      state.dmSepia = 0;
+      saveState();
+      renderDarkModeFilter();
+    });
+
+    $('open-guide-btn').addEventListener('click', () => {
+      if ($('guide-strip').classList.contains('hidden')) openGuide();
+      else $('guide-strip').classList.add('hidden');
+    });
+    document.querySelectorAll('.guide-tab').forEach(btn => {
+      btn.addEventListener('click', () => showGuideStep(Number(btn.dataset.tab)));
+    });
+    $('guide-name').addEventListener('input', () => {
+      const val = $('guide-name').value.trim() || 'Friend';
+      state.name = val;
+      $('greeting-name').textContent = val;
+      saveState();
+    });
+    $('guide-24h').addEventListener('change', () => {
+      state.use24h = $('guide-24h').checked;
+      saveState();
+      renderClockAndGreeting();
+      renderVisibility();
+    });
+    $('guide-done').addEventListener('click', finishGuide);
   }
 
   async function init() {
@@ -1057,6 +1110,7 @@
 
     renderClockAndGreeting();
     renderBackground();
+    renderDarkModeFilter();
     renderFocus();
     renderLinks();
     renderTasks();

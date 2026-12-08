@@ -648,134 +648,125 @@ html, body {
   animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Inline Startup Guide Card */
-.guide-card {
+/* Non-modal Floating Quick Setup Strip */
+.guide-strip {
+  margin-top: 22px;
   width: 100%;
-  max-width: 500px;
-  background: rgba(18, 22, 30, 0.62);
+  max-width: 700px;
+  background: rgba(16, 20, 27, 0.68);
   backdrop-filter: blur(22px);
   border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 24px 26px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+  border-radius: 20px;
+  padding: 12px 16px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
-  gap: 15px;
-  text-align: left;
-  animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  gap: 10px;
+  animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.guide-top {
+.guide-tabs {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-}
-
-.guide-badge {
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.guide-progress {
-  height: 4px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.guide-progress-bar {
-  height: 100%;
-  width: 33.3%;
-  background: #e2e5ea;
-  transition: width 0.3s ease;
-}
-
-.guide-step h2 {
-  font-size: 22px;
-  margin-bottom: 6px;
-}
-
-.guide-sub {
-  font-size: 13.5px;
-  color: var(--fg-muted);
-  line-height: 1.45;
-  margin-bottom: 14px;
-}
-
-.guide-field {
-  display: flex;
-  flex-direction: column;
   gap: 6px;
-  margin-bottom: 12px;
-  font-size: 13px;
+  flex-wrap: wrap;
 }
 
-.guide-themes {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-.guide-theme-card {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px;
-  cursor: pointer;
-  text-align: left;
-  color: var(--fg);
+.guide-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--fg-muted);
+  border-radius: 999px;
+  padding: 5px 12px;
   font-size: 12.5px;
-  font-weight: 500;
-  height: 62px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.guide-tab:hover {
+  color: var(--fg);
+  background: var(--hover);
+}
+
+.guide-tab.active {
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--border);
+}
+
+.guide-done-btn {
+  margin-left: auto;
+  padding: 5px 14px;
+  font-size: 12.5px;
+}
+
+.guide-pane {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.guide-pane input[type="text"],
+.guide-pane select {
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  outline: none;
+  min-width: 140px;
+}
+
+.guide-pane select option {
+  background: var(--surface-solid);
+  color: var(--fg);
+}
+
+.guide-hint {
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+
+.guide-swatches {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.guide-swatch {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--fg);
+  font-size: 12px;
+  cursor: pointer;
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
-.guide-theme-card:hover {
-  transform: translateY(-2px);
+.guide-swatch:hover {
+  transform: translateY(-1px);
 }
 
-.guide-theme-card.active {
+.guide-swatch.active {
   border-color: #ffffff;
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
 }
 
-.tour-grid {
-  margin-top: 12px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-}
-
-.tour-item {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  font-size: 12px;
-}
-
-.tour-item span {
-  color: var(--fg-muted);
-}
-
-.guide-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
+.dm-ext-link {
+  display: inline-block;
   margin-top: 4px;
+  font-size: 12px;
+  color: var(--fg-muted);
+  text-decoration: none;
 }
 
-.guide-next {
-  padding: 8px 18px;
-  font-size: 13px;
+.dm-ext-link:hover {
+  color: var(--fg);
+  text-decoration: underline;
 }
 
 .hidden {
