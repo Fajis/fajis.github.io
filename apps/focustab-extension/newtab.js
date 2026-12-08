@@ -994,10 +994,6 @@
       });
     });
 
-    document.addEventListener('click', e => {
-      if (!e.target.closest('.popover-anchor')) closeAllPopovers(null);
-    });
-
     $('clock').addEventListener('click', () => {
       state.use24h = !state.use24h;
       saveState();
