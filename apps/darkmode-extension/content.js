@@ -48,7 +48,7 @@ function onPointerOver(e) {
     if (activeHoverEl) resetHover(activeHoverEl);
 
     const cs = getComputedStyle(target);
-    const hasImageBg = cs.backgroundImage && cs.backgroundImage.includes('url(') && !cs.backgroundImage.includes('data:image/svg+xml');
+    const hasImageBg = cs.backgroundImage && cs.backgroundImage.includes('url(');
     const isMediaOnly = Boolean(target.querySelector('img, picture, video')) && !target.textContent.trim();
     if (hasImageBg || isMediaOnly) return;
 
