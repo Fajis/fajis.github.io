@@ -506,6 +506,9 @@ function updateBaseStyle(enabled, settings) {
         a {
             color: #f3f4f6 !important;
         }
+        img, picture, video {
+            mix-blend-mode: normal !important;
+        }
         *:focus, *:focus-visible {
             outline-color: #6b7280 !important;
         }
