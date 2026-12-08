@@ -18,7 +18,24 @@ body {
     font-size: 13px;
 }
 
-.popup { padding: 16px; }
+.popup {
+    padding: 16px;
+    animation: popupIn 0.18s ease-out;
+}
+
+@keyframes popupIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rowIn {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .popup, .task { animation: none; transition: none; }
+}
 
 .header {
     display: flex;
@@ -60,16 +77,23 @@ h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
 .tab {
     padding: 7px 8px;
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 6px;
     background: var(--bg-raised);
     color: var(--muted);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 11px;
     cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.tab:hover {
+    color: var(--fg);
+    background: var(--bg-hover);
 }
 
 .tab.is-active {
     border-color: var(--accent);
+    background: rgba(255, 176, 0, 0.08);
     color: var(--accent);
 }
 
@@ -116,15 +140,17 @@ h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 10px;
+    padding: 9px 10px;
     border: 1px solid var(--line);
     border-radius: 6px;
     background: var(--bg-raised);
-    transition: border-color 0.15s, background-color 0.15s, opacity 0.15s;
+    animation: rowIn 0.16s ease-out;
+    transition: border-color 0.15s, background-color 0.15s, transform 0.15s, opacity 0.15s;
 }
 
 .task:hover {
     background: var(--bg-hover);
+    border-color: #303030;
 }
 
 .task.is-dragging {
@@ -178,6 +204,7 @@ h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
 .task-check:checked {
     border-color: var(--accent);
     background: var(--accent);
+    transform: scale(1.06);
 }
 
 .task-check:checked::after {

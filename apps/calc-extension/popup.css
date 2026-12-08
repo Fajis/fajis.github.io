@@ -17,7 +17,19 @@ body {
     font-size: 13px;
 }
 
-.popup { padding: 16px; }
+.popup {
+    padding: 16px;
+    animation: popupIn 0.18s ease-out;
+}
+
+@keyframes popupIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .popup, .tab, .result-card { animation: none; transition: none; }
+}
 
 .header {
     display: flex;
