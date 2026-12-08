@@ -240,22 +240,35 @@ function restoreRootCssVars() {
     savedRootVars.clear();
 }
 
-function recolorGradient(bgImage) {
+function findAncestorBg(el) {
+    let cur = el ? el.parentElement : null;
+    for (let i = 0; i < 6 && cur; i++, cur = cur.parentElement) {
+        if (cur.hasAttribute && cur.hasAttribute('data-dm-bg')) {
+            const c = parseColor(getComputedStyle(cur).backgroundColor);
+            if (c && c.a >= 0.85) return getComputedStyle(cur).backgroundColor;
+        }
+    }
+    return '#16181c';
+}
+
+function recolorGradient(bgImage, fadeTarget) {
+    const isFade = /transparent|,\s*0(?:\.0+)?\s*\)|\/\s*0(?:\.0+)?%?\s*\)/i.test(bgImage);
     let out = bgImage.replace(/color-mix\((?:[^()]|\([^()]*\))*\)/gi, match => {
         if (/transparent/i.test(match)) {
-            return /\b0(?:\.0+)?%/.test(match) ? 'rgba(0, 0, 0, 0)' : 'rgba(31, 34, 40, 0.45)';
+            return /\b0(?:\.0+)?%/.test(match) ? 'rgba(0, 0, 0, 0)' : 'rgba(22, 24, 28, 0.45)';
         }
-        return '#2a2e36';
+        return isFade ? fadeTarget : '#2a2e36';
     });
     let idx = 0;
-    const palette = ['#22252a', '#2c3037', '#353a44'];
+    const palette = isFade ? [fadeTarget] : ['#22252a', '#2c3037', '#353a44'];
     return out.replace(/color\([^)]+\)|rgba?\([^)]+\)|hsla?\([^)]+\)|oklch\([^)]+\)|oklab\([^)]+\)|#[0-9a-f]{3,8}/gi, match => {
         if (/,\s*0(?:\.0+)?\s*\)$|\/\s*0(?:\.0+)?%?\s*\)$/i.test(match)) {
             return 'rgba(0, 0, 0, 0)';
         }
         const c = parseColor(match);
         if (!c) return palette[idx++ % palette.length];
-        if (c.a < 0.95) return `rgba(31, 34, 40, ${c.a.toFixed(2)})`;
+        if (c.a < 0.95) return `rgba(22, 24, 28, ${c.a.toFixed(2)})`;
+        if (isFade) return fadeTarget;
         if (c.lum > 0.75) return '#22252a';
         if (c.lum > 0.45) return '#2a2e36';
         return '#363b45';
@@ -346,7 +359,7 @@ function darkenElement(el) {
         if (!el.hasAttribute('data-dm-bgimg')) {
             el.setAttribute('data-dm-bgimg', el.style.getPropertyValue('background-image'));
         }
-        el.style.setProperty('background-image', recolorGradient(cs.backgroundImage), 'important');
+        el.style.setProperty('background-image', recolorGradient(cs.backgroundImage, findAncestorBg(el)), 'important');
         if (bg && bg.a >= 0.35 && !isOverlayOverMedia) {
             if (!el.hasAttribute('data-dm-bg')) {
                 el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
