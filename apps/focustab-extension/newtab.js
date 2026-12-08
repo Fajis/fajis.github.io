@@ -977,6 +977,23 @@
     togglePopover('crypto-btn', 'crypto-popover');
     togglePopover('settings-btn', 'settings-popover');
 
+    document.querySelectorAll('.popover .popover-header').forEach(header => {
+      if (header.querySelector('.popover-close')) return;
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'icon-btn popover-close';
+      closeBtn.title = 'Close';
+      closeBtn.setAttribute('aria-label', 'Close');
+      closeBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+      closeBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        const pop = closeBtn.closest('.popover');
+        if (pop) pop.classList.add('hidden');
+      });
+      const actions = header.querySelector('.inline-row');
+      (actions || header).appendChild(closeBtn);
+    });
+
     $('weather-unit').addEventListener('change', () => {
       state.weatherUnit = $('weather-unit').value;
       saveState();
