@@ -398,6 +398,7 @@
     $('focus-form').classList.toggle('hidden', hasFocus);
     $('focus-active').classList.toggle('hidden', !hasFocus);
     $('focus-text').textContent = state.focusText;
+    $('focus-text').classList.toggle('done', Boolean(state.focusDone));
   }
 
   function renderLinks() {
@@ -1012,6 +1013,12 @@
       state.focusDone = false;
       state.focusDate = todayKey();
       $('focus-input').value = '';
+      saveState();
+      renderFocus();
+    });
+
+    $('focus-text').addEventListener('click', () => {
+      state.focusDone = !state.focusDone;
       saveState();
       renderFocus();
     });
