@@ -314,6 +314,9 @@ function darkenElement(el) {
     const isCardLevel = !isLayout && (tag === 'ARTICLE' || tag === 'FORM' || tag === 'TABLE' ||
         (cs.borderRadius !== '0px' && el.offsetHeight >= 48));
 
+    const isOverlayOverMedia = (cs.position === 'absolute' || cs.position === 'fixed') &&
+        el.parentElement && Boolean(el.parentElement.querySelector('img, picture, video'));
+
     if (hasImageBg) {
         // Leave elements with real background photos/posters untouched
     } else if (hasGradient) {
@@ -321,14 +324,14 @@ function darkenElement(el) {
             el.setAttribute('data-dm-bgimg', el.style.getPropertyValue('background-image'));
         }
         el.style.setProperty('background-image', recolorGradient(cs.backgroundImage), 'important');
-        if (bg && bg.a >= 0.35) {
+        if (bg && bg.a >= 0.35 && !isOverlayOverMedia) {
             if (!el.hasAttribute('data-dm-bg')) {
                 el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
             }
             const gShade = isInteractive ? '#353a44' : (isCardLevel ? '#2a2e36' : '#1f2228');
             el.style.setProperty('background-color', gShade, 'important');
         }
-    } else if (bg && !isUnstyledInnerBtn) {
+    } else if (bg && !isUnstyledInnerBtn && !(isOverlayOverMedia && bg.a < 0.85)) {
         if (bg.a < 0.35) {
             if (!el.hasAttribute('data-dm-bg')) {
                 el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
