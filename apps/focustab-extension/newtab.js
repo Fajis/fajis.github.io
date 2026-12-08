@@ -134,12 +134,12 @@
       { title: 'ChatGPT', url: 'https://chatgpt.com' }
     ],
     tasks: [],
-    prayerCity: 'Riyadh',
-    prayerCountry: 'Saudi Arabia',
+    prayerCity: '',
+    prayerCountry: '',
     prayerMethod: '4',
     prayerCache: null,
     fxFrom: 'USD',
-    fxTo: 'SAR',
+    fxTo: 'USD',
     fxAmount: 100,
     fxShowRate: true,
     fxCache: null,
@@ -771,9 +771,22 @@
     setCountrySelectValue($('guide-country'), state.prayerCountry);
   }
 
+  const COUNTRY_CURRENCY = {
+    'Bahrain': 'BHD',
+    'Saudi Arabia': 'SAR',
+    'United Arab Emirates': 'AED',
+    'United Kingdom': 'GBP',
+    'India': 'INR',
+    'Germany': 'EUR',
+    'France': 'EUR',
+    'Italy': 'EUR',
+    'Spain': 'EUR',
+    'Netherlands': 'EUR'
+  };
+
   async function detectLocation(useGeo, statusId) {
     const statusEl = statusId ? $(statusId) : null;
-    if (statusEl) statusEl.textContent = 'Detecting location...';
+    if (statusEl) statusEl.textContent = 'Checking your location...';
 
     let city = '';
     let country = '';
@@ -816,12 +829,17 @@
     if (city && country) {
       state.prayerCity = city;
       state.prayerCountry = country;
+      if (COUNTRY_CURRENCY[country] && state.fxTo === 'USD' && state.goldCurrency === 'USD') {
+        state.fxTo = COUNTRY_CURRENCY[country];
+        state.goldCurrency = COUNTRY_CURRENCY[country];
+      }
       saveState();
       syncLocationInputs();
+      renderFxAndGold();
       fetchPrayerTimes(true);
-      if (statusEl) statusEl.textContent = `Detected: ${city}, ${country}`;
+      if (statusEl) statusEl.textContent = `Saved: ${city}, ${country}`;
     } else if (statusEl) {
-      statusEl.textContent = 'Could not detect automatically — please select manually.';
+      statusEl.textContent = 'Could not detect automatically — please pick your country.';
     }
   }
 
@@ -1296,11 +1314,13 @@
     renderCrypto();
     bindEvents();
 
-    if (!state.guideSeen) {
-      openGuide();
-      detectLocation(false, 'guide-detect-status');
+    if (!state.prayerCity || !state.prayerCountry) {
+      detectLocation(false, !state.guideSeen ? 'guide-detect-status' : 'prayer-detect-status');
     } else {
       fetchPrayerTimes(false);
+    }
+    if (!state.guideSeen) {
+      openGuide();
     }
     fetchFxAndGold(false);
     fetchCrypto(false);

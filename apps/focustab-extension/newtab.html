@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FocusTab — New Tab</title>
   <link rel="stylesheet" href="newtab.css">
 </head>
+
 <body>
   <div id="bg-layer" class="bg-layer"></div>
   <div id="bg-art" class="bg-art" aria-hidden="true"></div>
@@ -18,7 +20,11 @@
       <div id="zone-tl" class="drop-zone top-left" data-zone="tl">
         <div class="popover-anchor widget-item" id="links-wrap" data-widget="links" draggable="true">
           <button id="links-btn" class="pill-btn icon-pill" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
             <span>Links</span>
           </button>
           <div id="links-popover" class="popover hidden">
@@ -36,7 +42,11 @@
         </div>
 
         <form id="search-form" class="search-pill widget-item" data-widget="search" draggable="true">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
           <select id="search-engine" class="search-engine" aria-label="Search engine">
             <option value="https://www.google.com/search?q=">Google</option>
             <option value="https://duckduckgo.com/?q=">DDG</option>
@@ -52,7 +62,10 @@
         <div id="date-pill" class="pill-static widget-item" data-widget="date" draggable="true"></div>
         <div class="popover-anchor widget-item" id="prayer-wrap" data-widget="prayer" draggable="true">
           <button id="prayer-btn" class="pill-btn icon-pill" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
             <span id="prayer-summary">Prayer</span>
           </button>
           <div id="prayer-popover" class="popover hidden">
@@ -60,7 +73,8 @@
               <span id="prayer-location-label">Prayer Times</span>
               <div class="inline-row">
                 <button id="prayer-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
-                <button class="icon-btn widget-gear-btn" data-gear="prayer-settings" type="button" title="Prayer settings">⚙</button>
+                <button class="icon-btn widget-gear-btn" data-gear="prayer-settings" type="button"
+                  title="Prayer settings">⚙</button>
               </div>
             </div>
             <div id="prayer-settings" class="widget-settings hidden">
@@ -91,7 +105,8 @@
         <div id="clock" class="clock anim-in" style="--delay: 0.1s" title="Click to toggle 12h / 24h">00:00</div>
         <div class="greeting-row anim-in" style="--delay: 0.18s">
           <span id="greeting-prefix">Good afternoon,</span>
-          <span id="greeting-name" class="editable-name" contenteditable="true" spellcheck="false" title="Click to edit name">Friend</span><span>.</span>
+          <span id="greeting-name" class="editable-name" contenteditable="true" spellcheck="false"
+            title="Click to edit name">Friend</span><span>.</span>
         </div>
 
         <div id="focus-block" class="focus-block anim-in" style="--delay: 0.25s">
@@ -111,207 +126,230 @@
 
         <!-- Unified All-In-One Extension Dock -->
         <div id="widget-dock" class="drop-zone widget-dock anim-in" data-zone="dock" style="--delay: 0.32s">
-        <!-- FX -->
-        <div class="popover-anchor widget-item" id="fx-wrap" data-widget="fx" draggable="true">
-          <button id="fx-btn" class="dock-pill icon-pill" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 2 5 1.5 5 4a2.5 2.5 0 0 1-5 0"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
-            <span id="fx-summary">FX</span>
-          </button>
-          <div id="fx-popover" class="popover hidden">
-            <div class="popover-header">
-              <span>Currency Converter</span>
-              <div class="inline-row">
-                <button id="fx-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
-                <button class="icon-btn widget-gear-btn" data-gear="fx-settings" type="button" title="FX settings">⚙</button>
+          <!-- FX -->
+          <div class="popover-anchor widget-item" id="fx-wrap" data-widget="fx" draggable="true">
+            <button id="fx-btn" class="dock-pill icon-pill" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 2 5 1.5 5 4a2.5 2.5 0 0 1-5 0"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
+              <span id="fx-summary">FX</span>
+            </button>
+            <div id="fx-popover" class="popover hidden">
+              <div class="popover-header">
+                <span>Currency Converter</span>
+                <div class="inline-row">
+                  <button id="fx-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+                  <button class="icon-btn widget-gear-btn" data-gear="fx-settings" type="button" title="FX settings">⚙</button>
+                </div>
               </div>
+              <div id="fx-settings" class="widget-settings hidden">
+                <label class="toggle-row"><input id="fx-show-rate" type="checkbox" checked> Show live rate on button</label>
+              </div>
+              <div class="fx-row">
+                <input id="fx-amount" type="number" value="100" min="0" step="any">
+                <select id="fx-from">
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                  <option value="SAR">SAR</option>
+                  <option value="AED">AED</option>
+                  <option value="BHD">BHD</option>
+                  <option value="INR">INR</option>
+                </select>
+                <span>→</span>
+                <select id="fx-to">
+                  <option value="SAR">SAR</option>
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                  <option value="AED">AED</option>
+                  <option value="BHD">BHD</option>
+                  <option value="INR">INR</option>
+                </select>
+              </div>
+              <div id="fx-result" class="fx-result">--</div>
             </div>
-            <div id="fx-settings" class="widget-settings hidden">
-              <label class="toggle-row"><input id="fx-show-rate" type="checkbox" checked> Show live rate on button</label>
-            </div>
-            <div class="fx-row">
-              <input id="fx-amount" type="number" value="100" min="0" step="any">
-              <select id="fx-from">
-                <option value="USD">USD</option>
-                <option value="EUR">EUR</option>
-                <option value="GBP">GBP</option>
-                <option value="SAR">SAR</option>
-                <option value="AED">AED</option>
-                <option value="BHD">BHD</option>
-                <option value="INR">INR</option>
-              </select>
-              <span>→</span>
-              <select id="fx-to">
-                <option value="SAR">SAR</option>
-                <option value="USD">USD</option>
-                <option value="EUR">EUR</option>
-                <option value="GBP">GBP</option>
-                <option value="AED">AED</option>
-                <option value="BHD">BHD</option>
-                <option value="INR">INR</option>
-              </select>
-            </div>
-            <div id="fx-result" class="fx-result">--</div>
           </div>
-        </div>
 
-        <!-- Gold -->
-        <div class="popover-anchor widget-item" id="gold-wrap" data-widget="gold" draggable="true">
-          <button id="gold-btn" class="dock-pill icon-pill" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 18 4 21 10 3 10"/><polygon points="3 14 21 14 19 20 5 20"/></svg>
-            <span id="gold-summary">Gold</span>
-          </button>
-          <div id="gold-popover" class="popover hidden">
-            <div class="popover-header">
-              <span>Gold &amp; Silver</span>
-              <div class="inline-row">
-                <button id="gold-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
-                <button class="icon-btn widget-gear-btn" data-gear="gold-settings" type="button" title="Gold settings">⚙</button>
+          <!-- Gold -->
+          <div class="popover-anchor widget-item" id="gold-wrap" data-widget="gold" draggable="true">
+            <button id="gold-btn" class="dock-pill icon-pill" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 18 4 21 10 3 10"/><polygon points="3 14 21 14 19 20 5 20"/></svg>
+              <span id="gold-summary">Gold</span>
+            </button>
+            <div id="gold-popover" class="popover hidden">
+              <div class="popover-header">
+                <span>Gold &amp; Silver</span>
+                <div class="inline-row">
+                  <button id="gold-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+                  <button class="icon-btn widget-gear-btn" data-gear="gold-settings" type="button" title="Gold settings">⚙</button>
+                </div>
               </div>
+              <div id="gold-settings" class="widget-settings hidden">
+                <select id="gold-unit" aria-label="Weight unit">
+                  <option value="g">Per Gram (g)</option>
+                  <option value="oz">Per Ounce (oz)</option>
+                </select>
+                <select id="gold-karat" aria-label="Gold karat">
+                  <option value="24">24K (Pure)</option>
+                  <option value="22">22K</option>
+                  <option value="21">21K</option>
+                  <option value="18">18K</option>
+                </select>
+                <select id="gold-currency" aria-label="Currency">
+                  <option value="USD">USD ($)</option>
+                  <option value="SAR">SAR</option>
+                  <option value="AED">AED</option>
+                  <option value="BHD">BHD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                </select>
+              </div>
+              <div id="gold-box" class="fx-result">Gold: --</div>
+              <div id="silver-box" class="gold-box">Silver: --</div>
             </div>
-            <div id="gold-settings" class="widget-settings hidden">
-              <select id="gold-unit" aria-label="Weight unit">
-                <option value="g">Per Gram (g)</option>
-                <option value="oz">Per Ounce (oz)</option>
-              </select>
-              <select id="gold-karat" aria-label="Gold karat">
-                <option value="24">24K (Pure)</option>
-                <option value="22">22K</option>
-                <option value="21">21K</option>
-                <option value="18">18K</option>
-              </select>
-              <select id="gold-currency" aria-label="Currency">
-                <option value="USD">USD ($)</option>
-                <option value="SAR">SAR</option>
-                <option value="AED">AED</option>
-                <option value="BHD">BHD</option>
-                <option value="EUR">EUR</option>
-                <option value="GBP">GBP</option>
-              </select>
-            </div>
-            <div id="gold-box" class="fx-result">Gold: --</div>
-            <div id="silver-box" class="gold-box">Silver: --</div>
           </div>
-        </div>
 
-        <!-- Crypto -->
-        <div class="popover-anchor widget-item" id="crypto-wrap" data-widget="crypto" draggable="true">
-          <button id="crypto-btn" class="dock-pill icon-pill" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-            <span id="crypto-summary">Crypto</span>
-          </button>
-          <div id="crypto-popover" class="popover hidden">
-            <div class="popover-header">
-              <span>Crypto Prices</span>
-              <div class="inline-row">
-                <button id="crypto-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
-                <button class="icon-btn widget-gear-btn" data-gear="crypto-settings" type="button" title="Crypto settings">⚙</button>
+          <!-- Crypto -->
+          <div class="popover-anchor widget-item" id="crypto-wrap" data-widget="crypto" draggable="true">
+            <button id="crypto-btn" class="dock-pill icon-pill" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              <span id="crypto-summary">Crypto</span>
+            </button>
+            <div id="crypto-popover" class="popover hidden">
+              <div class="popover-header">
+                <span>Crypto Prices</span>
+                <div class="inline-row">
+                  <button id="crypto-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+                  <button class="icon-btn widget-gear-btn" data-gear="crypto-settings" type="button" title="Crypto settings">⚙</button>
+                </div>
               </div>
+              <div id="crypto-settings" class="widget-settings hidden">
+                <label class="toggle-row"><input type="checkbox" data-coin="bitcoin" checked> Bitcoin (BTC)</label>
+                <label class="toggle-row"><input type="checkbox" data-coin="ethereum" checked> Ethereum (ETH)</label>
+                <label class="toggle-row"><input type="checkbox" data-coin="solana" checked> Solana (SOL)</label>
+                <label class="toggle-row"><input type="checkbox" data-coin="ripple"> XRP</label>
+              </div>
+              <ul id="crypto-list" class="prayer-list"></ul>
             </div>
-            <div id="crypto-settings" class="widget-settings hidden">
-              <label class="toggle-row"><input type="checkbox" data-coin="bitcoin" checked> Bitcoin (BTC)</label>
-              <label class="toggle-row"><input type="checkbox" data-coin="ethereum" checked> Ethereum (ETH)</label>
-              <label class="toggle-row"><input type="checkbox" data-coin="solana" checked> Solana (SOL)</label>
-              <label class="toggle-row"><input type="checkbox" data-coin="ripple"> XRP</label>
-            </div>
-            <ul id="crypto-list" class="prayer-list"></ul>
           </div>
-        </div>
 
-        <!-- Tasks -->
-        <div class="popover-anchor widget-item" id="tasks-wrap" data-widget="tasks" draggable="true">
-          <button id="tasks-btn" class="dock-pill icon-pill" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            <span id="tasks-summary">Tasks</span>
-          </button>
-          <div id="tasks-popover" class="popover hidden">
-            <div class="popover-header">
-              <span>Quick Tasks</span>
-              <div class="inline-row">
-                <button id="tasks-clear-done" class="text-btn" type="button">Clear done</button>
-                <button class="icon-btn widget-gear-btn" data-gear="tasks-settings" type="button" title="Tasks settings">⚙</button>
+          <!-- Tasks -->
+          <div class="popover-anchor widget-item" id="tasks-wrap" data-widget="tasks" draggable="true">
+            <button id="tasks-btn" class="dock-pill icon-pill" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span id="tasks-summary">Tasks</span>
+            </button>
+            <div id="tasks-popover" class="popover hidden">
+              <div class="popover-header">
+                <span>Quick Tasks</span>
+                <div class="inline-row">
+                  <button id="tasks-clear-done" class="text-btn" type="button">Clear done</button>
+                  <button class="icon-btn widget-gear-btn" data-gear="tasks-settings" type="button" title="Tasks settings">⚙</button>
+                </div>
               </div>
-            </div>
-            <div id="tasks-settings" class="widget-settings hidden">
-              <label class="toggle-row"><input id="tasks-hide-done" type="checkbox"> Hide completed tasks</label>
-            </div>
-            <ul id="tasks-list" class="tasks-list"></ul>
-            <form id="task-form" class="task-form">
-              <input id="task-input" type="text" placeholder="New task..." maxlength="80" autocomplete="off">
-            </form>
-        <!-- Dark Mode / Display -->
-        <div class="popover-anchor widget-item" id="darkmode-wrap" data-widget="darkmode" draggable="true">
-          <button id="darkmode-btn" class="dock-pill icon-pill" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-            <span>Dark Mode</span>
-          </button>
-          <div id="darkmode-popover" class="popover hidden">
-            <div class="popover-header">
-              <span>Smart Dark Mode</span>
-              <button id="dm-reset" class="text-btn" type="button">Reset</button>
-            </div>
-            <div class="settings-body">
-              <div class="setting-field">
-                <span>Brightness (<span id="dm-b-val">100</span>%)</span>
-                <input id="dm-brightness" type="range" min="60" max="125" value="100">
+              <div id="tasks-settings" class="widget-settings hidden">
+                <label class="toggle-row"><input id="tasks-hide-done" type="checkbox"> Hide completed tasks</label>
               </div>
-              <div class="setting-field">
-                <span>Contrast (<span id="dm-c-val">100</span>%)</span>
-                <input id="dm-contrast" type="range" min="75" max="125" value="100">
-              </div>
-              <div class="setting-field">
-                <span>Warmth / Sepia (<span id="dm-s-val">0</span>%)</span>
-                <input id="dm-sepia" type="range" min="0" max="60" value="0">
-              </div>
-              <a class="dm-ext-link" href="https://fajis.github.io/downloads/smart-dark-mode-extension.zip" target="_blank" rel="noopener">Get Smart Dark Mode for all websites ↗</a>
+              <ul id="tasks-list" class="tasks-list"></ul>
+              <form id="task-form" class="task-form">
+                <input id="task-input" type="text" placeholder="New task..." maxlength="80" autocomplete="off">
+              </form>
             </div>
           </div>
-        </div>
-        </div>
-        </div>
+
+          <!-- Dark Mode / Display -->
+          <div class="popover-anchor widget-item" id="darkmode-wrap" data-widget="darkmode" draggable="true">
+            <button id="darkmode-btn" class="dock-pill icon-pill" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+              <span>Dark Mode</span>
+            </button>
+            <div id="darkmode-popover" class="popover hidden">
+              <div class="popover-header">
+                <span>Smart Dark Mode</span>
+                <button id="dm-reset" class="text-btn" type="button">Reset</button>
+              </div>
+              <div class="settings-body">
+                <div class="setting-field">
+                  <span>Brightness (<span id="dm-b-val">100</span>%)</span>
+                  <input id="dm-brightness" type="range" min="60" max="125" value="100">
+                </div>
+                <div class="setting-field">
+                  <span>Contrast (<span id="dm-c-val">100</span>%)</span>
+                  <input id="dm-contrast" type="range" min="75" max="125" value="100">
+                </div>
+                <div class="setting-field">
+                  <span>Warmth / Sepia (<span id="dm-s-val">0</span>%)</span>
+                  <input id="dm-sepia" type="range" min="0" max="60" value="0">
+                </div>
+                <a class="dm-ext-link" href="https://fajis.github.io/downloads/smart-dark-mode-extension.zip" target="_blank" rel="noopener">Get Smart Dark Mode for all websites ↗</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Non-modal Floating Quick Setup Strip -->
-      <div id="guide-strip" class="guide-strip hidden" role="region" aria-label="Quick Guide">
-        <div class="guide-tabs">
-          <button type="button" class="guide-tab active" data-tab="0">1. Name &amp; Time</button>
-          <button type="button" class="guide-tab" data-tab="1">2. Background</button>
-          <button type="button" class="guide-tab" data-tab="2">3. City</button>
-          <button type="button" class="guide-tab" data-tab="3">4. How to use</button>
-          <button type="button" id="guide-done" class="btn-primary guide-done-btn">Done</button>
-        </div>
+            <!-- Non-modal Floating Quick Setup Strip -->
+            <div id="guide-strip" class="guide-strip hidden" role="region" aria-label="Quick Guide">
+              <div class="guide-tabs">
+                <button type="button" class="guide-tab active" data-tab="0">1. Name &amp; Time</button>
+                <button type="button" class="guide-tab" data-tab="1">2. Background</button>
+                <button type="button" class="guide-tab" data-tab="2">3. City</button>
+                <button type="button" class="guide-tab" data-tab="3">4. How to use</button>
+                <button type="button" id="guide-done" class="btn-primary guide-done-btn">Done</button>
+              </div>
 
-        <div class="guide-pane" data-pane="0">
-          <input id="guide-name" type="text" placeholder="Your name" maxlength="28">
-          <label class="toggle-row"><input id="guide-24h" type="checkbox" checked> 24-hour clock</label>
-          <span class="guide-hint">Click the clock or your name above anytime to edit.</span>
-        </div>
+              <div class="guide-pane" data-pane="0">
+                <input id="guide-name" type="text" placeholder="Your name" maxlength="28">
+                <label class="toggle-row"><input id="guide-24h" type="checkbox" checked> 24-hour clock</label>
+                <span class="guide-hint">Click the clock or your name above anytime to edit.</span>
+              </div>
 
-        <div class="guide-pane hidden" data-pane="1">
-          <div id="guide-themes" class="guide-swatches"></div>
-          <span class="guide-hint">Move your mouse or click the sky to play with the stars.</span>
-        </div>
+              <div class="guide-pane hidden" data-pane="1">
+                <div id="guide-themes" class="guide-swatches"></div>
+                <span class="guide-hint">Move your mouse or click the sky to play with the stars.</span>
+              </div>
 
-        <div class="guide-pane hidden" data-pane="2">
-          <input id="guide-city" type="text" placeholder="City">
-          <select id="guide-country" aria-label="Country"></select>
-          <button id="guide-detect" class="pill-btn" type="button">Find my city</button>
-          <span id="guide-detect-status" class="guide-hint"></span>
-        </div>
+              <div class="guide-pane hidden" data-pane="2">
+                <input id="guide-city" type="text" placeholder="City">
+                <select id="guide-country" aria-label="Country"></select>
+                <button id="guide-detect" class="pill-btn" type="button">Find my city</button>
+                <span id="guide-detect-status" class="guide-hint"></span>
+              </div>
 
-        <div class="guide-pane guide-tips hidden" data-pane="3">
-          <div class="guide-tip"><strong>Move buttons:</strong> Drag any button (FX, Tasks, Prayer) to any corner.</div>
-          <div class="guide-tip"><strong>Hide or show:</strong> Click ⚙ in the bottom right to turn widgets on or off.</div>
-          <div class="guide-tip"><strong>Daily goal:</strong> Type one main goal for today and check it off when done.</div>
-        </div>
-      </div>
+              <div class="guide-pane guide-tips hidden" data-pane="3">
+                <div class="guide-tip"><strong>Move buttons:</strong> Drag any button (FX, Tasks, Prayer) to any corner.
+                </div>
+                <div class="guide-tip"><strong>Hide or show:</strong> Click ⚙ in the bottom right to turn widgets on or
+                  off.
+                </div>
+                <div class="guide-tip"><strong>Daily goal:</strong> Type one main goal for today and check it off when
+                  done.
+                </div>
+              </div>
+
+              <div class="guide-pane guide-tips hidden" data-pane="3">
+                <div class="guide-tip"><strong>Move buttons:</strong> Drag any button (Calc, Tasks, Prayer) to any
+                  corner.
+                </div>
+                <div class="guide-tip"><strong>Hide or show:</strong> Click ⚙ in the bottom right to turn widgets on or
+                  off.
+                </div>
+                <div class="guide-tip"><strong>Daily goal:</strong> Type one main goal for today and check it off when
+                  done.
+                </div>
+              </div>
+            </div>
     </section>
 
     <!-- Bottom Bar -->
     <footer class="bottom-bar anim-in" style="--delay: 0.36s">
       <div id="zone-bl" class="drop-zone bottom-left" data-zone="bl">
         <button id="bg-next" class="pill-btn icon-pill" type="button" title="Switch scenic theme">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
           <span>Theme</span>
         </button>
         <span id="bg-label" class="bg-label">Alpine Aurora</span>
@@ -323,12 +361,21 @@
 
       <div id="zone-br" class="drop-zone bottom-right" data-zone="br">
         <button id="open-guide-btn" class="pill-btn icon-pill" type="button" title="Open Quick Setup">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+          </svg>
           <span>Guide</span>
         </button>
         <div class="popover-anchor">
           <button id="settings-btn" class="pill-btn icon-pill" type="button" title="Settings">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
           </button>
           <div id="settings-popover" class="popover popover-up popover-right hidden">
             <div class="popover-header">
@@ -379,4 +426,5 @@
 
   <script src="newtab.js"></script>
 </body>
+
 </html>
