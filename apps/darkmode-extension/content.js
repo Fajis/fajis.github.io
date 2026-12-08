@@ -76,11 +76,11 @@ function rewriteRootCssVars() {
                 }
 
                 if (isTextVar && c.lum < 0.5) {
-                    root.style.setProperty(prop, '#e6e8eb', 'important');
+                    root.style.setProperty(prop, '#eceef1', 'important');
                 } else if (isBgVar && c.lum < 0.09) {
-                    root.style.setProperty(prop, '#22252a', 'important');
+                    root.style.setProperty(prop, '#2a2e34', 'important');
                 } else if ((isBgVar || c.lum > 0.72) && c.lum > 0.52) {
-                    const shade = c.a < 0.95 ? 'rgba(34, 37, 42, 0.92)' : (c.lum > 0.85 ? '#202328' : '#272b30');
+                    const shade = c.a < 0.95 ? 'rgba(42, 46, 52, 0.92)' : (c.lum > 0.85 ? '#2a2e34' : '#31363d');
                     root.style.setProperty(prop, shade, 'important');
                 }
             }
@@ -118,7 +118,7 @@ function darkenElement(el) {
             if (!el.hasAttribute('data-dm-bg')) {
                 el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
             }
-            el.style.setProperty('background-color', isCardLevel ? '#262a30' : '#202328', 'important');
+            el.style.setProperty('background-color', isCardLevel ? '#31363d' : '#2a2e34', 'important');
         }
     } else if (bg && (bg.lum > 0.5 || bg.lum < 0.09)) {
         if (!el.hasAttribute('data-dm-bg')) {
@@ -126,13 +126,13 @@ function darkenElement(el) {
         }
         let shade;
         if (bg.a < 0.95) {
-            shade = 'rgba(34, 37, 42, 0.92)';
+            shade = 'rgba(42, 46, 52, 0.92)';
         } else if (el === document.body || el === document.documentElement) {
-            shade = '#1a1d21';
+            shade = '#24272c';
         } else if (isCardLevel) {
-            shade = '#262a30';
+            shade = '#31363d';
         } else {
-            shade = bg.lum > 0.85 ? '#202328' : '#24272c';
+            shade = bg.lum > 0.85 ? '#2a2e34' : '#2e3239';
         }
         el.style.setProperty('background-color', shade, 'important');
     }
@@ -157,7 +157,7 @@ function darkenElement(el) {
         if (!el.hasAttribute('data-dm-bd')) {
             el.setAttribute('data-dm-bd', el.style.getPropertyValue('border-color'));
         }
-        el.style.setProperty('border-color', '#383d44', 'important');
+        el.style.setProperty('border-color', '#424852', 'important');
     }
 }
 
@@ -226,29 +226,29 @@ function updateBaseStyle(enabled, settings) {
     style.textContent = `
         html {
             color-scheme: dark !important;
-            background-color: #1a1d21 !important;
+            background-color: #24272c !important;
             filter: brightness(${b}%) contrast(${c}%) sepia(${s}%) !important;
         }
         input, textarea, select {
-            background-color: #2c3138 !important;
-            color: #e6e8eb !important;
-            border-color: #3e444d !important;
+            background-color: #363b43 !important;
+            color: #eceef1 !important;
+            border-color: #464c56 !important;
         }
         input::placeholder, textarea::placeholder {
-            color: #8b929e !important;
+            color: #9aa1ad !important;
         }
         hr {
-            border-color: #383d44 !important;
+            border-color: #424852 !important;
         }
         ::-webkit-scrollbar {
             width: 10px;
             height: 10px;
         }
         ::-webkit-scrollbar-track {
-            background: #1a1d21;
+            background: #24272c;
         }
         ::-webkit-scrollbar-thumb {
-            background: #383d44;
+            background: #424852;
             border-radius: 5px;
         }
     `;
