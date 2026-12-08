@@ -1,8 +1,32 @@
 const PRAYER_NAMES = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
 
+const PRAYER_COUNTRIES = [
+    { country: 'Bahrain', defaultCity: 'Manama' },
+    { country: 'India', defaultCity: 'Kochi' },
+    { country: 'United Arab Emirates', defaultCity: 'Dubai' },
+    { country: 'Saudi Arabia', defaultCity: 'Riyadh' },
+    { country: 'Kuwait', defaultCity: 'Kuwait City' },
+    { country: 'Oman', defaultCity: 'Muscat' },
+    { country: 'Qatar', defaultCity: 'Doha' },
+    { country: 'Malaysia', defaultCity: 'Kuala Lumpur' },
+    { country: 'Indonesia', defaultCity: 'Jakarta' },
+    { country: 'Singapore', defaultCity: 'Singapore' },
+    { country: 'Pakistan', defaultCity: 'Karachi' },
+    { country: 'Bangladesh', defaultCity: 'Dhaka' },
+    { country: 'Turkey', defaultCity: 'Istanbul' },
+    { country: 'Egypt', defaultCity: 'Cairo' },
+    { country: 'United Kingdom', defaultCity: 'London' },
+    { country: 'United States', defaultCity: 'New York' },
+    { country: 'Canada', defaultCity: 'Toronto' },
+    { country: 'Australia', defaultCity: 'Sydney' }
+];
+
 const DEFAULT_PRAYER_SETTINGS = {
+    mode: 'city',
     city: 'Manama',
     country: 'Bahrain',
+    lat: null,
+    lon: null,
     timeFormat: '24h',
     notifyEnabled: false,
     lastNotifiedKey: ''
@@ -13,15 +37,23 @@ function todayDateKey() {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-async function getTimings(city, country, force = false) {
+async function getTimings(settings, force = false) {
     const dateKey = todayDateKey();
+    const mode = settings.mode === 'coords' && settings.lat != null && settings.lon != null ? 'coords' : 'city';
+    const city = settings.city || 'Manama';
+    const country = settings.country || 'Bahrain';
+
     const cached = await chrome.storage.local.get('prayerCache');
     const c = cached.prayerCache;
-    if (!force && c && c.dateKey === dateKey && c.city.toLowerCase() === city.toLowerCase() && c.country.toLowerCase() === country.toLowerCase()) {
-        return c;
+    if (!force && c && c.dateKey === dateKey && c.mode === mode) {
+        if (mode === 'coords' && c.lat === settings.lat && c.lon === settings.lon) return c;
+        if (mode === 'city' && c.city.toLowerCase() === city.toLowerCase() && c.country.toLowerCase() === country.toLowerCase()) return c;
     }
 
-    const url = `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}`;
+    const url = mode === 'coords'
+        ? `https://api.aladhan.com/v1/timings?latitude=${encodeURIComponent(settings.lat)}&longitude=${encodeURIComponent(settings.lon)}`
+        : `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}`;
+
     const res = await fetch(url);
     if (!res.ok) throw new Error(`Aladhan HTTP ${res.status}`);
     const json = await res.json();
@@ -33,7 +65,18 @@ async function getTimings(city, country, force = false) {
         timings[name] = String(raw[name] || '').split(' ')[0];
     });
 
-    const entry = { dateKey, city, country, timings, readable: json.data.date?.readable || dateKey };
+    const tz = json.data?.meta?.timezone || '';
+    const entry = {
+        dateKey,
+        mode,
+        city,
+        country,
+        lat: settings.lat,
+        lon: settings.lon,
+        label: mode === 'coords' ? (tz || `${Number(settings.lat).toFixed(2)}, ${Number(settings.lon).toFixed(2)}`) : `${city}, ${country}`,
+        timings,
+        readable: json.data.date?.readable || dateKey
+    };
     await chrome.storage.local.set({ prayerCache: entry });
     return entry;
 }

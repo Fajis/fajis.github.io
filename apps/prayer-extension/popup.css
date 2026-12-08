@@ -82,7 +82,8 @@ h1 { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
     text-transform: uppercase;
 }
 
-input[type="text"] {
+input[type="text"],
+select {
     width: 100%;
     padding: 7px 8px;
     border: 1px solid var(--line);
@@ -92,7 +93,7 @@ input[type="text"] {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12px;
 }
-input:focus { outline: none; border-color: var(--accent); }
+input:focus, select:focus { outline: none; border-color: var(--accent); }
 
 .timings {
     list-style: none;

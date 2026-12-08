@@ -5,7 +5,7 @@ const ALARM_NAME = 'checkPrayerTime';
 async function updatePrayerBadge(force = false) {
     const settings = { ...DEFAULT_PRAYER_SETTINGS, ...(await chrome.storage.local.get(DEFAULT_PRAYER_SETTINGS)) };
     try {
-        const cache = await getTimings(settings.city, settings.country, force);
+        const cache = await getTimings(settings, force);
         const next = getNextPrayer(cache.timings);
 
         await chrome.action.setBadgeText({ text: formatCountdownBadge(next.diffMinutes) });
@@ -20,7 +20,7 @@ async function updatePrayerBadge(force = false) {
                     type: 'basic',
                     iconUrl: chrome.runtime.getURL('icon.png'),
                     title: `${next.name} Prayer Time`,
-                    message: `${next.name} (${formatPrayerTime(next.time, settings.timeFormat)}) in ${settings.city}, ${settings.country}.`,
+                    message: `${next.name} (${formatPrayerTime(next.time, settings.timeFormat)}) in ${cache.label}.`,
                     priority: 2
                 });
                 await chrome.storage.local.set({ lastNotifiedKey: key });

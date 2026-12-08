@@ -1,16 +1,23 @@
 const dateLabel = document.getElementById('dateLabel');
 const nextTitle = document.getElementById('nextTitle');
 const cityInput = document.getElementById('cityInput');
-const countryInput = document.getElementById('countryInput');
+const countrySelect = document.getElementById('countrySelect');
 const timingsList = document.getElementById('timingsList');
 const notifyEnabled = document.getElementById('notifyEnabled');
 const statusText = document.getElementById('statusText');
+const detectBtn = document.getElementById('detectBtn');
 const formatBtn = document.getElementById('formatBtn');
 const refreshBtn = document.getElementById('refreshBtn');
 
 let currentCache = null;
 let currentFormat = '24h';
 let debounceTimer = null;
+
+function populateCountries() {
+    countrySelect.replaceChildren(
+        ...PRAYER_COUNTRIES.map(item => new Option(item.country, item.country))
+    );
+}
 
 function render(cache) {
     currentCache = cache;
@@ -74,13 +81,12 @@ function renderError(message) {
 }
 
 async function refresh(force = false) {
-    const city = cityInput.value.trim() || DEFAULT_PRAYER_SETTINGS.city;
-    const country = countryInput.value.trim() || DEFAULT_PRAYER_SETTINGS.country;
+    const settings = { ...DEFAULT_PRAYER_SETTINGS, ...(await chrome.storage.local.get(DEFAULT_PRAYER_SETTINGS)) };
     statusText.textContent = 'Updating…';
     try {
-        const cache = await getTimings(city, country, force);
+        const cache = await getTimings(settings, force);
         render(cache);
-        statusText.textContent = `${city}, ${country}`;
+        statusText.textContent = cache.label;
         chrome.runtime.sendMessage({ type: 'REFRESH_PRAYER', force }).catch(() => {});
     } catch (error) {
         console.error('Prayer fetch error:', error);
@@ -89,19 +95,47 @@ async function refresh(force = false) {
     }
 }
 
-async function saveAndRefresh() {
+async function saveCityAndRefresh() {
+    const city = cityInput.value.trim() || DEFAULT_PRAYER_SETTINGS.city;
+    const country = countrySelect.value || DEFAULT_PRAYER_SETTINGS.country;
     await chrome.storage.local.set({
-        city: cityInput.value.trim() || DEFAULT_PRAYER_SETTINGS.city,
-        country: countryInput.value.trim() || DEFAULT_PRAYER_SETTINGS.country,
+        mode: 'city',
+        city,
+        country,
         notifyEnabled: notifyEnabled.checked
     });
     await refresh(true);
 }
 
+function detectLocation() {
+    if (!navigator.geolocation) {
+        statusText.textContent = 'Geolocation not supported';
+        return;
+    }
+    statusText.textContent = 'Detecting location…';
+    navigator.geolocation.getCurrentPosition(
+        async pos => {
+            await chrome.storage.local.set({
+                mode: 'coords',
+                lat: Number(pos.coords.latitude.toFixed(4)),
+                lon: Number(pos.coords.longitude.toFixed(4))
+            });
+            await refresh(true);
+        },
+        () => {
+            statusText.textContent = 'Location permission denied';
+        },
+        { timeout: 8000 }
+    );
+}
+
 async function init() {
+    populateCountries();
     const settings = { ...DEFAULT_PRAYER_SETTINGS, ...(await chrome.storage.local.get(DEFAULT_PRAYER_SETTINGS)) };
     cityInput.value = settings.city;
-    countryInput.value = settings.country;
+    if (PRAYER_COUNTRIES.some(c => c.country === settings.country)) {
+        countrySelect.value = settings.country;
+    }
     currentFormat = settings.timeFormat === '12h' ? '12h' : '24h';
     formatBtn.textContent = currentFormat;
     notifyEnabled.checked = Boolean(settings.notifyEnabled);
@@ -113,12 +147,19 @@ async function init() {
         if (currentCache) render(currentCache);
     });
 
-    const onLocationInput = () => {
+    countrySelect.addEventListener('change', () => {
+        const match = PRAYER_COUNTRIES.find(c => c.country === countrySelect.value);
+        if (match) cityInput.value = match.defaultCity;
+        saveCityAndRefresh();
+    });
+
+    cityInput.addEventListener('input', () => {
         clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(saveAndRefresh, 600);
-    };
-    cityInput.addEventListener('input', onLocationInput);
-    countryInput.addEventListener('input', onLocationInput);
+        debounceTimer = setTimeout(saveCityAndRefresh, 600);
+    });
+
+    detectBtn.addEventListener('click', detectLocation);
+
     notifyEnabled.addEventListener('change', async () => {
         await chrome.storage.local.set({ notifyEnabled: notifyEnabled.checked });
     });

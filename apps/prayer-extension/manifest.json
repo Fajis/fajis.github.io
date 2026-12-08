@@ -6,7 +6,8 @@
   "permissions": [
     "storage",
     "alarms",
-    "notifications"
+    "notifications",
+    "geolocation"
   ],
   "host_permissions": [
     "https://api.aladhan.com/*"
