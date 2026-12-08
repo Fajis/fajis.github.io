@@ -395,14 +395,14 @@ function darkenElement(el) {
                 shade = `rgba(31, 34, 40, ${bg.a.toFixed(2)})`;
             } else if (el === document.body || el === document.documentElement) {
                 shade = '#16181c';
-            } else if (isInteractive) {
+            } else if (isInteractive || (cs.borderRadius !== '0px' && el.closest && el.closest('button, [role="button"]'))) {
                 shade = '#353a44';
             } else if (isInput || isCardLevel) {
                 shade = '#2a2e36';
             } else if (isLayout) {
                 shade = '#1f2228';
             } else {
-                shade = bg.lum > 0.7 ? '#23272e' : '#2f343d';
+                shade = bg.lum > 0.7 ? '#23272e' : (bg.lum < 0.25 ? '#1c1f24' : '#2a2e36');
             }
             el.style.setProperty('background-color', shade, 'important');
         }
