@@ -1017,6 +1017,8 @@
         const showSettings = panel.classList.toggle('hidden') === false;
         pop.classList.toggle('is-flipped', showSettings);
         btn.classList.toggle('active', showSettings);
+        btn.textContent = showSettings ? '←' : '⚙';
+        btn.title = showSettings ? 'Back' : 'Settings';
       });
     });
     document.querySelectorAll('.widget-flip-btn').forEach(btn => {
