@@ -8,7 +8,7 @@ try {
     if (localStorage.getItem(FAST_KEY) === '1' && !document.getElementById(STYLE_ID)) {
         const pre = document.createElement('style');
         pre.id = STYLE_ID;
-        pre.textContent = 'html, body { background-color: #1c1e22 !important; color-scheme: dark !important; }';
+        pre.textContent = 'html, body { background-color: #16181c !important; color-scheme: dark !important; }';
         (document.head || document.documentElement).appendChild(pre);
     }
 } catch { /* ignore restricted storage */ }
@@ -168,8 +168,19 @@ function parseColor(str) {
         const b = Math.round(parseFloat(srgb[3]) * 255);
         return { r, g, b, a, lum: (0.299 * r + 0.587 * g + 0.114 * b) / 255 };
     }
-    if (/^(?:oklch|oklab|lch|lab)\(/i.test(s)) {
-        return { r: 60, g: 60, b: 60, a: 1, lum: 0.25 };
+    const ok = s.match(/^(oklch|oklab|lch|lab)\(\s*([\d.]+%?)(?:\s+[^/)]+)*(?:\s*\/\s*([\d.]+%?))?\s*\)$/i);
+    if (ok) {
+        let a = 1;
+        if (ok[3] !== undefined) {
+            a = ok[3].endsWith('%') ? parseFloat(ok[3]) / 100 : parseFloat(ok[3]);
+        }
+        if (a <= 0.02) return null;
+        let lum = parseFloat(ok[2]);
+        if (ok[2].endsWith('%')) lum /= 100;
+        else if (/^(?:lch|lab)$/i.test(ok[1])) lum /= 100;
+        lum = Math.max(0, Math.min(1, lum));
+        const v = Math.round(lum * 255);
+        return { r: v, g: v, b: v, a, lum };
     }
     return null;
 }
@@ -430,6 +441,7 @@ function darkenTree(root) {
     const nodes = root.querySelectorAll ? root.querySelectorAll('*') : [];
     for (let i = 0; i < nodes.length; i++) {
         darkenElement(nodes[i]);
+        if (nodes[i].shadowRoot) darkenTree(nodes[i].shadowRoot);
     }
 }
 
@@ -517,6 +529,13 @@ function updateBaseStyle(enabled, settings) {
         }
         *:focus, *:focus-visible {
             outline-color: #6b7280 !important;
+        }
+        input, textarea, select {
+            caret-color: #f3f4f6 !important;
+        }
+        select option {
+            background-color: #2a2e36 !important;
+            color: #e2e5ea !important;
         }
         input::placeholder, textarea::placeholder {
             color: #9ca3af !important;
