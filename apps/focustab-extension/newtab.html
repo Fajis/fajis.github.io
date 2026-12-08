@@ -252,22 +252,29 @@
         <div class="guide-sections">
           <div class="guide-grid-2">
             <div class="guide-section">
-              <span class="guide-label">Name &amp; Clock</span>
+              <span class="guide-label">Name</span>
               <div class="guide-row">
                 <input id="guide-name" type="text" placeholder="Your name" maxlength="28">
-                <label class="toggle-row"><input id="guide-24h" type="checkbox" checked> 24-hour</label>
               </div>
             </div>
 
             <div class="guide-section">
-              <span class="guide-label">City</span>
-              <div class="guide-row">
-                <input id="guide-city" type="text" placeholder="City">
-                <select id="guide-country" aria-label="Country"></select>
-                <button id="guide-detect" class="pill-btn guide-detect-btn" type="button">Detect</button>
+              <span class="guide-label">Clock</span>
+              <div class="guide-clock-switch" role="group" aria-label="Clock format">
+                <button type="button" class="guide-clock-opt" data-24h="false">12-hour</button>
+                <button type="button" class="guide-clock-opt" data-24h="true">24-hour</button>
               </div>
-              <span id="guide-detect-status" class="guide-hint"></span>
             </div>
+          </div>
+
+          <div class="guide-section">
+            <span class="guide-label">Location</span>
+            <div class="guide-row">
+              <button id="guide-detect" class="pill-btn guide-detect-btn" type="button">Detect</button>
+              <select id="guide-country" aria-label="Country"></select>
+              <input id="guide-city" type="text" placeholder="City">
+            </div>
+            <span id="guide-detect-status" class="guide-hint"></span>
           </div>
 
           <div class="guide-section">

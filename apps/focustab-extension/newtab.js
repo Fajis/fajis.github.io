@@ -917,9 +917,15 @@
     });
   }
 
+  function syncGuideClockUI() {
+    document.querySelectorAll('.guide-clock-opt').forEach(btn => {
+      btn.classList.toggle('active', (btn.dataset['24h'] === 'true') === Boolean(state.use24h));
+    });
+  }
+
   function openGuide() {
     $('guide-name').value = state.name === 'Friend' ? '' : state.name;
-    $('guide-24h').checked = Boolean(state.use24h);
+    syncGuideClockUI();
     syncLocationInputs();
     $('guide-detect-status').textContent = '';
     renderGuideThemes();
@@ -933,7 +939,6 @@
       state.name = nameVal;
       $('greeting-name').textContent = nameVal;
     }
-    state.use24h = $('guide-24h').checked;
     state.prayerCity = $('guide-city').value.trim() || state.prayerCity;
     state.prayerCountry = $('guide-country').value || state.prayerCountry;
     state.guideSeen = true;
@@ -1220,12 +1225,15 @@
       $('greeting-name').textContent = val;
       saveState();
     });
-    $('guide-24h').addEventListener('change', () => {
-      state.use24h = $('guide-24h').checked;
-      saveState();
-      renderClockAndGreeting();
-      renderPrayerUI();
-      renderVisibility();
+    document.querySelectorAll('.guide-clock-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.use24h = btn.dataset['24h'] === 'true';
+        syncGuideClockUI();
+        saveState();
+        renderClockAndGreeting();
+        renderPrayerUI();
+        renderVisibility();
+      });
     });
     $('guide-done').addEventListener('click', finishGuide);
   }
