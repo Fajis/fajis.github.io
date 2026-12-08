@@ -1130,16 +1130,32 @@ body {
   height: 13px;
 }
 
+.popover.is-flipped > :not(.popover-header):not(.widget-settings) {
+  display: none;
+}
+
+.popover.is-flipped {
+  animation: popoverFlip 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.widget-gear-btn.active {
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+@keyframes popoverFlip {
+  0% { transform: perspective(600px) rotateY(-12deg) scale(0.98); opacity: 0.7; }
+  100% { transform: perspective(600px) rotateY(0deg) scale(1); opacity: 1; }
+}
+
 .widget-settings {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 0 0 10px;
-  margin-bottom: 10px;
+  padding: 2px 0 0;
+  margin-bottom: 0;
   background: transparent;
   border: none;
-  border-bottom: 1px solid var(--border);
-  border-radius: 0;
 }
 
 /* Directional popovers based on corner zone */

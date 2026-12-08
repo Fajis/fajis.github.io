@@ -1012,7 +1012,11 @@
       btn.addEventListener('click', e => {
         e.stopPropagation();
         const panel = $(btn.dataset.gear);
-        if (panel) panel.classList.toggle('hidden');
+        const pop = btn.closest('.popover');
+        if (!panel || !pop) return;
+        const showSettings = panel.classList.toggle('hidden') === false;
+        pop.classList.toggle('is-flipped', showSettings);
+        btn.classList.toggle('active', showSettings);
       });
     });
     document.querySelectorAll('.widget-flip-btn').forEach(btn => {
