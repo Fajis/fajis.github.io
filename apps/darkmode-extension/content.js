@@ -300,9 +300,11 @@ function darkenElement(el) {
     }
 
     const cs = getComputedStyle(el);
+    const bg = parseColor(cs.backgroundColor);
     if (
         cs.backgroundImage &&
         cs.backgroundImage.includes('data:image/svg+xml') &&
+        !bg && !(parseFloat(cs.borderTopWidth) > 0) &&
         tag !== 'SELECT' && tag !== 'INPUT' && tag !== 'TEXTAREA' &&
         el.offsetWidth <= 36 && el.offsetHeight <= 36 &&
         !el.textContent.trim()
@@ -312,7 +314,6 @@ function darkenElement(el) {
         }
         el.style.setProperty('filter', 'brightness(0) invert(0.9)', 'important');
     }
-    const bg = parseColor(cs.backgroundColor);
     const hasImageBg = (cs.backgroundImage && cs.backgroundImage.includes('url(') && !cs.backgroundImage.includes('data:image/svg+xml')) || tag === 'FIGURE';
     const hasGradient = !hasImageBg && cs.backgroundImage && cs.backgroundImage.includes('gradient(');
     const isLayout = tag === 'ASIDE' || tag === 'HEADER' || tag === 'NAV' || tag === 'MAIN' || tag === 'FOOTER' || tag === 'SECTION';
