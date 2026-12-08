@@ -791,7 +791,7 @@ body {
 .guide-strip {
   margin-top: 0;
   width: 100%;
-  max-width: 720px;
+  max-width: 780px;
   background: transparent;
   border: none;
   padding: 8px 0;
@@ -799,9 +799,17 @@ body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 18px;
+  gap: 20px;
   text-align: left;
   animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.guide-header {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .guide-hero {
@@ -812,7 +820,7 @@ body {
 }
 
 .guide-title {
-  font-size: clamp(26px, 3.6vw, 38px);
+  font-size: clamp(26px, 3.4vw, 36px);
   font-weight: 500;
   letter-spacing: -0.02em;
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
@@ -827,38 +835,47 @@ body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: 18px;
   width: 100%;
+}
+
+.guide-grid-2 {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px 28px;
+  width: 100%;
+  align-items: start;
 }
 
 .guide-section {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 7px;
+  gap: 8px;
   width: 100%;
 }
 
 .guide-label {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--fg-muted);
-  letter-spacing: 0.02em;
 }
 
 .guide-row {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
   width: 100%;
 }
 
 .guide-row input[type="text"],
 .guide-row select {
-  height: 36px;
-  background: rgba(18, 21, 28, 0.52);
+  height: 34px;
+  background: rgba(18, 21, 28, 0.5);
   backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: var(--fg);
@@ -866,12 +883,16 @@ body {
   padding: 0 14px;
   font-size: 13px;
   outline: none;
-  min-width: 150px;
+  min-width: 130px;
+}
+
+.guide-row select {
+  padding-right: 24px;
 }
 
 .guide-row input[type="text"]:focus,
 .guide-row select:focus {
-  border-color: rgba(255, 255, 255, 0.38);
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
 .guide-row select option {
@@ -879,55 +900,36 @@ body {
   color: var(--fg);
 }
 
+.guide-detect-btn {
+  height: 34px;
+  padding: 0 13px;
+  font-size: 12.5px;
+}
+
 .guide-hint {
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--fg-muted);
 }
 
-.guide-tips {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  width: 100%;
-  text-align: left;
-  margin-top: 2px;
-}
-
-.guide-tip {
-  background: rgba(18, 21, 28, 0.46);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  font-size: 12.5px;
-  color: var(--fg-muted);
-  line-height: 1.45;
-}
-
-.guide-tip-kicker {
-  color: var(--fg);
-  font-size: 12.5px;
-  font-weight: 600;
+.guide-hint:empty {
+  display: none;
 }
 
 .guide-swatches {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 8px;
+  gap: 7px;
   flex-wrap: wrap;
 }
 
 .guide-swatch {
-  height: 36px;
-  padding: 0 15px;
+  height: 32px;
+  padding: 0 13px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: var(--fg);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   cursor: pointer;
   transition: transform 0.15s ease, border-color 0.15s ease;
@@ -942,17 +944,59 @@ body {
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28);
 }
 
-.guide-footer {
+.guide-tips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  width: 100%;
+  text-align: left;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.guide-tip {
+  background: transparent;
+  border: none;
+  padding: 0;
   display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 10px;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--fg-muted);
+  line-height: 1.45;
+}
+
+.guide-tip-kicker {
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
 }
 
 .guide-done-btn {
-  height: 36px;
+  height: 34px;
   padding: 0 18px;
+  border-radius: 999px;
+  border: none;
+  background: #ffffff;
+  color: #0f141c;
   font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.guide-done-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+@media (max-width: 720px) {
+  .guide-grid-2,
+  .guide-tips {
+    grid-template-columns: 1fr;
+  }
 }
 
 .drop-zone {

@@ -239,33 +239,38 @@
 
       <!-- Non-modal Borderless Floating Quick Setup -->
       <div id="guide-strip" class="guide-strip hidden" role="region" aria-label="Quick Guide">
-        <div class="guide-hero">
-          <h2 class="guide-title">Welcome to FocusTab</h2>
-          <p class="guide-subtitle">Set up your name, background, and city in seconds.</p>
+        <div class="guide-header">
+          <div class="guide-hero">
+            <h2 class="guide-title">Welcome to FocusTab</h2>
+            <p class="guide-subtitle">Set up your name, background, and city in seconds.</p>
+          </div>
+          <button type="button" id="guide-done" class="guide-done-btn">Done</button>
         </div>
 
         <div class="guide-sections">
-          <div class="guide-section">
-            <span class="guide-label">Name &amp; Clock</span>
-            <div class="guide-row">
-              <input id="guide-name" type="text" placeholder="Your name" maxlength="28">
-              <label class="toggle-row"><input id="guide-24h" type="checkbox" checked> 24-hour clock</label>
+          <div class="guide-grid-2">
+            <div class="guide-section">
+              <span class="guide-label">Name &amp; Clock</span>
+              <div class="guide-row">
+                <input id="guide-name" type="text" placeholder="Your name" maxlength="28">
+                <label class="toggle-row"><input id="guide-24h" type="checkbox" checked> 24-hour</label>
+              </div>
+            </div>
+
+            <div class="guide-section">
+              <span class="guide-label">City</span>
+              <div class="guide-row">
+                <input id="guide-city" type="text" placeholder="City">
+                <select id="guide-country" aria-label="Country"></select>
+                <button id="guide-detect" class="pill-btn guide-detect-btn" type="button">Detect</button>
+              </div>
+              <span id="guide-detect-status" class="guide-hint"></span>
             </div>
           </div>
 
           <div class="guide-section">
             <span class="guide-label">Background</span>
             <div id="guide-themes" class="guide-swatches"></div>
-          </div>
-
-          <div class="guide-section">
-            <span class="guide-label">City</span>
-            <div class="guide-row">
-              <input id="guide-city" type="text" placeholder="City">
-              <select id="guide-country" aria-label="Country"></select>
-              <button id="guide-detect" class="pill-btn" type="button">Find my city</button>
-              <span id="guide-detect-status" class="guide-hint"></span>
-            </div>
           </div>
 
           <div class="guide-tips">
@@ -282,10 +287,6 @@
               <span>Click ⚙ at the bottom-right to hide/show widgets or upload your own photo.</span>
             </div>
           </div>
-        </div>
-
-        <div class="guide-footer">
-          <button type="button" id="guide-done" class="btn-primary guide-done-btn">Done</button>
         </div>
       </div>
     </section>
