@@ -1,13 +1,16 @@
 {
   "manifest_version": 3,
   "name": "FocusTab — Daily New Tab",
-  "version": "1.0.0",
-  "description": "A clean Momentum-style New Tab dashboard with clock, Hijri date, daily focus, quick tasks, bookmarks, search, and prayer countdown.",
+  "version": "1.1.0",
+  "description": "Animated Momentum-style New Tab dashboard with startup guide, scenic backgrounds, Calc, FX, Gold, Crypto, Prayer countdown, Tasks, Focus, and Links.",
   "permissions": [
     "storage"
   ],
   "host_permissions": [
-    "https://api.aladhan.com/*"
+    "https://api.aladhan.com/*",
+    "https://open.er-api.com/*",
+    "https://api.coingecko.com/*",
+    "https://api.gold-api.com/*"
   ],
   "chrome_url_overrides": {
     "newtab": "newtab.html"

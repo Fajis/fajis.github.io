@@ -1,32 +1,69 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'focustab_state_v1';
+  const STORAGE_KEY = 'focustab_state_v2';
 
   const THEMES = [
     {
-      name: 'Obsidian Mist',
-      bg: 'radial-gradient(circle at 20% 20%, #2a3140 0%, #171a21 48%, #0e1015 100%)'
+      name: 'Alpine Aurora',
+      bg: 'linear-gradient(180deg, #07111e 0%, #0d2136 52%, #0a1420 100%)',
+      particles: 'stars',
+      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <defs>
+          <radialGradient id="au1" cx="35%" cy="22%" r="48%"><stop offset="0%" stop-color="#34d399" stop-opacity="0.34"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/></radialGradient>
+          <radialGradient id="au2" cx="68%" cy="28%" r="45%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse class="aurora-blob" cx="500" cy="210" rx="540" ry="210" fill="url(#au1)"/>
+        <ellipse class="aurora-blob" cx="980" cy="250" rx="500" ry="190" fill="url(#au2)" style="animation-delay:-7s"/>
+        <path d="M0 680 L210 520 L420 630 L690 460 L960 600 L1210 490 L1440 610 L1440 900 L0 900 Z" fill="#0d1b2a" opacity="0.72"/>
+        <path d="M0 740 L180 620 L380 710 L620 560 L890 690 L1140 585 L1440 700 L1440 900 L0 900 Z" fill="#08111b" opacity="0.9"/>
+      </svg>`
     },
     {
-      name: 'Arctic Slate',
-      bg: 'linear-gradient(135deg, #1b2430 0%, #263445 50%, #11161d 100%)'
-    },
-    {
-      name: 'Deep Forest',
-      bg: 'radial-gradient(circle at 75% 25%, #1e332b 0%, #14211c 55%, #0c1210 100%)'
-    },
-    {
-      name: 'Dusk Horizon',
-      bg: 'linear-gradient(160deg, #2d2336 0%, #1f2433 52%, #13151c 100%)'
-    },
-    {
-      name: 'Charcoal Silk',
-      bg: 'radial-gradient(circle at 50% 0%, #323742 0%, #1c1f26 60%, #121418 100%)'
+      name: 'Desert Dusk',
+      bg: 'linear-gradient(180deg, #1b1224 0%, #3d2138 48%, #1d141c 100%)',
+      particles: 'stars',
+      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <circle cx="1140" cy="180" r="34" fill="#fde68a" opacity="0.22"/>
+        <circle cx="1152" cy="172" r="30" fill="#27172d"/>
+        <path d="M0 640 Q360 560 720 635 T1440 610 L1440 900 L0 900 Z" fill="#2a1826" opacity="0.8"/>
+        <path d="M0 720 Q420 645 840 720 T1440 690 L1440 900 L0 900 Z" fill="#170d16" opacity="0.95"/>
+      </svg>`
     },
     {
       name: 'Midnight Ocean',
-      bg: 'linear-gradient(145deg, #0f2027 0%, #203a43 50%, #16222a 100%)'
+      bg: 'linear-gradient(180deg, #07131d 0%, #0f293a 55%, #07141e 100%)',
+      particles: 'snow',
+      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <radialGradient id="mo1" cx="50%" cy="48%" r="40%"><stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.24"/><stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/></radialGradient>
+        <rect width="1440" height="900" fill="url(#mo1)"/>
+        <path d="M0 640 Q240 615 480 640 T960 640 T1440 640 L1440 900 L0 900 Z" fill="#081c28" opacity="0.82"/>
+        <path d="M0 715 Q300 695 600 718 T1200 715 T1440 718 L1440 900 L0 900 Z" fill="#051119" opacity="0.95"/>
+      </svg>`
+    },
+    {
+      name: 'Emerald Valley',
+      bg: 'linear-gradient(180deg, #0a1916 0%, #14322a 54%, #091310 100%)',
+      particles: 'fireflies',
+      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <path d="M0 610 Q320 510 680 600 T1440 570 L1440 900 L0 900 Z" fill="#0e241e" opacity="0.75"/>
+        <path d="M0 700 Q410 610 820 695 T1440 670 L1440 900 L0 900 Z" fill="#081713" opacity="0.92"/>
+      </svg>`
+    },
+    {
+      name: 'Cosmic Nebula',
+      bg: 'radial-gradient(circle at 28% 25%, #271b42 0%, #131326 52%, #090a12 100%)',
+      particles: 'stars',
+      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <radialGradient id="neb1" cx="65%" cy="35%" r="45%"><stop offset="0%" stop-color="#818cf8" stop-opacity="0.28"/><stop offset="100%" stop-color="#818cf8" stop-opacity="0"/></radialGradient>
+        <ellipse class="aurora-blob" cx="920" cy="320" rx="520" ry="260" fill="url(#neb1)"/>
+      </svg>`
+    },
+    {
+      name: 'Obsidian Minimal',
+      bg: 'radial-gradient(circle at 50% 0%, #272c36 0%, #14171d 60%, #0c0e12 100%)',
+      particles: 'none',
+      svg: ''
     }
   ];
 
@@ -42,11 +79,13 @@
   ];
 
   const DEFAULTS = {
+    guideSeen: false,
     name: 'Friend',
     use24h: true,
     themeIdx: 0,
     customBgUrl: '',
-    dim: 35,
+    dim: 28,
+    blur: 0,
     quoteIdx: 0,
     focusText: '',
     focusDone: false,
@@ -62,15 +101,27 @@
     prayerCity: 'Riyadh',
     prayerCountry: 'Saudi Arabia',
     prayerCache: null,
+    fxFrom: 'USD',
+    fxTo: 'SAR',
+    fxAmount: 100,
+    fxCache: null,
+    goldCache: null,
+    cryptoCache: null,
     showSearch: true,
     showLinks: true,
     showPrayer: true,
     showFocus: true,
-    showQuote: true,
-    showTasks: true
+    showDock: true,
+    showQuote: true
   };
 
   let state = { ...DEFAULTS };
+  let guideStep = 0;
+  let calcExpr = '0';
+  let particles = [];
+  let particleMode = 'stars';
+  let animFrameId = null;
+
   const $ = id => document.getElementById(id);
 
   function todayKey() {
@@ -106,47 +157,98 @@
     } catch { /* ignore */ }
   }
 
+  /* Animated Canvas Particles */
+  function setupParticles(mode) {
+    particleMode = mode;
+    const canvas = $('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resize();
+    if (!canvas.dataset.bound) {
+      window.addEventListener('resize', resize);
+      canvas.dataset.bound = '1';
+    }
+    if (animFrameId) {
+      cancelAnimationFrame(animFrameId);
+      animFrameId = null;
+    }
+    if (mode === 'none') {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+    const count = mode === 'stars' ? 75 : 36;
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: mode === 'fireflies' ? 1.5 + Math.random() * 2 : 0.7 + Math.random() * 1.4,
+      vx: (Math.random() - 0.5) * (mode === 'fireflies' ? 0.35 : 0.08),
+      vy: mode === 'snow' ? 0.18 + Math.random() * 0.25 : (Math.random() - 0.5) * 0.2,
+      a: 0.2 + Math.random() * 0.65,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    const tick = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.phase += 0.025;
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.y > canvas.height) p.y = 0;
+        const alpha = p.a * (0.65 + 0.35 * Math.sin(p.phase));
+        ctx.fillStyle = mode === 'fireflies'
+          ? `rgba(167, 243, 208, ${alpha.toFixed(2)})`
+          : `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      animFrameId = requestAnimationFrame(tick);
+    };
+    tick();
+  }
+
   function renderClockAndGreeting() {
     const now = new Date();
     let h = now.getHours();
     const m = String(now.getMinutes()).padStart(2, '0');
     const suffix = state.use24h ? '' : (h >= 12 ? ' PM' : ' AM');
-    if (!state.use24h) {
-      h = h % 12 || 12;
-    }
+    if (!state.use24h) h = h % 12 || 12;
     $('clock').textContent = `${state.use24h ? String(h).padStart(2, '0') : h}:${m}${suffix}`;
 
     const hr = now.getHours();
-    const prefix = hr < 12 ? 'Good morning,' : (hr < 17 ? 'Good afternoon,' : 'Good evening,');
-    $('greeting-prefix').textContent = prefix;
+    $('greeting-prefix').textContent = hr < 12 ? 'Good morning,' : (hr < 17 ? 'Good afternoon,' : 'Good evening,');
 
-    const greg = new Intl.DateTimeFormat('en-US', {
-      weekday: 'short',
-      day: 'numeric',
-      month: 'short'
-    }).format(now);
+    const greg = new Intl.DateTimeFormat('en-US', { weekday: 'short', day: 'numeric', month: 'short' }).format(now);
     let hijri = '';
     try {
-      hijri = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric'
-      }).format(now);
-    } catch { /* ignore unsupported calendar */ }
+      hijri = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'short', year: 'numeric' }).format(now);
+    } catch { /* ignore */ }
     $('date-pill').textContent = hijri ? `${greg} · ${hijri}` : greg;
   }
 
   function renderBackground() {
     const layer = $('bg-layer');
+    const art = $('bg-art');
     if (state.customBgUrl) {
       layer.style.backgroundImage = `url("${state.customBgUrl.replace(/"/g, '')}")`;
+      art.innerHTML = '';
       $('bg-label').textContent = 'Custom';
+      setupParticles('none');
     } else {
       const theme = THEMES[state.themeIdx % THEMES.length];
       layer.style.backgroundImage = theme.bg;
+      art.innerHTML = theme.svg;
       $('bg-label').textContent = theme.name;
+      setupParticles(theme.particles);
     }
-    $('bg-dim').style.background = `rgba(12, 14, 18, ${(Number(state.dim) / 100).toFixed(2)})`;
+    layer.style.filter = state.blur > 0 ? `blur(${state.blur}px)` : 'none';
+    $('bg-dim').style.background = `rgba(10, 12, 16, ${(Number(state.dim) / 100).toFixed(2)})`;
   }
 
   function renderFocus() {
@@ -177,7 +279,6 @@
       del.type = 'button';
       del.className = 'icon-btn';
       del.textContent = '×';
-      del.title = 'Remove';
       del.addEventListener('click', () => {
         state.links.splice(idx, 1);
         saveState();
@@ -191,6 +292,9 @@
   function renderTasks() {
     const list = $('tasks-list');
     list.innerHTML = '';
+    const pendingCount = state.tasks.filter(t => !t.done).length;
+    $('tasks-summary').textContent = pendingCount > 0 ? `Tasks (${pendingCount})` : 'Tasks';
+
     state.tasks.forEach((task, idx) => {
       const li = document.createElement('li');
       const label = document.createElement('label');
@@ -223,20 +327,150 @@
 
   function renderVisibility() {
     $('search-form').classList.toggle('hidden', !state.showSearch);
-    $('links-btn').closest('.popover-anchor').classList.toggle('hidden', !state.showLinks);
+    $('links-wrap').classList.toggle('hidden', !state.showLinks);
     $('prayer-wrap').classList.toggle('hidden', !state.showPrayer);
     $('focus-block').classList.toggle('hidden', !state.showFocus);
+    $('widget-dock').classList.toggle('hidden', !state.showDock);
     $('quote-box').classList.toggle('hidden', !state.showQuote);
-    $('tasks-wrap').classList.toggle('hidden', !state.showTasks);
 
     document.querySelectorAll('[data-vis]').forEach(cb => {
       cb.checked = Boolean(state[cb.dataset.vis]);
     });
     $('toggle-24h').checked = Boolean(state.use24h);
     $('dim-range').value = state.dim;
-    $('custom-bg-url').value = state.customBgUrl || '';
+    $('blur-range').value = state.blur;
+    $('custom-bg-url').value = state.customBgUrl && !state.customBgUrl.startsWith('data:') ? state.customBgUrl : '';
   }
 
+  /* Quick Calculator */
+  function safeEvalCalc(expr) {
+    const clean = expr.replace(/[^0-9+\-*/.%()]/g, '');
+    if (!clean) return '0';
+    try {
+      const val = Function(`"use strict"; return (${clean});`)();
+      return Number.isFinite(val) ? String(Math.round(val * 1e8) / 1e8) : 'Error';
+    } catch {
+      return 'Error';
+    }
+  }
+
+  function handleCalcKey(k) {
+    if (k === 'C') {
+      calcExpr = '0';
+    } else if (k === 'DEL') {
+      calcExpr = calcExpr.length > 1 ? calcExpr.slice(0, -1) : '0';
+    } else if (k === '=') {
+      calcExpr = safeEvalCalc(calcExpr);
+    } else {
+      calcExpr = calcExpr === '0' && /[0-9]/.test(k) ? k : calcExpr + k;
+    }
+    $('calc-display').textContent = calcExpr;
+  }
+
+  /* FX & Gold */
+  function renderFxAndGold() {
+    $('fx-from').value = state.fxFrom;
+    $('fx-to').value = state.fxTo;
+    $('fx-amount').value = state.fxAmount;
+
+    if (state.fxCache && state.fxCache.rates) {
+      const rFrom = state.fxCache.rates[state.fxFrom] || 1;
+      const rTo = state.fxCache.rates[state.fxTo] || 1;
+      const converted = (Number(state.fxAmount) || 0) * (rTo / rFrom);
+      $('fx-result').textContent = `${converted.toFixed(2)} ${state.fxTo}`;
+      $('fx-summary').textContent = `1 ${state.fxFrom} = ${(rTo / rFrom).toFixed(2)} ${state.fxTo}`;
+    } else {
+      $('fx-result').textContent = 'Unavailable offline';
+    }
+
+    if (state.goldCache && state.goldCache.price) {
+      $('gold-box').textContent = `Gold (XAU/oz): $${Number(state.goldCache.price).toFixed(2)}`;
+    }
+  }
+
+  async function fetchFxAndGold(force) {
+    const now = Date.now();
+    if (!force && state.fxCache && now - state.fxCache.ts < 3600000) {
+      renderFxAndGold();
+    } else {
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/USD');
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.rates) {
+            state.fxCache = { ts: now, rates: json.rates };
+            saveState();
+          }
+        }
+      } catch { /* offline fallback */ }
+    }
+
+    if (!force && state.goldCache && now - state.goldCache.ts < 3600000) {
+      renderFxAndGold();
+    } else {
+      try {
+        const res = await fetch('https://api.gold-api.com/price/XAU');
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.price) {
+            state.goldCache = { ts: now, price: json.price };
+            saveState();
+          }
+        }
+      } catch { /* offline fallback */ }
+    }
+    renderFxAndGold();
+  }
+
+  /* Crypto */
+  function renderCrypto() {
+    const list = $('crypto-list');
+    list.innerHTML = '';
+    const data = state.cryptoCache && state.cryptoCache.data;
+    if (!data) {
+      $('crypto-summary').textContent = 'Crypto';
+      return;
+    }
+    const coins = [
+      { id: 'bitcoin', sym: 'BTC' },
+      { id: 'ethereum', sym: 'ETH' },
+      { id: 'solana', sym: 'SOL' }
+    ];
+    if (data.bitcoin) {
+      $('crypto-summary').textContent = `BTC $${Math.round(data.bitcoin.usd).toLocaleString()}`;
+    }
+    coins.forEach(c => {
+      const info = data[c.id];
+      if (!info) return;
+      const li = document.createElement('li');
+      const left = document.createElement('span');
+      left.textContent = c.sym;
+      const right = document.createElement('span');
+      const chg = info.usd_24h_change ? ` (${info.usd_24h_change >= 0 ? '+' : ''}${info.usd_24h_change.toFixed(1)}%)` : '';
+      right.textContent = `$${Number(info.usd).toLocaleString()}${chg}`;
+      li.append(left, right);
+      list.appendChild(li);
+    });
+  }
+
+  async function fetchCrypto(force) {
+    const now = Date.now();
+    if (!force && state.cryptoCache && now - state.cryptoCache.ts < 300000) {
+      renderCrypto();
+      return;
+    }
+    try {
+      const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true');
+      if (res.ok) {
+        const json = await res.json();
+        state.cryptoCache = { ts: now, data: json };
+        saveState();
+      }
+    } catch { /* offline fallback */ }
+    renderCrypto();
+  }
+
+  /* Prayer Times */
   function parseMinutes(hhmm) {
     const clean = String(hhmm || '').split(' ')[0];
     const [h, m] = clean.split(':').map(Number);
@@ -247,7 +481,7 @@
     const cache = state.prayerCache;
     $('prayer-city').value = state.prayerCity;
     $('prayer-country').value = state.prayerCountry;
-    $('prayer-location-label').textContent = `${state.prayerCity || 'Prayer Times'}`;
+    $('prayer-location-label').textContent = state.prayerCity || 'Prayer Times';
 
     const list = $('prayer-list');
     list.innerHTML = '';
@@ -298,13 +532,7 @@
 
   async function fetchPrayerTimes(force) {
     const today = todayKey();
-    if (
-      !force &&
-      state.prayerCache &&
-      state.prayerCache.date === today &&
-      state.prayerCache.city === state.prayerCity &&
-      state.prayerCache.country === state.prayerCountry
-    ) {
+    if (!force && state.prayerCache && state.prayerCache.date === today && state.prayerCache.city === state.prayerCity && state.prayerCache.country === state.prayerCountry) {
       renderPrayerUI();
       return;
     }
@@ -315,23 +543,76 @@
     try {
       const url = `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(state.prayerCity)}&country=${encodeURIComponent(state.prayerCountry)}&method=4`;
       const res = await fetch(url);
-      if (!res.ok) return;
-      const json = await res.json();
-      if (json && json.data && json.data.timings) {
-        state.prayerCache = {
-          date: today,
-          city: state.prayerCity,
-          country: state.prayerCountry,
-          timings: json.data.timings
-        };
-        saveState();
-        renderPrayerUI();
+      if (res.ok) {
+        const json = await res.json();
+        if (json && json.data && json.data.timings) {
+          state.prayerCache = { date: today, city: state.prayerCity, country: state.prayerCountry, timings: json.data.timings };
+          saveState();
+        }
       }
-    } catch {
-      renderPrayerUI();
-    }
+    } catch { /* offline */ }
+    renderPrayerUI();
   }
 
+  /* Startup Guide */
+  function renderGuideThemes() {
+    const wrap = $('guide-themes');
+    wrap.innerHTML = '';
+    THEMES.forEach((t, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'guide-theme-card' + (state.themeIdx === idx && !state.customBgUrl ? ' active' : '');
+      btn.style.background = t.bg;
+      btn.textContent = t.name;
+      btn.addEventListener('click', () => {
+        state.customBgUrl = '';
+        state.themeIdx = idx;
+        saveState();
+        renderBackground();
+        renderGuideThemes();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function showGuideStep(step) {
+    guideStep = Math.max(0, Math.min(2, step));
+    document.querySelectorAll('.guide-step').forEach(el => {
+      el.classList.toggle('hidden', Number(el.dataset.step) !== guideStep);
+    });
+    $('guide-progress-bar').style.width = `${((guideStep + 1) / 3) * 100}%`;
+    $('guide-back').classList.toggle('hidden', guideStep === 0);
+    $('guide-next').textContent = guideStep === 2 ? 'Launch FocusTab' : 'Continue';
+  }
+
+  function openGuide() {
+    $('guide-name').value = state.name === 'Friend' ? '' : state.name;
+    $('guide-24h').checked = Boolean(state.use24h);
+    $('guide-city').value = state.prayerCity;
+    $('guide-country').value = state.prayerCountry;
+    renderGuideThemes();
+    showGuideStep(0);
+    $('guide-modal').classList.remove('hidden');
+  }
+
+  function finishGuide() {
+    const nameVal = $('guide-name').value.trim();
+    if (nameVal) {
+      state.name = nameVal;
+      $('greeting-name').textContent = nameVal;
+    }
+    state.use24h = $('guide-24h').checked;
+    state.prayerCity = $('guide-city').value.trim() || state.prayerCity;
+    state.prayerCountry = $('guide-country').value.trim() || state.prayerCountry;
+    state.guideSeen = true;
+    saveState();
+    $('guide-modal').classList.add('hidden');
+    renderClockAndGreeting();
+    renderVisibility();
+    fetchPrayerTimes(true);
+  }
+
+  /* Popovers & Events */
   function closeAllPopovers(exceptId) {
     document.querySelectorAll('.popover').forEach(p => {
       if (p.id !== exceptId) p.classList.add('hidden');
@@ -351,6 +632,9 @@
   function bindEvents() {
     togglePopover('links-btn', 'links-popover');
     togglePopover('prayer-btn', 'prayer-popover');
+    togglePopover('calc-btn', 'calc-popover');
+    togglePopover('fx-btn', 'fx-popover');
+    togglePopover('crypto-btn', 'crypto-popover');
     togglePopover('tasks-btn', 'tasks-popover');
     togglePopover('settings-btn', 'settings-popover');
 
@@ -416,10 +700,7 @@
       location.href = `${$('search-engine').value}${encodeURIComponent(q)}`;
     });
 
-    $('add-link-toggle').addEventListener('click', () => {
-      $('add-link-form').classList.toggle('hidden');
-    });
-
+    $('add-link-toggle').addEventListener('click', () => $('add-link-form').classList.toggle('hidden'));
     $('add-link-form').addEventListener('submit', e => {
       e.preventDefault();
       const title = $('link-title').value.trim();
@@ -433,6 +714,32 @@
       renderLinks();
     });
 
+    $('calc-keys').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-k]');
+      if (btn) handleCalcKey(btn.dataset.k);
+    });
+    $('calc-copy').addEventListener('click', () => {
+      try { navigator.clipboard.writeText(calcExpr); } catch { /* ignore */ }
+    });
+
+    $('fx-amount').addEventListener('input', () => {
+      state.fxAmount = Number($('fx-amount').value) || 0;
+      saveState();
+      renderFxAndGold();
+    });
+    $('fx-from').addEventListener('change', () => {
+      state.fxFrom = $('fx-from').value;
+      saveState();
+      renderFxAndGold();
+    });
+    $('fx-to').addEventListener('change', () => {
+      state.fxTo = $('fx-to').value;
+      saveState();
+      renderFxAndGold();
+    });
+    $('fx-refresh').addEventListener('click', () => fetchFxAndGold(true));
+    $('crypto-refresh').addEventListener('click', () => fetchCrypto(true));
+
     $('task-form').addEventListener('submit', e => {
       e.preventDefault();
       const text = $('task-input').value.trim();
@@ -442,7 +749,6 @@
       saveState();
       renderTasks();
     });
-
     $('tasks-clear-done').addEventListener('click', () => {
       state.tasks = state.tasks.filter(t => !t.done);
       saveState();
@@ -469,7 +775,6 @@
       saveState();
       fetchPrayerTimes(true);
     });
-
     $('prayer-refresh').addEventListener('click', () => fetchPrayerTimes(true));
 
     document.querySelectorAll('[data-vis]').forEach(cb => {
@@ -492,10 +797,36 @@
       renderBackground();
     });
 
+    $('blur-range').addEventListener('input', () => {
+      state.blur = Number($('blur-range').value);
+      saveState();
+      renderBackground();
+    });
+
     $('apply-bg-url').addEventListener('click', () => {
       state.customBgUrl = $('custom-bg-url').value.trim();
       saveState();
       renderBackground();
+    });
+
+    $('custom-bg-file').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.customBgUrl = String(reader.result || '');
+        saveState();
+        renderBackground();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    $('open-guide-btn').addEventListener('click', openGuide);
+    $('guide-skip').addEventListener('click', finishGuide);
+    $('guide-back').addEventListener('click', () => showGuideStep(guideStep - 1));
+    $('guide-next').addEventListener('click', () => {
+      if (guideStep < 2) showGuideStep(guideStep + 1);
+      else finishGuide();
     });
   }
 
@@ -512,8 +843,15 @@
     renderTasks();
     renderVisibility();
     renderPrayerUI();
-    fetchPrayerTimes(false);
+    renderFxAndGold();
+    renderCrypto();
     bindEvents();
+
+    fetchPrayerTimes(false);
+    fetchFxAndGold(false);
+    fetchCrypto(false);
+
+    if (!state.guideSeen) openGuide();
 
     setInterval(() => {
       renderClockAndGreeting();

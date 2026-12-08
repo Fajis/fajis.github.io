@@ -3,19 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>New Tab</title>
+  <title>FocusTab — New Tab</title>
   <link rel="stylesheet" href="newtab.css">
 </head>
 <body>
   <div id="bg-layer" class="bg-layer"></div>
+  <div id="bg-art" class="bg-art" aria-hidden="true"></div>
+  <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
   <div id="bg-dim" class="bg-dim"></div>
 
   <main class="shell">
     <!-- Top Bar -->
-    <header class="top-bar">
+    <header class="top-bar anim-in" style="--delay: 0.05s">
       <div class="top-left">
-        <div class="popover-anchor">
-          <button id="links-btn" class="pill-btn" type="button" title="Quick Links">Links</button>
+        <div class="popover-anchor" id="links-wrap">
+          <button id="links-btn" class="pill-btn icon-pill" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>Links</span>
+          </button>
           <div id="links-popover" class="popover hidden">
             <div class="popover-header">
               <span>Quick Links</span>
@@ -37,14 +42,15 @@
             <option value="https://chatgpt.com/?q=">ChatGPT</option>
             <option value="https://www.youtube.com/results?search_query=">YouTube</option>
           </select>
-          <input id="search-input" type="text" placeholder="Search..." autocomplete="off">
+          <input id="search-input" type="text" placeholder="Search web or AI..." autocomplete="off">
         </form>
       </div>
 
       <div class="top-right">
-        <div id="date-pill" class="pill-static" title="Gregorian &amp; Hijri date"></div>
+        <div id="date-pill" class="pill-static"></div>
         <div class="popover-anchor" id="prayer-wrap">
-          <button id="prayer-btn" class="pill-btn" type="button" title="Next Prayer">
+          <button id="prayer-btn" class="pill-btn icon-pill" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             <span id="prayer-summary">Prayer</span>
           </button>
           <div id="prayer-popover" class="popover popover-right hidden">
@@ -65,19 +71,19 @@
 
     <!-- Center Hero -->
     <section class="hero">
-      <div id="clock" class="clock" title="Click to toggle 12h / 24h">00:00</div>
-      <div class="greeting-row">
+      <div id="clock" class="clock anim-in" style="--delay: 0.1s" title="Click to toggle 12h / 24h">00:00</div>
+      <div class="greeting-row anim-in" style="--delay: 0.18s">
         <span id="greeting-prefix">Good afternoon,</span>
         <span id="greeting-name" class="editable-name" contenteditable="true" spellcheck="false" title="Click to edit name">Friend</span><span>.</span>
       </div>
 
-      <div id="focus-block" class="focus-block">
+      <div id="focus-block" class="focus-block anim-in" style="--delay: 0.25s">
         <form id="focus-form" class="focus-form">
           <label for="focus-input" class="focus-prompt">What is your main focus for today?</label>
           <input id="focus-input" class="focus-input" type="text" maxlength="100" autocomplete="off">
         </form>
         <div id="focus-active" class="focus-active hidden">
-          <div class="focus-label">TODAY</div>
+          <div class="focus-label">TODAY'S FOCUS</div>
           <label class="focus-item">
             <input id="focus-check" type="checkbox">
             <span id="focus-text" class="focus-text"></span>
@@ -85,22 +91,102 @@
           </label>
         </div>
       </div>
-    </section>
 
-    <!-- Bottom Bar -->
-    <footer class="bottom-bar">
-      <div class="bottom-left">
-        <button id="bg-next" class="pill-btn" type="button" title="Change background">Theme</button>
-        <span id="bg-label" class="bg-label">Obsidian Mist</span>
-      </div>
+      <!-- Unified All-In-One Extension Dock -->
+      <div id="widget-dock" class="widget-dock anim-in" style="--delay: 0.32s">
+        <!-- Calc -->
+        <div class="popover-anchor" id="calc-wrap">
+          <button id="calc-btn" class="dock-pill icon-pill" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+            <span>Calc</span>
+          </button>
+          <div id="calc-popover" class="popover popover-up hidden">
+            <div class="popover-header">
+              <span>Quick Calculator</span>
+              <button id="calc-copy" class="text-btn" type="button">Copy</button>
+            </div>
+            <div id="calc-display" class="calc-display">0</div>
+            <div id="calc-keys" class="calc-grid">
+              <button type="button" data-k="C" class="calc-op">C</button>
+              <button type="button" data-k="DEL" class="calc-op">⌫</button>
+              <button type="button" data-k="%" class="calc-op">%</button>
+              <button type="button" data-k="/" class="calc-op">÷</button>
+              <button type="button" data-k="7">7</button>
+              <button type="button" data-k="8">8</button>
+              <button type="button" data-k="9">9</button>
+              <button type="button" data-k="*" class="calc-op">×</button>
+              <button type="button" data-k="4">4</button>
+              <button type="button" data-k="5">5</button>
+              <button type="button" data-k="6">6</button>
+              <button type="button" data-k="-" class="calc-op">−</button>
+              <button type="button" data-k="1">1</button>
+              <button type="button" data-k="2">2</button>
+              <button type="button" data-k="3">3</button>
+              <button type="button" data-k="+" class="calc-op">+</button>
+              <button type="button" data-k="0" class="calc-wide">0</button>
+              <button type="button" data-k=".">.</button>
+              <button type="button" data-k="=" class="calc-eq">=</button>
+            </div>
+          </div>
+        </div>
 
-      <div id="quote-box" class="quote-box" title="Click for another quote">
-        <span id="quote-text"></span>
-      </div>
+        <!-- FX & Gold -->
+        <div class="popover-anchor" id="fx-wrap">
+          <button id="fx-btn" class="dock-pill icon-pill" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 2 5 1.5 5 4a2.5 2.5 0 0 1-5 0"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
+            <span id="fx-summary">FX &amp; Gold</span>
+          </button>
+          <div id="fx-popover" class="popover popover-up hidden">
+            <div class="popover-header">
+              <span>FX &amp; Gold</span>
+              <button id="fx-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+            </div>
+            <div class="fx-row">
+              <input id="fx-amount" type="number" value="100" min="0" step="any">
+              <select id="fx-from">
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+                <option value="SAR">SAR</option>
+                <option value="AED">AED</option>
+                <option value="INR">INR</option>
+              </select>
+              <span>→</span>
+              <select id="fx-to">
+                <option value="SAR">SAR</option>
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+                <option value="AED">AED</option>
+                <option value="INR">INR</option>
+              </select>
+            </div>
+            <div id="fx-result" class="fx-result">--</div>
+            <div id="gold-box" class="gold-box">Gold (XAU): --</div>
+          </div>
+        </div>
 
-      <div class="bottom-right">
+        <!-- Crypto -->
+        <div class="popover-anchor" id="crypto-wrap">
+          <button id="crypto-btn" class="dock-pill icon-pill" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            <span id="crypto-summary">Crypto</span>
+          </button>
+          <div id="crypto-popover" class="popover popover-up hidden">
+            <div class="popover-header">
+              <span>Crypto Prices (USD)</span>
+              <button id="crypto-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+            </div>
+            <ul id="crypto-list" class="prayer-list"></ul>
+          </div>
+        </div>
+
+        <!-- Tasks -->
         <div class="popover-anchor" id="tasks-wrap">
-          <button id="tasks-btn" class="pill-btn" type="button">Tasks</button>
+          <button id="tasks-btn" class="dock-pill icon-pill" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span id="tasks-summary">Tasks</span>
+          </button>
           <div id="tasks-popover" class="popover popover-up popover-right hidden">
             <div class="popover-header">
               <span>Quick Tasks</span>
@@ -112,9 +198,32 @@
             </form>
           </div>
         </div>
+      </div>
+    </section>
 
+    <!-- Bottom Bar -->
+    <footer class="bottom-bar anim-in" style="--delay: 0.36s">
+      <div class="bottom-left">
+        <button id="bg-next" class="pill-btn icon-pill" type="button" title="Switch scenic theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Theme</span>
+        </button>
+        <span id="bg-label" class="bg-label">Alpine Aurora</span>
+      </div>
+
+      <div id="quote-box" class="quote-box" title="Click for another quote">
+        <span id="quote-text"></span>
+      </div>
+
+      <div class="bottom-right">
+        <button id="open-guide-btn" class="pill-btn icon-pill" type="button" title="Open Startup Guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span>Guide</span>
+        </button>
         <div class="popover-anchor">
-          <button id="settings-btn" class="pill-btn" type="button" title="Settings">⚙</button>
+          <button id="settings-btn" class="pill-btn icon-pill" type="button" title="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
           <div id="settings-popover" class="popover popover-up popover-right hidden">
             <div class="popover-header">
               <span>Dashboard Settings</span>
@@ -124,19 +233,27 @@
               <label class="toggle-row"><input type="checkbox" data-vis="showLinks"> Quick links</label>
               <label class="toggle-row"><input type="checkbox" data-vis="showPrayer"> Prayer countdown</label>
               <label class="toggle-row"><input type="checkbox" data-vis="showFocus"> Daily focus</label>
+              <label class="toggle-row"><input type="checkbox" data-vis="showDock"> Extension dock (Calc/FX/Crypto/Tasks)</label>
               <label class="toggle-row"><input type="checkbox" data-vis="showQuote"> Daily quote</label>
-              <label class="toggle-row"><input type="checkbox" data-vis="showTasks"> Quick tasks</label>
               <label class="toggle-row"><input id="toggle-24h" type="checkbox"> 24-hour clock</label>
               <div class="setting-field">
                 <span>Dim overlay</span>
-                <input id="dim-range" type="range" min="0" max="80" value="35">
+                <input id="dim-range" type="range" min="0" max="80" value="28">
               </div>
               <div class="setting-field">
-                <span>Custom wallpaper URL</span>
+                <span>Backdrop blur</span>
+                <input id="blur-range" type="range" min="0" max="16" value="0">
+              </div>
+              <div class="setting-field">
+                <span>Custom image URL or file</span>
                 <div class="inline-row">
                   <input id="custom-bg-url" type="url" placeholder="https://...">
                   <button id="apply-bg-url" type="button" class="btn-primary">Set</button>
                 </div>
+                <label class="upload-btn">
+                  Upload local image
+                  <input id="custom-bg-file" type="file" accept="image/*" hidden>
+                </label>
               </div>
             </div>
           </div>
@@ -144,6 +261,58 @@
       </div>
     </footer>
   </main>
+
+  <!-- Startup Onboarding / Guide Overlay -->
+  <div id="guide-modal" class="guide-modal hidden" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="guide-card">
+      <div class="guide-top">
+        <span class="guide-badge">FocusTab Setup</span>
+        <button id="guide-skip" class="text-btn" type="button">Skip</button>
+      </div>
+      <div class="guide-progress">
+        <div id="guide-progress-bar" class="guide-progress-bar"></div>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="guide-step" data-step="0">
+        <h2 id="guide-title">Welcome to FocusTab</h2>
+        <p class="guide-sub">Your all-in-one New Tab dashboard with clock, Hijri date, focus, prayer countdown, Calc, FX, Gold, Crypto, and Tasks.</p>
+        <div class="guide-field">
+          <label for="guide-name">What should we call you?</label>
+          <input id="guide-name" type="text" placeholder="Your name" maxlength="28">
+        </div>
+        <label class="toggle-row"><input id="guide-24h" type="checkbox" checked> Use 24-hour clock</label>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="guide-step hidden" data-step="1">
+        <h2>Choose Your Atmosphere</h2>
+        <p class="guide-sub">Pick an animated scenic backdrop or switch anytime from the bottom-left Theme button.</p>
+        <div id="guide-themes" class="guide-themes"></div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="guide-step hidden" data-step="2">
+        <h2>Quick Tour &amp; Location</h2>
+        <p class="guide-sub">Set your city for live Prayer Times and see where everything lives:</p>
+        <div class="inline-row">
+          <input id="guide-city" type="text" placeholder="City (e.g. Riyadh)">
+          <input id="guide-country" type="text" placeholder="Country (e.g. Saudi Arabia)">
+        </div>
+        <div class="tour-grid">
+          <div class="tour-item"><strong>Top Bar</strong><span>Quick Links, Multi-Search &amp; Prayer Countdown</span></div>
+          <div class="tour-item"><strong>Center</strong><span>Click clock for 12h/24h · Set Daily Focus</span></div>
+          <div class="tour-item"><strong>Widget Dock</strong><span>Calc, FX &amp; Gold, Crypto &amp; Quick Tasks</span></div>
+          <div class="tour-item"><strong>Bottom Bar</strong><span>Animated Themes, Quotes &amp; Settings</span></div>
+        </div>
+      </div>
+
+      <div class="guide-actions">
+        <button id="guide-back" class="pill-btn hidden" type="button">Back</button>
+        <button id="guide-next" class="btn-primary guide-next" type="button">Continue</button>
+      </div>
+    </div>
+  </div>
 
   <script src="newtab.js"></script>
 </body>
