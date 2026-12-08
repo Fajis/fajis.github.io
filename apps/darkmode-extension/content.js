@@ -186,12 +186,14 @@ function restoreRootCssVars() {
 }
 
 function recolorGradient(bgImage) {
+    if (/color-mix\(|color\(/i.test(bgImage)) {
+        return 'linear-gradient(180deg, #3a404c 0%, #2a2e36 100%)';
+    }
     let idx = 0;
     const palette = ['#22252a', '#2c3037', '#353a44'];
     return bgImage.replace(/rgba?\([^)]+\)|hsla?\([^)]+\)|oklch\([^)]+\)|oklab\([^)]+\)|#[0-9a-f]{3,8}/gi, match => {
         const c = parseColor(match);
         if (!c) return palette[idx++ % palette.length];
-        if (c.a < 0.95) return `rgba(38, 42, 50, ${Math.min(0.92, c.a).toFixed(2)})`;
         if (c.lum > 0.75) return '#22252a';
         if (c.lum > 0.45) return '#2a2e36';
         return '#363b45';
@@ -272,13 +274,11 @@ function darkenElement(el) {
             el.setAttribute('data-dm-bgimg', el.style.getPropertyValue('background-image'));
         }
         el.style.setProperty('background-image', recolorGradient(cs.backgroundImage), 'important');
-        if (bg) {
-            if (!el.hasAttribute('data-dm-bg')) {
-                el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
-            }
-            const gShade = isInteractive ? '#353a44' : (isCardLevel ? '#2a2e36' : '#1f2228');
-            el.style.setProperty('background-color', gShade, 'important');
+        if (!el.hasAttribute('data-dm-bg')) {
+            el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
         }
+        const gShade = isInteractive ? '#353a44' : (isCardLevel ? '#2a2e36' : '#1f2228');
+        el.style.setProperty('background-color', gShade, 'important');
     } else if (bg && !isUnstyledInnerBtn) {
         if (bg.a < 0.35) {
             if (!el.hasAttribute('data-dm-bg')) {
