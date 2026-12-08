@@ -106,26 +106,42 @@ function darkenElement(el) {
     const cs = getComputedStyle(el);
     const bg = parseColor(cs.backgroundColor);
     const hasGradient = cs.backgroundImage && cs.backgroundImage.includes('gradient(');
+    const isCardLevel = tag === 'ARTICLE' || tag === 'FORM' || tag === 'TABLE' ||
+        cs.borderRadius !== '0px' || (cs.boxShadow && cs.boxShadow !== 'none');
 
     if (hasGradient) {
         if (!el.hasAttribute('data-dm-bgimg')) {
             el.setAttribute('data-dm-bgimg', el.style.getPropertyValue('background-image'));
         }
         el.style.setProperty('background-image', 'none', 'important');
-        if (!bg || bg.lum > 0.45) {
+        if (!bg || bg.lum > 0.45 || bg.lum < 0.09) {
             if (!el.hasAttribute('data-dm-bg')) {
                 el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
             }
-            el.style.setProperty('background-color', '#24272c', 'important');
+            el.style.setProperty('background-color', isCardLevel ? '#262a30' : '#202328', 'important');
         }
     } else if (bg && (bg.lum > 0.5 || bg.lum < 0.09)) {
         if (!el.hasAttribute('data-dm-bg')) {
             el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
         }
-        const shade = bg.a < 0.95
-            ? 'rgba(34, 37, 42, 0.92)'
-            : (bg.lum < 0.09 ? '#202328' : (bg.lum > 0.85 ? '#202328' : '#272b30'));
+        let shade;
+        if (bg.a < 0.95) {
+            shade = 'rgba(34, 37, 42, 0.92)';
+        } else if (el === document.body || el === document.documentElement) {
+            shade = '#1a1d21';
+        } else if (isCardLevel) {
+            shade = '#262a30';
+        } else {
+            shade = bg.lum > 0.85 ? '#202328' : '#24272c';
+        }
         el.style.setProperty('background-color', shade, 'important');
+    }
+
+    if (cs.boxShadow && cs.boxShadow !== 'none') {
+        if (!el.hasAttribute('data-dm-shadow')) {
+            el.setAttribute('data-dm-shadow', el.style.getPropertyValue('box-shadow'));
+        }
+        el.style.setProperty('box-shadow', '0 4px 16px rgba(0, 0, 0, 0.32)', 'important');
     }
 
     const fg = parseColor(cs.color);
@@ -185,6 +201,12 @@ function restoreTree() {
         else el.style.removeProperty('border-color');
         el.removeAttribute('data-dm-bd');
     });
+    document.querySelectorAll('[data-dm-shadow]').forEach(el => {
+        const prev = el.getAttribute('data-dm-shadow');
+        if (prev) el.style.setProperty('box-shadow', prev);
+        else el.style.removeProperty('box-shadow');
+        el.removeAttribute('data-dm-shadow');
+    });
 }
 
 function updateBaseStyle(enabled, settings) {
@@ -204,13 +226,30 @@ function updateBaseStyle(enabled, settings) {
     style.textContent = `
         html {
             color-scheme: dark !important;
-            background-color: #1c1e22 !important;
+            background-color: #1a1d21 !important;
             filter: brightness(${b}%) contrast(${c}%) sepia(${s}%) !important;
         }
         input, textarea, select {
-            background-color: #25292e !important;
+            background-color: #2c3138 !important;
             color: #e6e8eb !important;
-            border-color: #3a3f47 !important;
+            border-color: #3e444d !important;
+        }
+        input::placeholder, textarea::placeholder {
+            color: #8b929e !important;
+        }
+        hr {
+            border-color: #383d44 !important;
+        }
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1d21;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #383d44;
+            border-radius: 5px;
         }
     `;
 }
