@@ -895,43 +895,45 @@ body {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 14px;
+  gap: 8px;
   flex-wrap: wrap;
   width: 100%;
 }
 
 .guide-row input[type="text"],
 .guide-row select {
-  height: 32px;
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+  height: 36px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: var(--fg);
-  border-radius: 0;
-  padding: 0 2px;
-  font-size: 14px;
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: 13.5px;
   outline: none;
-  width: 132px;
+  width: 140px;
   min-width: 0;
-  transition: border-color 0.18s ease;
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
 }
 
 .guide-row select {
   appearance: none;
   -webkit-appearance: none;
   width: auto;
-  min-width: 110px;
-  max-width: 165px;
-  padding-right: 20px;
+  min-width: 120px;
+  max-width: 175px;
+  padding-right: 28px;
   cursor: pointer;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.65)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 2px center;
+  background-position: right 10px center;
 }
 
 .guide-row input[type="text"]:focus,
 .guide-row select:focus {
-  border-bottom-color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.36);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
 }
 
 .guide-row select option {
@@ -940,16 +942,18 @@ body {
 }
 
 .guide-detect-btn {
-  height: 28px;
-  padding: 0 11px;
-  font-size: 12px;
-  color: var(--fg-muted);
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.14);
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .guide-detect-btn:hover {
-  color: var(--fg);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
 }
 
 .guide-hint {
