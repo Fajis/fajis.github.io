@@ -426,14 +426,28 @@ body {
 }
 
 .focus-clear {
-  opacity: 0.35;
-  font-size: 18px;
-  transition: opacity 0.15s ease;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(18, 21, 28, 0.4);
+  opacity: 0.45;
+  transition: opacity 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.focus-clear svg {
+  width: 12px;
+  height: 12px;
 }
 
 .focus-active:hover .focus-clear,
 .focus-clear:hover {
-  opacity: 0.9;
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
 }
 
 /* Unified Widget Dock */
