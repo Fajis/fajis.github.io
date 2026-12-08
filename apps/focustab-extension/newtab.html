@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FocusTab — New Tab</title>
   <link rel="stylesheet" href="newtab.css">
 </head>
+
 <body>
   <div id="bg-layer" class="bg-layer"></div>
   <div id="bg-art" class="bg-art" aria-hidden="true"></div>
@@ -18,13 +20,20 @@
       <div id="zone-tl" class="drop-zone top-left" data-zone="tl">
         <div class="popover-anchor widget-item" id="links-wrap" data-widget="links">
           <button id="links-btn" class="pill-btn icon-pill" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
             <span>Links</span>
           </button>
           <div id="links-popover" class="popover hidden">
             <div class="popover-header">
               <span>Quick Links</span>
-              <button id="add-link-toggle" class="icon-btn" type="button" title="Add link">+</button>
+              <div class="inline-row">
+                <button id="open-all-links" class="text-btn" type="button" title="Open all links in new tabs">Open all</button>
+                <button id="add-link-toggle" class="icon-btn" type="button" title="Add link">+</button>
+              </div>
             </div>
             <form id="add-link-form" class="add-link-form hidden">
               <input id="link-title" type="text" placeholder="Title (e.g. GitHub)" required maxlength="24">
@@ -36,7 +45,11 @@
         </div>
 
         <form id="search-form" class="search-pill widget-item" data-widget="search">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
           <select id="search-engine" class="search-engine" aria-label="Search engine">
             <option value="https://www.google.com/search?q=">Google</option>
             <option value="https://duckduckgo.com/?q=">DDG</option>
@@ -52,7 +65,10 @@
         <div id="date-pill" class="pill-static widget-item" data-widget="date"></div>
         <div class="popover-anchor widget-item" id="prayer-wrap" data-widget="prayer">
           <button id="prayer-btn" class="pill-btn icon-pill" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
             <span id="prayer-summary">Prayer</span>
           </button>
           <div id="prayer-popover" class="popover hidden">
@@ -60,7 +76,8 @@
               <span id="prayer-location-label">Prayer Times</span>
               <div class="inline-row">
                 <button id="prayer-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
-                <button class="icon-btn widget-gear-btn" data-gear="prayer-settings" type="button" title="Prayer settings">⚙</button>
+                <button class="icon-btn widget-gear-btn" data-gear="prayer-settings" type="button"
+                  title="Prayer settings">⚙</button>
               </div>
             </div>
             <div id="prayer-settings" class="widget-settings hidden">
@@ -91,13 +108,17 @@
         <div id="clock" class="clock anim-in" style="--delay: 0.1s" title="Click to toggle 12h / 24h">00:00</div>
         <div class="greeting-row anim-in" style="--delay: 0.16s">
           <span id="greeting-prefix">Good afternoon,</span>
-          <span id="greeting-name" class="editable-name" contenteditable="true" spellcheck="false" title="Click to edit name">Friend</span><span>.</span>
+          <span id="greeting-name" class="editable-name" contenteditable="true" spellcheck="false"
+            title="Click to edit name">Friend</span><span>.</span>
         </div>
 
         <!-- Weather in Center -->
         <div id="weather-wrap" class="popover-anchor weather-wrap anim-in" style="--delay: 0.22s">
           <button id="weather-btn" class="pill-btn icon-pill weather-pill" type="button" title="Weather">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+            </svg>
             <span id="weather-summary">Loading weather...</span>
           </button>
           <div id="weather-popover" class="popover hidden">
@@ -105,7 +126,8 @@
               <span>Weather</span>
               <div class="inline-row">
                 <button id="weather-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
-                <button class="icon-btn widget-gear-btn" data-gear="weather-settings" type="button" title="Weather settings">⚙</button>
+                <button class="icon-btn widget-gear-btn" data-gear="weather-settings" type="button"
+                  title="Weather settings">⚙</button>
               </div>
             </div>
             <div id="weather-settings" class="widget-settings hidden">
@@ -163,8 +185,10 @@
         </div>
 
         <div class="guide-pane guide-tips hidden" data-pane="3">
-          <div class="guide-tip"><strong>Card settings:</strong> Click ⚙ on any card to customize it, or ⚙ in the corner to hide/show cards.</div>
-          <div class="guide-tip"><strong>Daily goal:</strong> Type one main goal for today and check it off when done.</div>
+          <div class="guide-tip"><strong>Card settings:</strong> Click ⚙ on any card to customize it, or ⚙ in the corner
+            to hide/show cards.</div>
+          <div class="guide-tip"><strong>Daily goal:</strong> Type one main goal for today and check it off when done.
+          </div>
         </div>
       </div>
     </section>
@@ -192,13 +216,23 @@
               </div>
               <div class="fx-row-2">
                 <select id="fx-from">
-                  <option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option>
-                  <option value="SAR">SAR</option><option value="AED">AED</option><option value="BHD">BHD</option><option value="INR">INR</option>
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                  <option value="SAR">SAR</option>
+                  <option value="AED">AED</option>
+                  <option value="BHD">BHD</option>
+                  <option value="INR">INR</option>
                 </select>
                 <span>→</span>
                 <select id="fx-to">
-                  <option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option>
-                  <option value="SAR">SAR</option><option value="AED">AED</option><option value="BHD">BHD</option><option value="INR">INR</option>
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                  <option value="SAR">SAR</option>
+                  <option value="AED">AED</option>
+                  <option value="BHD">BHD</option>
+                  <option value="INR">INR</option>
                 </select>
               </div>
               <label class="toggle-row"><input id="fx-show-rate" type="checkbox" checked> Show pair in title</label>
@@ -224,9 +258,24 @@
                 <span class="card-title">Gold Settings</span>
                 <button class="text-btn widget-flip-btn" type="button">Done</button>
               </div>
-              <select id="gold-unit" aria-label="Weight unit"><option value="g">Per Gram (g)</option><option value="oz">Per Ounce (oz)</option></select>
-              <select id="gold-karat" aria-label="Gold karat"><option value="24">24K</option><option value="22">22K</option><option value="21">21K</option><option value="18">18K</option></select>
-              <select id="gold-currency" aria-label="Currency"><option value="USD">USD</option><option value="SAR">SAR</option><option value="AED">AED</option><option value="BHD">BHD</option><option value="EUR">EUR</option><option value="GBP">GBP</option></select>
+              <select id="gold-unit" aria-label="Weight unit">
+                <option value="g">Per Gram (g)</option>
+                <option value="oz">Per Ounce (oz)</option>
+              </select>
+              <select id="gold-karat" aria-label="Gold karat">
+                <option value="24">24K</option>
+                <option value="22">22K</option>
+                <option value="21">21K</option>
+                <option value="18">18K</option>
+              </select>
+              <select id="gold-currency" aria-label="Currency">
+                <option value="USD">USD</option>
+                <option value="SAR">SAR</option>
+                <option value="AED">AED</option>
+                <option value="BHD">BHD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+              </select>
             </div>
           </div>
         </div>
@@ -268,7 +317,12 @@
     <footer class="bottom-bar anim-in" style="--delay: 0.34s">
       <div id="zone-bl" class="drop-zone bottom-left" data-zone="bl">
         <button id="bg-next" class="pill-btn icon-pill" type="button" title="Switch theme">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
           <span>Theme</span>
         </button>
         <span id="bg-label" class="bg-label">Alpine Aurora</span>
@@ -281,17 +335,26 @@
       <div id="zone-br" class="drop-zone bottom-right" data-zone="br">
 
         <button id="open-guide-btn" class="pill-btn icon-pill" type="button" title="Open Quick Guide">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+          </svg>
           <span>Guide</span>
         </button>
         <div class="popover-anchor">
           <button id="settings-btn" class="pill-btn icon-pill" type="button" title="Settings">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
           </button>
           <div id="settings-popover" class="popover popover-up popover-right hidden">
             <div class="popover-header">
               <span>Show / Hide Widgets</span>
-              </div>
+            </div>
             <div class="settings-body">
               <div class="widget-toggles-grid">
                 <label class="toggle-row"><input type="checkbox" data-vis="showSearch"> Search</label>
@@ -334,4 +397,5 @@
 
   <script src="newtab.js"></script>
 </body>
+
 </html>

@@ -984,6 +984,17 @@
       location.href = `${$('search-engine').value}${encodeURIComponent(q)}`;
     });
 
+    $('open-all-links').addEventListener('click', () => {
+      state.links.forEach(item => {
+        if (!item || !item.url) return;
+        if (typeof chrome !== 'undefined' && chrome.tabs && chrome.tabs.create) {
+          chrome.tabs.create({ url: item.url, active: false });
+        } else {
+          window.open(item.url, '_blank', 'noopener');
+        }
+      });
+    });
+
     $('add-link-toggle').addEventListener('click', () => $('add-link-form').classList.toggle('hidden'));
     $('add-link-form').addEventListener('submit', e => {
       e.preventDefault();

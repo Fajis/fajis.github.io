@@ -906,19 +906,19 @@ body {
   background: rgba(18, 21, 28, 0.42);
 }
 
-.corner-cards-row {
+.hero-cards-row {
+  margin-top: 20px;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 12px;
-}
-
-.cards-group {
-  display: flex;
-  align-items: flex-end;
+  align-items: center;
+  justify-content: center;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.gold-row-3 {
+  display: grid;
+  grid-template-columns: 0.8fr 0.9fr 1fr;
+  gap: 4px;
 }
 
 .bottom-bar,
@@ -927,15 +927,15 @@ body {
   align-items: center;
 }
 
-/* Corner Widget Cards */
+/* Compact Widget Cards */
 .widget-card {
-  width: 228px;
+  width: 196px;
   perspective: 900px;
 }
 
 .card-inner {
   display: grid;
-  height: 126px;
+  height: 86px;
   transform-style: preserve-3d;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -947,20 +947,20 @@ body {
 .card-front,
 .card-back {
   grid-area: 1 / 1;
-  height: 126px;
+  height: 86px;
   overflow-y: auto;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  background: rgba(16, 19, 26, 0.62);
+  background: rgba(16, 19, 26, 0.56);
   backdrop-filter: blur(16px);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 10px 12px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  border-radius: 14px;
+  padding: 8px 11px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 6px;
+  gap: 4px;
   text-align: left;
   transition: border-color 0.18s ease, background 0.18s ease;
 }
@@ -1006,8 +1006,8 @@ body {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 12px;
+  gap: 2px;
+  font-size: 11px;
 }
 
 .card-list li {
