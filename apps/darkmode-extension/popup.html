@@ -10,20 +10,20 @@
         <header class="header">
             <div>
                 <span class="eyebrow">DISPLAY</span>
-                <h1>Smart Dark Mode</h1>
+                <h1>Dark Mode</h1>
             </div>
             <button type="button" id="resetBtn" class="btn-ghost">Reset</button>
         </header>
 
         <section id="restrictedScreen" class="restricted" hidden>
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <span>Browser internal pages cannot be styled.</span>
-            <span class="restricted-sub">Open any website to toggle dark mode.</span>
+            <span>This browser page cannot be changed.</span>
+            <span class="restricted-sub">Open any website to turn on dark mode.</span>
         </section>
 
-        <section id="siteCard" class="switch-card">
+        <section id="siteCard" class="switch-card is-primary">
             <div class="switch-info">
-                <span class="eyebrow">THIS SITE</span>
+                <span class="eyebrow">THIS WEBSITE <span id="savedBadge" class="saved-badge" hidden>· SAVED</span></span>
                 <strong id="hostLabel">—</strong>
             </div>
             <label class="switch">
@@ -34,8 +34,8 @@
 
         <section class="switch-card">
             <div class="switch-info">
-                <span class="eyebrow">ALL WEBSITES</span>
-                <strong>Global Dark Mode</strong>
+                <span class="eyebrow">EVERYWHERE</span>
+                <strong>All websites</strong>
             </div>
             <label class="switch">
                 <input type="checkbox" id="globalToggle">
@@ -60,7 +60,7 @@
             </label>
             <label class="range-field">
                 <div class="range-head">
-                    <span>Warmth</span>
+                    <span>Warm light</span>
                     <span id="sepiaVal">0%</span>
                 </div>
                 <input type="range" id="sepiaRange" min="0" max="40" value="0">
@@ -68,7 +68,7 @@
         </section>
 
         <footer class="footer">
-            <span>Applies instantly</span>
+            <span>Saved automatically</span>
             <a href="https://buymeacoffee.com/fajis" target="_blank" rel="noopener">Support ☕</a>
         </footer>
     </main>

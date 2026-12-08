@@ -9,6 +9,7 @@ const DEFAULTS = {
 const restrictedScreen = document.getElementById('restrictedScreen');
 const siteCard = document.getElementById('siteCard');
 const hostLabel = document.getElementById('hostLabel');
+const savedBadge = document.getElementById('savedBadge');
 const siteToggle = document.getElementById('siteToggle');
 const globalToggle = document.getElementById('globalToggle');
 const brightnessRange = document.getElementById('brightnessRange');
@@ -66,9 +67,9 @@ async function init() {
         siteCard.hidden = false;
         hostLabel.textContent = host;
         const overrides = settings.siteOverrides || {};
-        siteToggle.checked = Object.prototype.hasOwnProperty.call(overrides, host)
-            ? Boolean(overrides[host])
-            : Boolean(settings.globalEnabled);
+        const hasSaved = Object.prototype.hasOwnProperty.call(overrides, host);
+        savedBadge.hidden = !hasSaved;
+        siteToggle.checked = hasSaved ? Boolean(overrides[host]) : Boolean(settings.globalEnabled);
     }
 
     globalToggle.checked = Boolean(settings.globalEnabled);
@@ -82,17 +83,18 @@ async function init() {
         const data = await chrome.storage.local.get({ siteOverrides: {} });
         const overrides = { ...(data.siteOverrides || {}), [currentHost]: siteToggle.checked };
         await chrome.storage.local.set({ siteOverrides: overrides });
+        savedBadge.hidden = false;
         await ensureInjected();
     });
 
     globalToggle.addEventListener('change', async () => {
-        const data = await chrome.storage.local.get({ siteOverrides: {} });
-        const overrides = { ...(data.siteOverrides || {}) };
+        await chrome.storage.local.set({ globalEnabled: globalToggle.checked });
         if (currentHost) {
-            delete overrides[currentHost];
-            siteToggle.checked = globalToggle.checked;
+            const data = await chrome.storage.local.get({ siteOverrides: {} });
+            if (!Object.prototype.hasOwnProperty.call(data.siteOverrides || {}, currentHost)) {
+                siteToggle.checked = globalToggle.checked;
+            }
         }
-        await chrome.storage.local.set({ globalEnabled: globalToggle.checked, siteOverrides: overrides });
         await ensureInjected();
     });
 
