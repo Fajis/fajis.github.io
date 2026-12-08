@@ -265,13 +265,22 @@ body {
 }
 
 .clock {
-  font-size: clamp(72px, 12vw, 144px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-size: clamp(72px, 11.5vw, 138px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
   line-height: 1;
   cursor: pointer;
-  text-shadow: 0 6px 32px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 8px 36px rgba(0, 0, 0, 0.42);
   transition: transform 0.2s ease;
+}
+
+.clock-ampm {
+  font-size: 0.18em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  opacity: 0.72;
+  margin-left: 8px;
 }
 
 .clock:hover {

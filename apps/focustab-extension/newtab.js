@@ -354,7 +354,8 @@
     const m = String(now.getMinutes()).padStart(2, '0');
     const suffix = state.use24h ? '' : (h >= 12 ? ' PM' : ' AM');
     if (!state.use24h) h = h % 12 || 12;
-    $('clock').textContent = `${state.use24h ? String(h).padStart(2, '0') : h}:${m}${suffix}`;
+    const timeStr = `${state.use24h ? String(h).padStart(2, '0') : h}:${m}`;
+    $('clock').innerHTML = suffix ? `${timeStr}<span class="clock-ampm">${suffix.trim()}</span>` : timeStr;
 
     const hr = now.getHours();
     $('greeting-prefix').textContent = hr < 12 ? 'Good morning,' : (hr < 17 ? 'Good afternoon,' : 'Good evening,');
