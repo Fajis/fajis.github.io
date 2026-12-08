@@ -107,12 +107,12 @@ function rewriteRootCssVars() {
                 }
 
                 if (isTextVar) {
-                    root.style.setProperty(prop, c.lum > 0.7 ? '#ffffff' : '#d0d5dd', 'important');
+                    root.style.setProperty(prop, c.lum > 0.7 ? '#ffffff' : '#d4d8df', 'important');
                 } else if (isBgVar || c.lum > 0.5) {
-                    const shade = c.a < 0.95 ? 'rgba(34, 37, 42, 0.92)' : (c.lum > 0.8 ? '#22252a' : '#282c32');
+                    const shade = c.a < 0.95 ? 'rgba(31, 34, 40, 0.94)' : (c.lum > 0.8 ? '#1f2228' : '#2a2e36');
                     root.style.setProperty(prop, shade, 'important');
                 } else {
-                    root.style.setProperty(prop, '#2d3138', 'important');
+                    root.style.setProperty(prop, '#353a44', 'important');
                 }
             }
         }
@@ -133,10 +133,10 @@ function recolorGradient(bgImage) {
     return bgImage.replace(/rgba?\([^)]+\)|#[0-9a-f]{3,8}/gi, match => {
         const c = parseColor(match);
         if (!c) return match;
-        if (c.a < 0.95) return `rgba(34, 37, 42, ${Math.min(0.92, c.a).toFixed(2)})`;
-        if (c.lum > 0.75) return '#22252a';
-        if (c.lum > 0.45) return '#282c32';
-        return '#2e3239';
+        if (c.a < 0.95) return `rgba(31, 34, 40, ${Math.min(0.94, c.a).toFixed(2)})`;
+        if (c.lum > 0.75) return '#1f2228';
+        if (c.lum > 0.45) return '#2a2e36';
+        return '#363b45';
     });
 }
 
@@ -157,8 +157,10 @@ function darkenElement(el) {
     const cs = getComputedStyle(el);
     const bg = parseColor(cs.backgroundColor);
     const hasGradient = cs.backgroundImage && cs.backgroundImage.includes('gradient(');
-    const isCardLevel = tag === 'ARTICLE' || tag === 'FORM' || tag === 'TABLE' ||
-        (cs.borderRadius !== '0px' && el.offsetHeight >= 48);
+    const isLayout = tag === 'ASIDE' || tag === 'HEADER' || tag === 'NAV' || tag === 'MAIN' || tag === 'FOOTER' || tag === 'SECTION';
+    const isInteractive = tag === 'BUTTON' || el.getAttribute('role') === 'button';
+    const isCardLevel = !isLayout && (tag === 'ARTICLE' || tag === 'FORM' || tag === 'TABLE' ||
+        (cs.borderRadius !== '0px' && el.offsetHeight >= 48));
 
     if (hasGradient) {
         if (!el.hasAttribute('data-dm-bgimg')) {
@@ -169,7 +171,8 @@ function darkenElement(el) {
             if (!el.hasAttribute('data-dm-bg')) {
                 el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
             }
-            el.style.setProperty('background-color', isCardLevel ? '#282c32' : '#22252a', 'important');
+            const gShade = isInteractive ? '#353a44' : (isCardLevel ? '#2a2e36' : '#1f2228');
+            el.style.setProperty('background-color', gShade, 'important');
         }
     } else if (bg) {
         if (!el.hasAttribute('data-dm-bg')) {
@@ -177,13 +180,17 @@ function darkenElement(el) {
         }
         let shade;
         if (bg.a < 0.95) {
-            shade = 'rgba(34, 37, 42, 0.92)';
+            shade = 'rgba(31, 34, 40, 0.94)';
         } else if (el === document.body || el === document.documentElement) {
-            shade = '#1c1e22';
+            shade = '#16181c';
+        } else if (isInteractive) {
+            shade = '#353a44';
         } else if (isCardLevel) {
-            shade = '#282c32';
+            shade = '#2a2e36';
+        } else if (isLayout) {
+            shade = '#1f2228';
         } else {
-            shade = bg.lum > 0.7 ? '#22252a' : '#2c3037';
+            shade = bg.lum > 0.7 ? '#23272e' : '#2f343d';
         }
         el.style.setProperty('background-color', shade, 'important');
     }
@@ -204,7 +211,7 @@ function darkenElement(el) {
         if (!el.hasAttribute('data-dm-bd')) {
             el.setAttribute('data-dm-bd', el.style.getPropertyValue('border-color'));
         }
-        el.style.setProperty('border-color', '#383d46', 'important');
+        el.style.setProperty('border-color', '#464d59', 'important');
     }
 
     if (cs.boxShadow && cs.boxShadow !== 'none') {
@@ -280,32 +287,32 @@ function updateBaseStyle(enabled, settings) {
     style.textContent = `
         html {
             color-scheme: dark !important;
-            background-color: #1c1e22 !important;
+            background-color: #16181c !important;
             filter: brightness(${b}%) contrast(${c}%) sepia(${s}%) !important;
         }
         a {
             color: #f3f4f6 !important;
         }
         input, textarea, select {
-            background-color: #2c3037 !important;
-            color: #eceef1 !important;
-            border-color: #3a3f47 !important;
+            background-color: #3c424d !important;
+            color: #f3f4f6 !important;
+            border-color: #525a68 !important;
         }
         input::placeholder, textarea::placeholder {
-            color: #9aa1ad !important;
+            color: #9ca3af !important;
         }
         hr {
-            border-color: #383d46 !important;
+            border-color: #464d59 !important;
         }
         ::-webkit-scrollbar {
             width: 10px;
             height: 10px;
         }
         ::-webkit-scrollbar-track {
-            background: #1c1e22;
+            background: #16181c;
         }
         ::-webkit-scrollbar-thumb {
-            background: #383d46;
+            background: #464d59;
             border-radius: 5px;
         }
     `;
