@@ -77,6 +77,8 @@ function rewriteRootCssVars() {
 
                 if (isTextVar && c.lum < 0.5) {
                     root.style.setProperty(prop, '#e6e8eb', 'important');
+                } else if (isBgVar && c.lum < 0.09) {
+                    root.style.setProperty(prop, '#22252a', 'important');
                 } else if ((isBgVar || c.lum > 0.72) && c.lum > 0.52) {
                     const shade = c.a < 0.95 ? 'rgba(34, 37, 42, 0.92)' : (c.lum > 0.85 ? '#202328' : '#272b30');
                     root.style.setProperty(prop, shade, 'important');
@@ -116,13 +118,13 @@ function darkenElement(el) {
             }
             el.style.setProperty('background-color', '#24272c', 'important');
         }
-    } else if (bg && bg.lum > 0.5) {
+    } else if (bg && (bg.lum > 0.5 || bg.lum < 0.09)) {
         if (!el.hasAttribute('data-dm-bg')) {
             el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
         }
         const shade = bg.a < 0.95
             ? 'rgba(34, 37, 42, 0.92)'
-            : (bg.lum > 0.85 ? '#202328' : '#272b30');
+            : (bg.lum < 0.09 ? '#202328' : (bg.lum > 0.85 ? '#202328' : '#272b30'));
         el.style.setProperty('background-color', shade, 'important');
     }
 
