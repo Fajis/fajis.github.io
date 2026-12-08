@@ -242,6 +242,38 @@ h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
     flex-shrink: 0;
 }
 
+.task-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.task-edit:hover {
+    color: var(--accent);
+    background: rgba(255, 176, 0, 0.12);
+}
+
+.task-edit-input {
+    width: 100%;
+    padding: 3px 6px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--fg);
+    font-size: 13px;
+}
+
+.task-edit-input:focus {
+    outline: none;
+}
+
 .task-del:hover {
     color: #ef4444;
     background: rgba(239, 68, 68, 0.12);

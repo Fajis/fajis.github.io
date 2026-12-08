@@ -89,6 +89,47 @@ function render(tasks) {
         text.textContent = task.text;
         label.append(checkbox, text);
 
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'task-edit';
+        editBtn.title = 'Edit task';
+        editBtn.setAttribute('aria-label', 'Edit task');
+        editBtn.appendChild(createSvgIcon([
+            'M12 20h9',
+            'M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z'
+        ], 14));
+        editBtn.addEventListener('click', e => {
+            e.preventDefault();
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'task-edit-input';
+            input.maxLength = 160;
+            input.value = task.text;
+            let doneEditing = false;
+
+            const finish = async save => {
+                if (doneEditing) return;
+                doneEditing = true;
+                const nextText = input.value.trim();
+                if (save && nextText && nextText !== task.text) {
+                    const current = await loadTasks();
+                    await saveTasks(current.map(t => (t.id === task.id ? { ...t, text: nextText } : t)));
+                } else {
+                    render(await loadTasks());
+                }
+            };
+
+            input.addEventListener('keydown', ev => {
+                if (ev.key === 'Enter') finish(true);
+                if (ev.key === 'Escape') finish(false);
+            });
+            input.addEventListener('blur', () => finish(true));
+
+            text.replaceWith(input);
+            input.focus();
+            input.select();
+        });
+
         const del = document.createElement('button');
         del.type = 'button';
         del.className = 'task-del';
@@ -134,7 +175,7 @@ function render(tasks) {
             await saveTasks(current);
         });
 
-        li.append(handle, label, del);
+        li.append(handle, label, editBtn, del);
         return li;
     }));
 }
