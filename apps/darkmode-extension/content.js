@@ -10,15 +10,88 @@ const DEFAULTS = {
 
 let observer = null;
 let isEnabled = false;
+const savedRootVars = new Map();
 
-function parseRgb(str) {
-    const m = str && str.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
-    if (!m) return null;
-    const a = m[4] !== undefined ? parseFloat(m[4]) : 1;
-    if (a === 0) return null;
-    const r = Number(m[1]), g = Number(m[2]), b = Number(m[3]);
-    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-    return { r, g, b, a, lum };
+function parseColor(str) {
+    if (!str) return null;
+    const s = str.trim();
+    const rgb = s.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)$/i);
+    if (rgb) {
+        const a = rgb[4] !== undefined ? parseFloat(rgb[4]) : 1;
+        if (a <= 0.02) return null;
+        const r = Number(rgb[1]), g = Number(rgb[2]), b = Number(rgb[3]);
+        return { r, g, b, a, lum: (0.299 * r + 0.587 * g + 0.114 * b) / 255 };
+    }
+    const hex = s.match(/^#([0-9a-f]{3,8})$/i);
+    if (hex) {
+        let h = hex[1];
+        if (h.length === 3 || h.length === 4) {
+            h = h.split('').map(c => c + c).join('');
+        }
+        if (h.length >= 6) {
+            const r = parseInt(h.slice(0, 2), 16);
+            const g = parseInt(h.slice(2, 4), 16);
+            const b = parseInt(h.slice(4, 6), 16);
+            const a = h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1;
+            if (a <= 0.02) return null;
+            return { r, g, b, a, lum: (0.299 * r + 0.587 * g + 0.114 * b) / 255 };
+        }
+    }
+    return null;
+}
+
+function rewriteRootCssVars() {
+    const root = document.documentElement;
+    if (!root) return;
+    const rootStyle = getComputedStyle(root);
+    const seen = new Set();
+
+    for (const sheet of document.styleSheets) {
+        let rules;
+        try {
+            rules = sheet.cssRules;
+        } catch {
+            continue;
+        }
+        if (!rules) continue;
+        for (const rule of rules) {
+            if (rule.type !== 1 || !rule.style) continue;
+            for (let i = 0; i < rule.style.length; i++) {
+                const prop = rule.style[i];
+                if (!prop.startsWith('--') || seen.has(prop)) continue;
+                seen.add(prop);
+
+                const val = rootStyle.getPropertyValue(prop);
+                const c = parseColor(val);
+                if (!c) continue;
+
+                const lower = prop.toLowerCase();
+                const isTextVar = /text|fg|font|ink|heading|title|label|muted/.test(lower);
+                const isBgVar = /bg|background|surface|card|panel|sidebar|header|nav|body/.test(lower);
+
+                if (!savedRootVars.has(prop)) {
+                    savedRootVars.set(prop, root.style.getPropertyValue(prop));
+                }
+
+                if (isTextVar && c.lum < 0.5) {
+                    root.style.setProperty(prop, '#e5e5e5', 'important');
+                } else if ((isBgVar || c.lum > 0.72) && c.lum > 0.52) {
+                    const shade = c.a < 0.95 ? 'rgba(20, 20, 20, 0.9)' : (c.lum > 0.85 ? '#121212' : '#1a1a1a');
+                    root.style.setProperty(prop, shade, 'important');
+                }
+            }
+        }
+    }
+}
+
+function restoreRootCssVars() {
+    const root = document.documentElement;
+    if (!root) return;
+    for (const [prop, prev] of savedRootVars.entries()) {
+        if (prev) root.style.setProperty(prop, prev);
+        else root.style.removeProperty(prop);
+    }
+    savedRootVars.clear();
 }
 
 function darkenElement(el) {
@@ -27,7 +100,7 @@ function darkenElement(el) {
     if (tag === 'IMG' || tag === 'VIDEO' || tag === 'SVG' || tag === 'CANVAS' || tag === 'PICTURE') return;
 
     const cs = getComputedStyle(el);
-    const bg = parseRgb(cs.backgroundColor);
+    const bg = parseColor(cs.backgroundColor);
     const hasGradient = cs.backgroundImage && cs.backgroundImage.includes('gradient(');
 
     if (hasGradient) {
@@ -45,11 +118,13 @@ function darkenElement(el) {
         if (!el.hasAttribute('data-dm-bg')) {
             el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
         }
-        const shade = bg.lum > 0.85 ? '#121212' : '#1a1a1a';
+        const shade = bg.a < 0.95
+            ? 'rgba(20, 20, 20, 0.9)'
+            : (bg.lum > 0.85 ? '#121212' : '#1a1a1a');
         el.style.setProperty('background-color', shade, 'important');
     }
 
-    const fg = parseRgb(cs.color);
+    const fg = parseColor(cs.color);
     if (fg && fg.lum < 0.55) {
         if (!el.hasAttribute('data-dm-fg')) {
             el.setAttribute('data-dm-fg', el.style.getPropertyValue('color'));
@@ -57,7 +132,7 @@ function darkenElement(el) {
         el.style.setProperty('color', tag === 'A' ? '#ffb000' : '#e5e5e5', 'important');
     }
 
-    const border = parseRgb(cs.borderTopColor);
+    const border = parseColor(cs.borderTopColor);
     if (border && border.lum > 0.6) {
         if (!el.hasAttribute('data-dm-bd')) {
             el.setAttribute('data-dm-bd', el.style.getPropertyValue('border-color'));
@@ -81,6 +156,7 @@ function darkenTree(root) {
 }
 
 function restoreTree() {
+    restoreRootCssVars();
     document.querySelectorAll('[data-dm-bgimg]').forEach(el => {
         const prev = el.getAttribute('data-dm-bgimg');
         if (prev) el.style.setProperty('background-image', prev);
@@ -146,6 +222,7 @@ function applySettings(settings) {
 
     if (nextEnabled) {
         isEnabled = true;
+        rewriteRootCssVars();
         if (document.body) darkenTree(document.body);
         if (!observer) {
             observer = new MutationObserver(mutations => {
