@@ -240,7 +240,11 @@ function updateBaseStyle(enabled, settings) {
         hr {
             border-color: #424852 !important;
         }
+        * {
+            box-shadow: none !important;
+        }
         *::before, *::after {
+            background-image: none !important;
             box-shadow: none !important;
         }
         ::-webkit-scrollbar {
