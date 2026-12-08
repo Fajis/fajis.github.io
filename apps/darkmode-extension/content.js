@@ -301,7 +301,8 @@ function darkenElement(el) {
         el.style.setProperty('filter', 'brightness(0) invert(0.9)', 'important');
     }
     const bg = parseColor(cs.backgroundColor);
-    const hasGradient = cs.backgroundImage && cs.backgroundImage.includes('gradient(');
+    const hasImageBg = (cs.backgroundImage && cs.backgroundImage.includes('url(') && !cs.backgroundImage.includes('data:image/svg+xml')) || tag === 'FIGURE';
+    const hasGradient = !hasImageBg && cs.backgroundImage && cs.backgroundImage.includes('gradient(');
     const isLayout = tag === 'ASIDE' || tag === 'HEADER' || tag === 'NAV' || tag === 'MAIN' || tag === 'FOOTER' || tag === 'SECTION';
     const parentCs = el.parentElement ? getComputedStyle(el.parentElement) : null;
     const isUnstyledInnerBtn = tag === 'BUTTON' && cs.borderRadius === '0px' && parentCs && parentCs.borderRadius !== '0px';
@@ -309,7 +310,9 @@ function darkenElement(el) {
     const isCardLevel = !isLayout && (tag === 'ARTICLE' || tag === 'FORM' || tag === 'TABLE' ||
         (cs.borderRadius !== '0px' && el.offsetHeight >= 48));
 
-    if (hasGradient) {
+    if (hasImageBg) {
+        // Leave elements with real background photos/posters untouched
+    } else if (hasGradient) {
         if (!el.hasAttribute('data-dm-bgimg')) {
             el.setAttribute('data-dm-bgimg', el.style.getPropertyValue('background-image'));
         }
