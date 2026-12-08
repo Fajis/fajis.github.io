@@ -580,53 +580,6 @@ html, body {
   font-weight: 600;
 }
 
-/* Calc Widget */
-.calc-display {
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 12px;
-  font-size: 22px;
-  font-weight: 600;
-  text-align: right;
-  margin-bottom: 10px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.calc-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-}
-
-.calc-grid button {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--border);
-  color: var(--fg);
-  border-radius: 8px;
-  padding: 9px 0;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.calc-grid button:hover {
-  background: rgba(255, 255, 255, 0.16);
-}
-
-.calc-grid button.calc-op {
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.calc-grid button.calc-eq {
-  background: #3b4252;
-  font-weight: 600;
-}
-
-.calc-wide {
-  grid-column: span 2;
-}
-
 /* FX & Gold */
 .fx-row {
   display: grid;
@@ -772,6 +725,22 @@ html, body {
   color: var(--fg-muted);
 }
 
+.guide-tips {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.guide-tip {
+  font-size: 12.5px;
+  color: var(--fg-muted);
+  line-height: 1.4;
+}
+
+.guide-tip strong {
+  color: var(--fg);
+}
+
 .guide-swatches {
   display: flex;
   align-items: center;
@@ -832,6 +801,17 @@ html, body {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 7px 10px;
+}
+
+.widget-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 12px;
 }
 
 /* Directional popovers based on corner zone */

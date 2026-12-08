@@ -136,13 +136,21 @@
     tasks: [],
     prayerCity: 'Riyadh',
     prayerCountry: 'Saudi Arabia',
+    prayerMethod: '4',
     prayerCache: null,
     fxFrom: 'USD',
     fxTo: 'SAR',
     fxAmount: 100,
+    fxShowRate: true,
     fxCache: null,
+    goldUnit: 'g',
+    goldKarat: '24',
+    goldCurrency: 'USD',
     goldCache: null,
+    silverCache: null,
+    cryptoCoins: ['bitcoin', 'ethereum', 'solana'],
     cryptoCache: null,
+    tasksHideDone: false,
     dmBrightness: 100,
     dmContrast: 100,
     dmSepia: 0,
@@ -151,8 +159,8 @@
     showDate: true,
     showPrayer: true,
     showFocus: true,
-    showCalc: true,
     showFx: true,
+    showGold: true,
     showCrypto: true,
     showTasks: true,
     showDarkMode: true,
@@ -160,7 +168,7 @@
     widgetLayout: {
       tl: ['links', 'search'],
       tr: ['date', 'prayer'],
-      dock: ['calc', 'fx', 'crypto', 'tasks', 'darkmode'],
+      dock: ['fx', 'gold', 'crypto', 'tasks', 'darkmode'],
       bl: [],
       br: []
     }
@@ -168,7 +176,6 @@
 
   let state = { ...DEFAULTS };
   let guideStep = 0;
-  let calcExpr = '0';
   let particles = [];
   let ripples = [];
   let particleMode = 'stars';
@@ -433,8 +440,10 @@
     list.innerHTML = '';
     const pendingCount = state.tasks.filter(t => !t.done).length;
     $('tasks-summary').textContent = pendingCount > 0 ? `Tasks (${pendingCount})` : 'Tasks';
+    $('tasks-hide-done').checked = Boolean(state.tasksHideDone);
 
     state.tasks.forEach((task, idx) => {
+      if (state.tasksHideDone && task.done) return;
       const li = document.createElement('li');
       const label = document.createElement('label');
       const cb = document.createElement('input');
@@ -561,8 +570,8 @@
     $('date-pill').classList.toggle('hidden', !state.showDate);
     $('prayer-wrap').classList.toggle('hidden', !state.showPrayer);
     $('focus-block').classList.toggle('hidden', !state.showFocus);
-    $('calc-wrap').classList.toggle('hidden', !state.showCalc);
     $('fx-wrap').classList.toggle('hidden', !state.showFx);
+    $('gold-wrap').classList.toggle('hidden', !state.showGold);
     $('crypto-wrap').classList.toggle('hidden', !state.showCrypto);
     $('tasks-wrap').classList.toggle('hidden', !state.showTasks);
     $('darkmode-wrap').classList.toggle('hidden', !state.showDarkMode);
@@ -577,57 +586,52 @@
     $('custom-bg-url').value = state.customBgUrl && !state.customBgUrl.startsWith('data:') ? state.customBgUrl : '';
   }
 
-  /* Quick Calculator */
-  function safeEvalCalc(expr) {
-    const clean = expr.replace(/[^0-9+\-*/.%()]/g, '');
-    if (!clean) return '0';
-    try {
-      const val = Function(`"use strict"; return (${clean});`)();
-      return Number.isFinite(val) ? String(Math.round(val * 1e8) / 1e8) : 'Error';
-    } catch {
-      return 'Error';
-    }
-  }
-
-  function handleCalcKey(k) {
-    if (k === 'C') {
-      calcExpr = '0';
-    } else if (k === 'DEL') {
-      calcExpr = calcExpr.length > 1 ? calcExpr.slice(0, -1) : '0';
-    } else if (k === '=') {
-      calcExpr = safeEvalCalc(calcExpr);
-    } else {
-      calcExpr = calcExpr === '0' && /[0-9]/.test(k) ? k : calcExpr + k;
-    }
-    $('calc-display').textContent = calcExpr;
-  }
-
   /* FX & Gold */
   function renderFxAndGold() {
     $('fx-from').value = state.fxFrom;
     $('fx-to').value = state.fxTo;
     $('fx-amount').value = state.fxAmount;
+    $('fx-show-rate').checked = state.fxShowRate !== false;
 
     if (state.fxCache && state.fxCache.rates) {
       const rFrom = state.fxCache.rates[state.fxFrom] || 1;
       const rTo = state.fxCache.rates[state.fxTo] || 1;
       const converted = (Number(state.fxAmount) || 0) * (rTo / rFrom);
       $('fx-result').textContent = `${converted.toFixed(2)} ${state.fxTo}`;
-      $('fx-summary').textContent = `1 ${state.fxFrom} = ${(rTo / rFrom).toFixed(2)} ${state.fxTo}`;
+      $('fx-summary').textContent = state.fxShowRate !== false
+        ? `1 ${state.fxFrom} = ${(rTo / rFrom).toFixed(2)} ${state.fxTo}`
+        : 'FX';
     } else {
       $('fx-result').textContent = 'Unavailable offline';
+      $('fx-summary').textContent = 'FX';
     }
 
+    $('gold-unit').value = state.goldUnit || 'g';
+    $('gold-karat').value = state.goldKarat || '24';
+    $('gold-currency').value = state.goldCurrency || 'USD';
+
+    const curRate = (state.fxCache && state.fxCache.rates && state.fxCache.rates[state.goldCurrency]) || 1;
+    const divUnit = state.goldUnit === 'g' ? 31.1034768 : 1;
+    const karatRatio = (Number(state.goldKarat) || 24) / 24;
+
     if (state.goldCache && state.goldCache.price) {
-      $('gold-box').textContent = `Gold (XAU/oz): $${Number(state.goldCache.price).toFixed(2)}`;
+      const gPrice = (Number(state.goldCache.price) / divUnit) * karatRatio * curRate;
+      $('gold-box').textContent = `${state.goldKarat}K Gold (${state.goldUnit}): ${gPrice.toFixed(2)} ${state.goldCurrency}`;
+      $('gold-summary').textContent = `Gold ${gPrice.toFixed(0)} ${state.goldCurrency}/${state.goldUnit}`;
+    } else {
+      $('gold-box').textContent = 'Gold: Unavailable';
+      $('gold-summary').textContent = 'Gold';
+    }
+
+    if (state.silverCache && state.silverCache.price) {
+      const sPrice = (Number(state.silverCache.price) / divUnit) * curRate;
+      $('silver-box').textContent = `Silver (${state.goldUnit}): ${sPrice.toFixed(2)} ${state.goldCurrency}`;
     }
   }
 
   async function fetchFxAndGold(force) {
     const now = Date.now();
-    if (!force && state.fxCache && now - state.fxCache.ts < 3600000) {
-      renderFxAndGold();
-    } else {
+    if (force || !state.fxCache || now - state.fxCache.ts >= 3600000) {
       try {
         const res = await fetch('https://open.er-api.com/v6/latest/USD');
         if (res.ok) {
@@ -640,15 +644,26 @@
       } catch { /* offline fallback */ }
     }
 
-    if (!force && state.goldCache && now - state.goldCache.ts < 3600000) {
-      renderFxAndGold();
-    } else {
+    if (force || !state.goldCache || now - state.goldCache.ts >= 3600000) {
       try {
         const res = await fetch('https://api.gold-api.com/price/XAU');
         if (res.ok) {
           const json = await res.json();
           if (json && json.price) {
             state.goldCache = { ts: now, price: json.price };
+            saveState();
+          }
+        }
+      } catch { /* offline fallback */ }
+    }
+
+    if (force || !state.silverCache || now - state.silverCache.ts >= 3600000) {
+      try {
+        const res = await fetch('https://api.gold-api.com/price/XAG');
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.price) {
+            state.silverCache = { ts: now, price: json.price };
             saveState();
           }
         }
@@ -661,6 +676,11 @@
   function renderCrypto() {
     const list = $('crypto-list');
     list.innerHTML = '';
+    const active = state.cryptoCoins || ['bitcoin', 'ethereum', 'solana'];
+    document.querySelectorAll('[data-coin]').forEach(cb => {
+      cb.checked = active.includes(cb.dataset.coin);
+    });
+
     const data = state.cryptoCache && state.cryptoCache.data;
     if (!data) {
       $('crypto-summary').textContent = 'Crypto';
@@ -669,11 +689,15 @@
     const coins = [
       { id: 'bitcoin', sym: 'BTC' },
       { id: 'ethereum', sym: 'ETH' },
-      { id: 'solana', sym: 'SOL' }
-    ];
-    if (data.bitcoin) {
-      $('crypto-summary').textContent = `BTC $${Math.round(data.bitcoin.usd).toLocaleString()}`;
-    }
+      { id: 'solana', sym: 'SOL' },
+      { id: 'ripple', sym: 'XRP' }
+    ].filter(c => active.includes(c.id));
+
+    const first = coins[0] && data[coins[0].id];
+    $('crypto-summary').textContent = first
+      ? `${coins[0].sym} $${Number(first.usd).toLocaleString()}`
+      : 'Crypto';
+
     coins.forEach(c => {
       const info = data[c.id];
       if (!info) return;
@@ -695,7 +719,7 @@
       return;
     }
     try {
-      const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd&include_24hr_change=true');
+      const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,ripple&vs_currencies=usd&include_24hr_change=true');
       if (res.ok) {
         const json = await res.json();
         state.cryptoCache = { ts: now, data: json };
@@ -855,7 +879,8 @@
 
   async function fetchPrayerTimes(force) {
     const today = todayKey();
-    if (!force && state.prayerCache && state.prayerCache.date === today && state.prayerCache.city === state.prayerCity && state.prayerCache.country === state.prayerCountry) {
+    const method = state.prayerMethod || '4';
+    if (!force && state.prayerCache && state.prayerCache.date === today && state.prayerCache.city === state.prayerCity && state.prayerCache.country === state.prayerCountry && state.prayerCache.method === method) {
       renderPrayerUI();
       return;
     }
@@ -864,12 +889,12 @@
       return;
     }
     try {
-      const url = `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(state.prayerCity)}&country=${encodeURIComponent(state.prayerCountry)}&method=4`;
+      const url = `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(state.prayerCity)}&country=${encodeURIComponent(state.prayerCountry)}&method=${encodeURIComponent(method)}`;
       const res = await fetch(url);
       if (res.ok) {
         const json = await res.json();
         if (json && json.data && json.data.timings) {
-          state.prayerCache = { date: today, city: state.prayerCity, country: state.prayerCountry, timings: json.data.timings };
+          state.prayerCache = { date: today, city: state.prayerCity, country: state.prayerCountry, method, timings: json.data.timings };
           saveState();
         }
       }
@@ -914,7 +939,7 @@
   }
 
   function showGuideStep(step) {
-    guideStep = Math.max(0, Math.min(2, step));
+    guideStep = Math.max(0, Math.min(3, step));
     document.querySelectorAll('.guide-tab').forEach(el => {
       el.classList.toggle('active', Number(el.dataset.tab) === guideStep);
     });
@@ -971,12 +996,20 @@
   function bindEvents() {
     togglePopover('links-btn', 'links-popover');
     togglePopover('prayer-btn', 'prayer-popover');
-    togglePopover('calc-btn', 'calc-popover');
     togglePopover('fx-btn', 'fx-popover');
+    togglePopover('gold-btn', 'gold-popover');
     togglePopover('crypto-btn', 'crypto-popover');
     togglePopover('tasks-btn', 'tasks-popover');
     togglePopover('darkmode-btn', 'darkmode-popover');
     togglePopover('settings-btn', 'settings-popover');
+
+    document.querySelectorAll('.widget-gear-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const panel = $(btn.dataset.gear);
+        if (panel) panel.classList.toggle('hidden');
+      });
+    });
 
     document.addEventListener('click', e => {
       if (!e.target.closest('.popover-anchor')) closeAllPopovers(null);
@@ -1054,14 +1087,6 @@
       renderLinks();
     });
 
-    $('calc-keys').addEventListener('click', e => {
-      const btn = e.target.closest('button[data-k]');
-      if (btn) handleCalcKey(btn.dataset.k);
-    });
-    $('calc-copy').addEventListener('click', () => {
-      try { navigator.clipboard.writeText(calcExpr); } catch { /* ignore */ }
-    });
-
     $('fx-amount').addEventListener('input', () => {
       state.fxAmount = Number($('fx-amount').value) || 0;
       saveState();
@@ -1077,8 +1102,42 @@
       saveState();
       renderFxAndGold();
     });
+    $('fx-show-rate').addEventListener('change', () => {
+      state.fxShowRate = $('fx-show-rate').checked;
+      saveState();
+      renderFxAndGold();
+    });
     $('fx-refresh').addEventListener('click', () => fetchFxAndGold(true));
+    $('gold-refresh').addEventListener('click', () => fetchFxAndGold(true));
+    $('gold-unit').addEventListener('change', () => {
+      state.goldUnit = $('gold-unit').value;
+      saveState();
+      renderFxAndGold();
+    });
+    $('gold-karat').addEventListener('change', () => {
+      state.goldKarat = $('gold-karat').value;
+      saveState();
+      renderFxAndGold();
+    });
+    $('gold-currency').addEventListener('change', () => {
+      state.goldCurrency = $('gold-currency').value;
+      saveState();
+      renderFxAndGold();
+    });
+    document.querySelectorAll('[data-coin]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        const list = Array.from(document.querySelectorAll('[data-coin]:checked')).map(el => el.dataset.coin);
+        state.cryptoCoins = list.length ? list : ['bitcoin'];
+        saveState();
+        renderCrypto();
+      });
+    });
     $('crypto-refresh').addEventListener('click', () => fetchCrypto(true));
+    $('tasks-hide-done').addEventListener('change', () => {
+      state.tasksHideDone = $('tasks-hide-done').checked;
+      saveState();
+      renderTasks();
+    });
 
     $('task-form').addEventListener('submit', e => {
       e.preventDefault();
@@ -1109,9 +1168,11 @@
       $('quote-text').textContent = `“${QUOTES[state.quoteIdx]}”`;
     });
 
+    $('prayer-method').value = state.prayerMethod || '4';
     $('prayer-save').addEventListener('click', () => {
       state.prayerCity = $('prayer-city').value.trim() || 'Riyadh';
       state.prayerCountry = $('prayer-country').value || 'Saudi Arabia';
+      state.prayerMethod = $('prayer-method').value || '4';
       saveState();
       syncLocationInputs();
       fetchPrayerTimes(true);

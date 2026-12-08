@@ -58,14 +58,24 @@
           <div id="prayer-popover" class="popover hidden">
             <div class="popover-header">
               <span id="prayer-location-label">Prayer Times</span>
-              <button id="prayer-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+              <div class="inline-row">
+                <button id="prayer-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+                <button class="icon-btn widget-gear-btn" data-gear="prayer-settings" type="button" title="Prayer settings">⚙</button>
+              </div>
             </div>
-            <div class="prayer-city-row">
+            <div id="prayer-settings" class="widget-settings hidden">
               <input id="prayer-city" type="text" placeholder="City (e.g. Riyadh)">
               <select id="prayer-country" aria-label="Country"></select>
+              <select id="prayer-method" aria-label="Calculation method">
+                <option value="4">Umm Al-Qura (Makkah)</option>
+                <option value="2">ISNA (North America)</option>
+                <option value="3">Muslim World League</option>
+                <option value="5">Egyptian General Authority</option>
+                <option value="1">Karachi</option>
+              </select>
               <div class="inline-row">
-                <button id="prayer-detect" class="pill-btn" type="button">Auto-detect</button>
-                <button id="prayer-save" class="btn-primary" type="button">Set</button>
+                <button id="prayer-detect" class="pill-btn" type="button">Find my city</button>
+                <button id="prayer-save" class="btn-primary" type="button">Save</button>
               </div>
               <div id="prayer-detect-status" class="detect-status"></div>
             </div>
@@ -86,11 +96,11 @@
 
         <div id="focus-block" class="focus-block anim-in" style="--delay: 0.25s">
           <form id="focus-form" class="focus-form">
-            <label for="focus-input" class="focus-prompt">What is your main focus for today?</label>
+            <label for="focus-input" class="focus-prompt">What is your main goal today?</label>
             <input id="focus-input" class="focus-input" type="text" maxlength="100" autocomplete="off">
           </form>
           <div id="focus-active" class="focus-active hidden">
-            <div class="focus-label">TODAY'S FOCUS</div>
+            <div class="focus-label">TODAY'S GOAL</div>
             <label class="focus-item">
               <input id="focus-check" type="checkbox">
               <span id="focus-text" class="focus-text"></span>
@@ -101,52 +111,22 @@
 
         <!-- Unified All-In-One Extension Dock -->
         <div id="widget-dock" class="drop-zone widget-dock anim-in" data-zone="dock" style="--delay: 0.32s">
-        <!-- Calc -->
-        <div class="popover-anchor widget-item" id="calc-wrap" data-widget="calc" draggable="true">
-          <button id="calc-btn" class="dock-pill icon-pill" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
-            <span>Calc</span>
-          </button>
-          <div id="calc-popover" class="popover hidden">
-            <div class="popover-header">
-              <span>Quick Calculator</span>
-              <button id="calc-copy" class="text-btn" type="button">Copy</button>
-            </div>
-            <div id="calc-display" class="calc-display">0</div>
-            <div id="calc-keys" class="calc-grid">
-              <button type="button" data-k="C" class="calc-op">C</button>
-              <button type="button" data-k="DEL" class="calc-op">⌫</button>
-              <button type="button" data-k="%" class="calc-op">%</button>
-              <button type="button" data-k="/" class="calc-op">÷</button>
-              <button type="button" data-k="7">7</button>
-              <button type="button" data-k="8">8</button>
-              <button type="button" data-k="9">9</button>
-              <button type="button" data-k="*" class="calc-op">×</button>
-              <button type="button" data-k="4">4</button>
-              <button type="button" data-k="5">5</button>
-              <button type="button" data-k="6">6</button>
-              <button type="button" data-k="-" class="calc-op">−</button>
-              <button type="button" data-k="1">1</button>
-              <button type="button" data-k="2">2</button>
-              <button type="button" data-k="3">3</button>
-              <button type="button" data-k="+" class="calc-op">+</button>
-              <button type="button" data-k="0" class="calc-wide">0</button>
-              <button type="button" data-k=".">.</button>
-              <button type="button" data-k="=" class="calc-eq">=</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- FX & Gold -->
+        <!-- FX -->
         <div class="popover-anchor widget-item" id="fx-wrap" data-widget="fx" draggable="true">
           <button id="fx-btn" class="dock-pill icon-pill" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 2 5 1.5 5 4a2.5 2.5 0 0 1-5 0"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
-            <span id="fx-summary">FX &amp; Gold</span>
+            <span id="fx-summary">FX</span>
           </button>
           <div id="fx-popover" class="popover hidden">
             <div class="popover-header">
-              <span>FX &amp; Gold</span>
-              <button id="fx-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+              <span>Currency Converter</span>
+              <div class="inline-row">
+                <button id="fx-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+                <button class="icon-btn widget-gear-btn" data-gear="fx-settings" type="button" title="FX settings">⚙</button>
+              </div>
+            </div>
+            <div id="fx-settings" class="widget-settings hidden">
+              <label class="toggle-row"><input id="fx-show-rate" type="checkbox" checked> Show live rate on button</label>
             </div>
             <div class="fx-row">
               <input id="fx-amount" type="number" value="100" min="0" step="any">
@@ -156,6 +136,7 @@
                 <option value="GBP">GBP</option>
                 <option value="SAR">SAR</option>
                 <option value="AED">AED</option>
+                <option value="BHD">BHD</option>
                 <option value="INR">INR</option>
               </select>
               <span>→</span>
@@ -165,11 +146,50 @@
                 <option value="EUR">EUR</option>
                 <option value="GBP">GBP</option>
                 <option value="AED">AED</option>
+                <option value="BHD">BHD</option>
                 <option value="INR">INR</option>
               </select>
             </div>
             <div id="fx-result" class="fx-result">--</div>
-            <div id="gold-box" class="gold-box">Gold (XAU): --</div>
+          </div>
+        </div>
+
+        <!-- Gold -->
+        <div class="popover-anchor widget-item" id="gold-wrap" data-widget="gold" draggable="true">
+          <button id="gold-btn" class="dock-pill icon-pill" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 18 4 21 10 3 10"/><polygon points="3 14 21 14 19 20 5 20"/></svg>
+            <span id="gold-summary">Gold</span>
+          </button>
+          <div id="gold-popover" class="popover hidden">
+            <div class="popover-header">
+              <span>Gold &amp; Silver</span>
+              <div class="inline-row">
+                <button id="gold-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+                <button class="icon-btn widget-gear-btn" data-gear="gold-settings" type="button" title="Gold settings">⚙</button>
+              </div>
+            </div>
+            <div id="gold-settings" class="widget-settings hidden">
+              <select id="gold-unit" aria-label="Weight unit">
+                <option value="g">Per Gram (g)</option>
+                <option value="oz">Per Ounce (oz)</option>
+              </select>
+              <select id="gold-karat" aria-label="Gold karat">
+                <option value="24">24K (Pure)</option>
+                <option value="22">22K</option>
+                <option value="21">21K</option>
+                <option value="18">18K</option>
+              </select>
+              <select id="gold-currency" aria-label="Currency">
+                <option value="USD">USD ($)</option>
+                <option value="SAR">SAR</option>
+                <option value="AED">AED</option>
+                <option value="BHD">BHD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+              </select>
+            </div>
+            <div id="gold-box" class="fx-result">Gold: --</div>
+            <div id="silver-box" class="gold-box">Silver: --</div>
           </div>
         </div>
 
@@ -181,8 +201,17 @@
           </button>
           <div id="crypto-popover" class="popover hidden">
             <div class="popover-header">
-              <span>Crypto Prices (USD)</span>
-              <button id="crypto-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+              <span>Crypto Prices</span>
+              <div class="inline-row">
+                <button id="crypto-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+                <button class="icon-btn widget-gear-btn" data-gear="crypto-settings" type="button" title="Crypto settings">⚙</button>
+              </div>
+            </div>
+            <div id="crypto-settings" class="widget-settings hidden">
+              <label class="toggle-row"><input type="checkbox" data-coin="bitcoin" checked> Bitcoin (BTC)</label>
+              <label class="toggle-row"><input type="checkbox" data-coin="ethereum" checked> Ethereum (ETH)</label>
+              <label class="toggle-row"><input type="checkbox" data-coin="solana" checked> Solana (SOL)</label>
+              <label class="toggle-row"><input type="checkbox" data-coin="ripple"> XRP</label>
             </div>
             <ul id="crypto-list" class="prayer-list"></ul>
           </div>
@@ -197,7 +226,13 @@
           <div id="tasks-popover" class="popover hidden">
             <div class="popover-header">
               <span>Quick Tasks</span>
-              <button id="tasks-clear-done" class="text-btn" type="button">Clear done</button>
+              <div class="inline-row">
+                <button id="tasks-clear-done" class="text-btn" type="button">Clear done</button>
+                <button class="icon-btn widget-gear-btn" data-gear="tasks-settings" type="button" title="Tasks settings">⚙</button>
+              </div>
+            </div>
+            <div id="tasks-settings" class="widget-settings hidden">
+              <label class="toggle-row"><input id="tasks-hide-done" type="checkbox"> Hide completed tasks</label>
             </div>
             <ul id="tasks-list" class="tasks-list"></ul>
             <form id="task-form" class="task-form">
@@ -232,33 +267,42 @@
           </div>
         </div>
         </div>
+        </div>
+        </div>
       </div>
 
       <!-- Non-modal Floating Quick Setup Strip -->
-      <div id="guide-strip" class="guide-strip hidden" role="region" aria-label="Quick Setup">
+      <div id="guide-strip" class="guide-strip hidden" role="region" aria-label="Quick Guide">
         <div class="guide-tabs">
-          <button type="button" class="guide-tab active" data-tab="0">1. Profile</button>
-          <button type="button" class="guide-tab" data-tab="1">2. Atmosphere</button>
-          <button type="button" class="guide-tab" data-tab="2">3. Location</button>
+          <button type="button" class="guide-tab active" data-tab="0">1. Name &amp; Time</button>
+          <button type="button" class="guide-tab" data-tab="1">2. Background</button>
+          <button type="button" class="guide-tab" data-tab="2">3. City</button>
+          <button type="button" class="guide-tab" data-tab="3">4. How to use</button>
           <button type="button" id="guide-done" class="btn-primary guide-done-btn">Done</button>
         </div>
 
         <div class="guide-pane" data-pane="0">
           <input id="guide-name" type="text" placeholder="Your name" maxlength="28">
-          <label class="toggle-row"><input id="guide-24h" type="checkbox" checked> 24h clock</label>
-          <span class="guide-hint">Tip: Click the clock or name above anytime to edit.</span>
+          <label class="toggle-row"><input id="guide-24h" type="checkbox" checked> 24-hour clock</label>
+          <span class="guide-hint">Click the clock or your name above anytime to edit.</span>
         </div>
 
         <div class="guide-pane hidden" data-pane="1">
           <div id="guide-themes" class="guide-swatches"></div>
-          <span class="guide-hint">Move cursor or click empty sky to interact.</span>
+          <span class="guide-hint">Move your mouse or click the sky to play with the stars.</span>
         </div>
 
         <div class="guide-pane hidden" data-pane="2">
           <input id="guide-city" type="text" placeholder="City">
           <select id="guide-country" aria-label="Country"></select>
-          <button id="guide-detect" class="pill-btn" type="button">Auto-detect</button>
+          <button id="guide-detect" class="pill-btn" type="button">Find my city</button>
           <span id="guide-detect-status" class="guide-hint"></span>
+        </div>
+
+        <div class="guide-pane guide-tips hidden" data-pane="3">
+          <div class="guide-tip"><strong>Move buttons:</strong> Drag any button (FX, Tasks, Prayer) to any corner.</div>
+          <div class="guide-tip"><strong>Hide or show:</strong> Click ⚙ in the bottom right to turn widgets on or off.</div>
+          <div class="guide-tip"><strong>Daily goal:</strong> Type one main goal for today and check it off when done.</div>
         </div>
       </div>
     </section>
@@ -288,8 +332,8 @@
           </button>
           <div id="settings-popover" class="popover popover-up popover-right hidden">
             <div class="popover-header">
-              <span>Widgets &amp; Settings</span>
-              <button id="reset-layout-btn" class="text-btn" type="button">Reset layout</button>
+              <span>Show / Hide Widgets</span>
+              <button id="reset-layout-btn" class="text-btn" type="button">Reset positions</button>
             </div>
             <div class="settings-body">
               <div class="widget-toggles-grid">
@@ -297,9 +341,9 @@
                 <label class="toggle-row"><input type="checkbox" data-vis="showLinks"> Links</label>
                 <label class="toggle-row"><input type="checkbox" data-vis="showDate"> Date</label>
                 <label class="toggle-row"><input type="checkbox" data-vis="showPrayer"> Prayer</label>
-                <label class="toggle-row"><input type="checkbox" data-vis="showFocus"> Focus</label>
-                <label class="toggle-row"><input type="checkbox" data-vis="showCalc"> Calc</label>
-                <label class="toggle-row"><input type="checkbox" data-vis="showFx"> FX &amp; Gold</label>
+                <label class="toggle-row"><input type="checkbox" data-vis="showFocus"> Goal</label>
+                <label class="toggle-row"><input type="checkbox" data-vis="showFx"> FX</label>
+                <label class="toggle-row"><input type="checkbox" data-vis="showGold"> Gold</label>
                 <label class="toggle-row"><input type="checkbox" data-vis="showCrypto"> Crypto</label>
                 <label class="toggle-row"><input type="checkbox" data-vis="showTasks"> Tasks</label>
                 <label class="toggle-row"><input type="checkbox" data-vis="showDarkMode"> Dark Mode</label>
@@ -308,11 +352,11 @@
               </div>
               <div class="guide-hint">Drag any widget pill to any corner or the center dock.</div>
               <div class="setting-field">
-                <span>Dim overlay</span>
+                <span>Darkness</span>
                 <input id="dim-range" type="range" min="0" max="80" value="28">
               </div>
               <div class="setting-field">
-                <span>Backdrop blur</span>
+                <span>Blur</span>
                 <input id="blur-range" type="range" min="0" max="16" value="0">
               </div>
               <div class="setting-field">
