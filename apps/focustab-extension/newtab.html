@@ -168,7 +168,11 @@
             <div id="fx-popover" class="popover popover-up hidden">
               <div class="popover-header">
                 <span id="fx-summary">FX Settings</span>
-                <button id="fx-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+                <div class="inline-row">
+                  <button class="icon-btn pill-move-btn" data-pill="fx" data-dir="-1" type="button" title="Move left">←</button>
+                  <button class="icon-btn pill-move-btn" data-pill="fx" data-dir="1" type="button" title="Move right">→</button>
+                  <button id="fx-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+                </div>
               </div>
               <div class="fx-row-2">
                 <select id="fx-from">
@@ -194,7 +198,11 @@
             <div id="gold-popover" class="popover popover-up hidden">
               <div class="popover-header">
                 <span id="gold-summary">Gold Settings</span>
-                <button id="gold-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+                <div class="inline-row">
+                  <button class="icon-btn pill-move-btn" data-pill="gold" data-dir="-1" type="button" title="Move left">←</button>
+                  <button class="icon-btn pill-move-btn" data-pill="gold" data-dir="1" type="button" title="Move right">→</button>
+                  <button id="gold-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+                </div>
               </div>
               <div class="gold-row-3">
                 <select id="gold-unit" aria-label="Weight unit"><option value="g">g</option><option value="8g">Pavan (8g)</option><option value="tola">Tola</option><option value="10g">10g</option><option value="oz">oz</option><option value="kg">kg</option></select>
@@ -213,7 +221,11 @@
             <div id="crypto-popover" class="popover popover-up popover-right hidden">
               <div class="popover-header">
                 <span>Crypto Coins</span>
-                <button id="crypto-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+                <div class="inline-row">
+                  <button class="icon-btn pill-move-btn" data-pill="crypto" data-dir="-1" type="button" title="Move left">←</button>
+                  <button class="icon-btn pill-move-btn" data-pill="crypto" data-dir="1" type="button" title="Move right">→</button>
+                  <button id="crypto-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+                </div>
               </div>
               <ul id="crypto-list" class="prayer-list" style="margin-bottom:10px"></ul>
               <div class="widget-toggles-grid">

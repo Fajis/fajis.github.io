@@ -159,7 +159,8 @@
     showFx: true,
     showGold: true,
     showCrypto: true,
-    showQuote: true
+    showQuote: true,
+    pillOrder: ['fx', 'gold', 'crypto']
   };
 
   let state = { ...DEFAULTS };
@@ -420,6 +421,16 @@
       });
       li.append(a, del);
       list.appendChild(li);
+    });
+  }
+
+  function applyPillOrder() {
+    const row = document.querySelector('.hero-pills-row');
+    if (!row) return;
+    const order = state.pillOrder || DEFAULTS.pillOrder;
+    const map = { fx: $('fx-wrap'), gold: $('gold-wrap'), crypto: $('crypto-wrap') };
+    order.forEach(id => {
+      if (map[id]) row.appendChild(map[id]);
     });
   }
 
@@ -1169,6 +1180,22 @@
       reader.readAsDataURL(file);
     });
 
+    document.querySelectorAll('.pill-move-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const id = btn.dataset.pill;
+        const dir = Number(btn.dataset.dir);
+        const order = [...(state.pillOrder || DEFAULTS.pillOrder)];
+        const idx = order.indexOf(id);
+        const target = idx + dir;
+        if (idx < 0 || target < 0 || target >= order.length) return;
+        [order[idx], order[target]] = [order[target], order[idx]];
+        state.pillOrder = order;
+        saveState();
+        applyPillOrder();
+      });
+    });
+
     $('open-guide-btn').addEventListener('click', () => {
       if ($('guide-strip').classList.contains('hidden')) openGuide();
       else $('guide-strip').classList.add('hidden');
@@ -1203,6 +1230,7 @@
     renderBackground();
     renderFocus();
     renderLinks();
+    applyPillOrder();
     renderVisibility();
     renderPrayerUI();
     renderWeather();
