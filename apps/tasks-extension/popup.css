@@ -297,10 +297,31 @@ h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
 }
 
 .empty {
-    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 28px 12px;
     color: var(--muted);
     text-align: center;
     font-size: 12px;
+    animation: rowIn 0.2s ease-out;
+}
+
+.empty-icon {
+    color: var(--accent);
+    opacity: 0.85;
+    animation: floatEmpty 2.6s ease-in-out infinite;
+}
+
+.empty-sub {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+@keyframes floatEmpty {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
 }
 
 .footer {

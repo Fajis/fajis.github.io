@@ -54,7 +54,19 @@ function render(tasks) {
     if (!visible.length) {
         const empty = document.createElement('li');
         empty.className = 'empty';
-        empty.textContent = activeTab === 'done' ? 'No completed tasks.' : 'No pending tasks.';
+        const icon = createSvgIcon(
+            activeTab === 'done'
+                ? ['M9 11l3 3L22 4', 'M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11']
+                : ['M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2', 'M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2', 'M9 14l2 2 4-4'],
+            28
+        );
+        icon.classList.add('empty-icon');
+        const title = document.createElement('span');
+        title.textContent = activeTab === 'done' ? 'No completed tasks yet' : 'All caught up';
+        const sub = document.createElement('span');
+        sub.className = 'empty-sub';
+        sub.textContent = activeTab === 'done' ? 'Checked tasks will appear here.' : 'Add a task above to get started.';
+        empty.append(icon, title, sub);
         taskList.replaceChildren(empty);
         return;
     }
