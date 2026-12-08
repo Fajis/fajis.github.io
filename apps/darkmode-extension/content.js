@@ -199,9 +199,48 @@ function recolorShadow(shadowStr) {
 function darkenElement(el) {
     if (!el || el.nodeType !== 1) return;
     const tag = el.tagName;
-    if (tag === 'IMG' || tag === 'VIDEO' || tag === 'SVG' || tag === 'CANVAS' || tag === 'PICTURE' || tag === 'IFRAME') return;
+    if (tag === 'IMG' || tag === 'VIDEO' || tag === 'CANVAS' || tag === 'PICTURE' || tag === 'IFRAME') return;
+
+    if (tag === 'SVG') {
+        const w = el.clientWidth || parseFloat(el.getAttribute('width')) || 0;
+        const h = el.clientHeight || parseFloat(el.getAttribute('height')) || 0;
+        if (w > 0 && w <= 48 && h > 0 && h <= 48) {
+            const csSvg = getComputedStyle(el);
+            const cSvg = parseColor(csSvg.color);
+            if (cSvg && cSvg.lum < 0.45) {
+                if (!el.hasAttribute('data-dm-fg')) {
+                    el.setAttribute('data-dm-fg', el.style.getPropertyValue('color'));
+                }
+                el.style.setProperty('color', '#e2e5ea', 'important');
+            }
+            el.querySelectorAll('path, circle, rect, line, polyline, polygon').forEach(shape => {
+                const sCs = getComputedStyle(shape);
+                const f = parseColor(sCs.fill);
+                if (f && f.lum < 0.45) {
+                    if (!shape.hasAttribute('data-dm-fill')) {
+                        shape.setAttribute('data-dm-fill', shape.style.getPropertyValue('fill'));
+                    }
+                    shape.style.setProperty('fill', '#e2e5ea', 'important');
+                }
+                const st = parseColor(sCs.stroke);
+                if (st && st.lum < 0.45) {
+                    if (!shape.hasAttribute('data-dm-stroke')) {
+                        shape.setAttribute('data-dm-stroke', shape.style.getPropertyValue('stroke'));
+                    }
+                    shape.style.setProperty('stroke', '#e2e5ea', 'important');
+                }
+            });
+        }
+        return;
+    }
 
     const cs = getComputedStyle(el);
+    if (cs.backgroundImage && cs.backgroundImage.includes('data:image/svg+xml')) {
+        if (!el.hasAttribute('data-dm-filter')) {
+            el.setAttribute('data-dm-filter', el.style.getPropertyValue('filter'));
+        }
+        el.style.setProperty('filter', 'brightness(0) invert(0.9)', 'important');
+    }
     const bg = parseColor(cs.backgroundColor);
     const hasGradient = cs.backgroundImage && cs.backgroundImage.includes('gradient(');
     const isLayout = tag === 'ASIDE' || tag === 'HEADER' || tag === 'NAV' || tag === 'MAIN' || tag === 'FOOTER' || tag === 'SECTION';
@@ -319,6 +358,24 @@ function restoreTree() {
         else el.style.removeProperty('box-shadow');
         el.removeAttribute('data-dm-shadow');
     });
+    document.querySelectorAll('[data-dm-filter]').forEach(el => {
+        const prev = el.getAttribute('data-dm-filter');
+        if (prev) el.style.setProperty('filter', prev);
+        else el.style.removeProperty('filter');
+        el.removeAttribute('data-dm-filter');
+    });
+    document.querySelectorAll('[data-dm-fill]').forEach(el => {
+        const prev = el.getAttribute('data-dm-fill');
+        if (prev) el.style.setProperty('fill', prev);
+        else el.style.removeProperty('fill');
+        el.removeAttribute('data-dm-fill');
+    });
+    document.querySelectorAll('[data-dm-stroke]').forEach(el => {
+        const prev = el.getAttribute('data-dm-stroke');
+        if (prev) el.style.setProperty('stroke', prev);
+        else el.style.removeProperty('stroke');
+        el.removeAttribute('data-dm-stroke');
+    });
 }
 
 function updateBaseStyle(enabled, settings) {
@@ -353,6 +410,10 @@ function updateBaseStyle(enabled, settings) {
             color: #9ca3af !important;
         }
         hr {
+            border-color: #464d59 !important;
+        }
+        *::before, *::after {
+            color: inherit !important;
             border-color: #464d59 !important;
         }
         ::-webkit-scrollbar {
