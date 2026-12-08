@@ -75,29 +75,79 @@
 
     <!-- Center Hero -->
     <section class="hero">
-      <div id="clock" class="clock anim-in" style="--delay: 0.1s" title="Click to toggle 12h / 24h">00:00</div>
-      <div class="greeting-row anim-in" style="--delay: 0.18s">
-        <span id="greeting-prefix">Good afternoon,</span>
-        <span id="greeting-name" class="editable-name" contenteditable="true" spellcheck="false" title="Click to edit name">Friend</span><span>.</span>
-      </div>
+      <!-- Inline Startup Setup (non-blocking, shows live interactive background) -->
+      <div id="guide-inline" class="guide-card hidden" role="region" aria-label="FocusTab Setup">
+        <div class="guide-top">
+          <span class="guide-badge">FocusTab Setup</span>
+          <button id="guide-skip" class="text-btn" type="button">Skip</button>
+        </div>
+        <div class="guide-progress">
+          <div id="guide-progress-bar" class="guide-progress-bar"></div>
+        </div>
 
-      <div id="focus-block" class="focus-block anim-in" style="--delay: 0.25s">
-        <form id="focus-form" class="focus-form">
-          <label for="focus-input" class="focus-prompt">What is your main focus for today?</label>
-          <input id="focus-input" class="focus-input" type="text" maxlength="100" autocomplete="off">
-        </form>
-        <div id="focus-active" class="focus-active hidden">
-          <div class="focus-label">TODAY'S FOCUS</div>
-          <label class="focus-item">
-            <input id="focus-check" type="checkbox">
-            <span id="focus-text" class="focus-text"></span>
-            <button id="focus-clear" class="icon-btn focus-clear" type="button" title="Clear focus">×</button>
-          </label>
+        <div class="guide-step" data-step="0">
+          <h2 id="guide-title">Welcome to FocusTab</h2>
+          <p class="guide-sub">Your interactive New Tab dashboard with clock, Hijri date, focus, prayer countdown, Calc, FX, Gold, Crypto, and Tasks.</p>
+          <div class="guide-field">
+            <label for="guide-name">What should we call you?</label>
+            <input id="guide-name" type="text" placeholder="Your name" maxlength="28">
+          </div>
+          <label class="toggle-row"><input id="guide-24h" type="checkbox" checked> Use 24-hour clock</label>
+        </div>
+
+        <div class="guide-step hidden" data-step="1">
+          <h2>Choose Your Atmosphere</h2>
+          <p class="guide-sub">Move your cursor or click the sky to interact with the live backdrop.</p>
+          <div id="guide-themes" class="guide-themes"></div>
+        </div>
+
+        <div class="guide-step hidden" data-step="2">
+          <h2>Quick Tour &amp; Location</h2>
+          <p class="guide-sub">Set your city for live Prayer Times and see where everything lives:</p>
+          <div class="guide-loc-row">
+            <input id="guide-city" type="text" placeholder="City (e.g. Riyadh)">
+            <select id="guide-country" aria-label="Country"></select>
+            <button id="guide-detect" class="pill-btn" type="button">Auto-detect</button>
+          </div>
+          <div id="guide-detect-status" class="detect-status"></div>
+          <div class="tour-grid">
+            <div class="tour-item"><strong>Top Bar</strong><span>Quick Links, Multi-Search &amp; Prayer Countdown</span></div>
+            <div class="tour-item"><strong>Center</strong><span>Click clock for 12h/24h · Set Daily Focus</span></div>
+            <div class="tour-item"><strong>Widget Dock</strong><span>Calc, FX &amp; Gold, Crypto &amp; Quick Tasks</span></div>
+            <div class="tour-item"><strong>Bottom Bar</strong><span>Animated Themes, Quotes &amp; Settings</span></div>
+          </div>
+        </div>
+
+        <div class="guide-actions">
+          <button id="guide-back" class="pill-btn hidden" type="button">Back</button>
+          <button id="guide-next" class="btn-primary guide-next" type="button">Continue</button>
         </div>
       </div>
 
-      <!-- Unified All-In-One Extension Dock -->
-      <div id="widget-dock" class="widget-dock anim-in" style="--delay: 0.32s">
+      <div id="hero-main" class="hero-main">
+        <div id="clock" class="clock anim-in" style="--delay: 0.1s" title="Click to toggle 12h / 24h">00:00</div>
+        <div class="greeting-row anim-in" style="--delay: 0.18s">
+          <span id="greeting-prefix">Good afternoon,</span>
+          <span id="greeting-name" class="editable-name" contenteditable="true" spellcheck="false" title="Click to edit name">Friend</span><span>.</span>
+        </div>
+
+        <div id="focus-block" class="focus-block anim-in" style="--delay: 0.25s">
+          <form id="focus-form" class="focus-form">
+            <label for="focus-input" class="focus-prompt">What is your main focus for today?</label>
+            <input id="focus-input" class="focus-input" type="text" maxlength="100" autocomplete="off">
+          </form>
+          <div id="focus-active" class="focus-active hidden">
+            <div class="focus-label">TODAY'S FOCUS</div>
+            <label class="focus-item">
+              <input id="focus-check" type="checkbox">
+              <span id="focus-text" class="focus-text"></span>
+              <button id="focus-clear" class="icon-btn focus-clear" type="button" title="Clear focus">×</button>
+            </label>
+          </div>
+        </div>
+
+        <!-- Unified All-In-One Extension Dock -->
+        <div id="widget-dock" class="widget-dock anim-in" style="--delay: 0.32s">
         <!-- Calc -->
         <div class="popover-anchor" id="calc-wrap">
           <button id="calc-btn" class="dock-pill icon-pill" type="button">
@@ -202,6 +252,7 @@
             </form>
           </div>
         </div>
+        </div>
       </div>
     </section>
 
@@ -265,60 +316,6 @@
       </div>
     </footer>
   </main>
-
-  <!-- Startup Onboarding / Guide Overlay -->
-  <div id="guide-modal" class="guide-modal hidden" role="dialog" aria-modal="true" aria-labelledby="guide-title">
-    <div class="guide-card">
-      <div class="guide-top">
-        <span class="guide-badge">FocusTab Setup</span>
-        <button id="guide-skip" class="text-btn" type="button">Skip</button>
-      </div>
-      <div class="guide-progress">
-        <div id="guide-progress-bar" class="guide-progress-bar"></div>
-      </div>
-
-      <!-- Step 1 -->
-      <div class="guide-step" data-step="0">
-        <h2 id="guide-title">Welcome to FocusTab</h2>
-        <p class="guide-sub">Your all-in-one New Tab dashboard with clock, Hijri date, focus, prayer countdown, Calc, FX, Gold, Crypto, and Tasks.</p>
-        <div class="guide-field">
-          <label for="guide-name">What should we call you?</label>
-          <input id="guide-name" type="text" placeholder="Your name" maxlength="28">
-        </div>
-        <label class="toggle-row"><input id="guide-24h" type="checkbox" checked> Use 24-hour clock</label>
-      </div>
-
-      <!-- Step 2 -->
-      <div class="guide-step hidden" data-step="1">
-        <h2>Choose Your Atmosphere</h2>
-        <p class="guide-sub">Pick an animated scenic backdrop or switch anytime from the bottom-left Theme button.</p>
-        <div id="guide-themes" class="guide-themes"></div>
-      </div>
-
-      <!-- Step 3 -->
-      <div class="guide-step hidden" data-step="2">
-        <h2>Quick Tour &amp; Location</h2>
-        <p class="guide-sub">Set your city for live Prayer Times and see where everything lives:</p>
-        <div class="guide-loc-row">
-          <input id="guide-city" type="text" placeholder="City (e.g. Riyadh)">
-          <select id="guide-country" aria-label="Country"></select>
-          <button id="guide-detect" class="pill-btn" type="button">Auto-detect</button>
-        </div>
-        <div id="guide-detect-status" class="detect-status"></div>
-        <div class="tour-grid">
-          <div class="tour-item"><strong>Top Bar</strong><span>Quick Links, Multi-Search &amp; Prayer Countdown</span></div>
-          <div class="tour-item"><strong>Center</strong><span>Click clock for 12h/24h · Set Daily Focus</span></div>
-          <div class="tour-item"><strong>Widget Dock</strong><span>Calc, FX &amp; Gold, Crypto &amp; Quick Tasks</span></div>
-          <div class="tour-item"><strong>Bottom Bar</strong><span>Animated Themes, Quotes &amp; Settings</span></div>
-        </div>
-      </div>
-
-      <div class="guide-actions">
-        <button id="guide-back" class="pill-btn hidden" type="button">Back</button>
-        <button id="guide-next" class="btn-primary guide-next" type="button">Continue</button>
-      </div>
-    </div>
-  </div>
 
   <script src="newtab.js"></script>
 </body>

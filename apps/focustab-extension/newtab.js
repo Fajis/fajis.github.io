@@ -155,8 +155,10 @@
   let guideStep = 0;
   let calcExpr = '0';
   let particles = [];
+  let ripples = [];
   let particleMode = 'stars';
   let animFrameId = null;
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0, active: false };
 
   const $ = id => document.getElementById(id);
 
@@ -193,11 +195,12 @@
     } catch { /* ignore */ }
   }
 
-  /* Animated Canvas Particles */
+  /* Interactive Animated Canvas Particles & Parallax */
   function setupParticles(mode) {
     particleMode = mode;
     const canvas = $('bg-canvas');
     const ctx = canvas.getContext('2d');
+    const art = $('bg-art');
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
@@ -205,6 +208,32 @@
     resize();
     if (!canvas.dataset.bound) {
       window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', e => {
+        pointer.tx = e.clientX;
+        pointer.ty = e.clientY;
+        pointer.active = true;
+      });
+      window.addEventListener('mouseleave', () => {
+        pointer.active = false;
+      });
+      document.addEventListener('click', e => {
+        if (e.target.closest('button, a, input, select, .popover, .guide-card, .quote-box, .clock, .editable-name')) return;
+        ripples.push({ x: e.clientX, y: e.clientY, r: 4, maxR: 130, alpha: 0.5 });
+        for (let i = 0; i < 6; i++) {
+          const ang = (Math.PI * 2 * i) / 6 + Math.random() * 0.4;
+          const spd = 1.2 + Math.random() * 1.4;
+          particles.push({
+            x: e.clientX,
+            y: e.clientY,
+            r: 1.6,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            a: 0.85,
+            phase: 0,
+            temp: 55
+          });
+        }
+      });
       canvas.dataset.bound = '1';
     }
     if (animFrameId) {
@@ -213,22 +242,65 @@
     }
     if (mode === 'none') {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (art) art.style.transform = 'none';
       return;
     }
-    const count = mode === 'stars' ? 75 : 36;
+    const count = mode === 'stars' ? 80 : 42;
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      r: mode === 'fireflies' ? 1.5 + Math.random() * 2 : 0.7 + Math.random() * 1.4,
-      vx: (Math.random() - 0.5) * (mode === 'fireflies' ? 0.35 : 0.08),
-      vy: mode === 'snow' ? 0.18 + Math.random() * 0.25 : (Math.random() - 0.5) * 0.2,
-      a: 0.2 + Math.random() * 0.65,
+      r: mode === 'fireflies' ? 1.5 + Math.random() * 2.2 : 0.8 + Math.random() * 1.5,
+      vx: (Math.random() - 0.5) * (mode === 'fireflies' ? 0.35 : 0.1),
+      vy: mode === 'snow' ? 0.2 + Math.random() * 0.28 : (Math.random() - 0.5) * 0.22,
+      a: 0.25 + Math.random() * 0.65,
       phase: Math.random() * Math.PI * 2
     }));
 
     const tick = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const p of particles) {
+
+      if (pointer.active) {
+        pointer.x += (pointer.tx - pointer.x) * 0.08;
+        pointer.y += (pointer.ty - pointer.y) * 0.08;
+        const px = ((pointer.x / canvas.width) - 0.5) * -18;
+        const py = ((pointer.y / canvas.height) - 0.5) * -12;
+        if (art) art.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(1.04)`;
+
+        const grad = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 160);
+        grad.addColorStop(0, mode === 'fireflies' ? 'rgba(110, 231, 183, 0.09)' : 'rgba(147, 197, 253, 0.08)');
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      } else if (art) {
+        art.style.transform = 'translate3d(0, 0, 0) scale(1.02)';
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        if (p.temp !== undefined) {
+          p.temp -= 1;
+          p.a *= 0.96;
+          if (p.temp <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+        }
+        if (pointer.active) {
+          const dx = p.x - pointer.x;
+          const dy = p.y - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 130 && dist > 1) {
+            const force = (130 - dist) / 130;
+            p.x += (dx / dist) * force * 0.9;
+            p.y += (dy / dist) * force * 0.9;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${(force * 0.14).toFixed(3)})`;
+            ctx.lineWidth = 0.7;
+            ctx.beginPath();
+            ctx.moveTo(pointer.x, pointer.y);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+          }
+        }
         p.x += p.vx;
         p.y += p.vy;
         p.phase += 0.025;
@@ -244,6 +316,22 @@
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
       }
+
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += 3.2;
+        rp.alpha *= 0.94;
+        if (rp.r >= rp.maxR || rp.alpha <= 0.02) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        ctx.strokeStyle = `rgba(255, 255, 255, ${rp.alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
       animFrameId = requestAnimationFrame(tick);
     };
     tick();
@@ -716,7 +804,8 @@
     $('guide-detect-status').textContent = '';
     renderGuideThemes();
     showGuideStep(0);
-    $('guide-modal').classList.remove('hidden');
+    $('hero-main').classList.add('hidden');
+    $('guide-inline').classList.remove('hidden');
   }
 
   function finishGuide() {
@@ -730,7 +819,8 @@
     state.prayerCountry = $('guide-country').value || state.prayerCountry;
     state.guideSeen = true;
     saveState();
-    $('guide-modal').classList.add('hidden');
+    $('guide-inline').classList.add('hidden');
+    $('hero-main').classList.remove('hidden');
     syncLocationInputs();
     renderClockAndGreeting();
     renderVisibility();
