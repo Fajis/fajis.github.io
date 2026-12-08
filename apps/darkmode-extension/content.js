@@ -249,7 +249,9 @@ function darkenElement(el) {
     const bg = parseColor(cs.backgroundColor);
     const hasGradient = cs.backgroundImage && cs.backgroundImage.includes('gradient(');
     const isLayout = tag === 'ASIDE' || tag === 'HEADER' || tag === 'NAV' || tag === 'MAIN' || tag === 'FOOTER' || tag === 'SECTION';
-    const isInteractive = tag === 'BUTTON' || el.getAttribute('role') === 'button';
+    const parentCs = el.parentElement ? getComputedStyle(el.parentElement) : null;
+    const isUnstyledInnerBtn = tag === 'BUTTON' && cs.borderRadius === '0px' && parentCs && parentCs.borderRadius !== '0px';
+    const isInteractive = (tag === 'BUTTON' || el.getAttribute('role') === 'button') && !isUnstyledInnerBtn;
     const isCardLevel = !isLayout && (tag === 'ARTICLE' || tag === 'FORM' || tag === 'TABLE' ||
         (cs.borderRadius !== '0px' && el.offsetHeight >= 48));
 
@@ -265,7 +267,7 @@ function darkenElement(el) {
             const gShade = isInteractive ? '#353a44' : (isCardLevel ? '#2a2e36' : '#1f2228');
             el.style.setProperty('background-color', gShade, 'important');
         }
-    } else if (bg) {
+    } else if (bg && !isUnstyledInnerBtn) {
         if (bg.a < 0.35) {
             if (!el.hasAttribute('data-dm-bg')) {
                 el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
