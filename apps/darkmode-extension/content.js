@@ -141,7 +141,12 @@ function darkenElement(el) {
         if (!el.hasAttribute('data-dm-shadow')) {
             el.setAttribute('data-dm-shadow', el.style.getPropertyValue('box-shadow'));
         }
-        el.style.setProperty('box-shadow', '0 4px 16px rgba(0, 0, 0, 0.32)', 'important');
+        const isLargeCard = el.offsetHeight >= 80 && el.offsetWidth >= 140;
+        el.style.setProperty(
+            'box-shadow',
+            isLargeCard ? '0 2px 8px rgba(0, 0, 0, 0.22)' : 'none',
+            'important'
+        );
     }
 
     const fg = parseColor(cs.color);
