@@ -1064,7 +1064,11 @@
       });
     });
 
-    $('add-link-toggle').addEventListener('click', () => $('add-link-form').classList.toggle('hidden'));
+    $('add-link-toggle').addEventListener('click', () => {
+      const form = $('add-link-form');
+      const isOpen = form.classList.toggle('hidden') === false;
+      $('add-link-toggle').classList.toggle('is-open', isOpen);
+    });
     $('add-link-form').addEventListener('submit', e => {
       e.preventDefault();
       const title = $('link-title').value.trim();
@@ -1074,6 +1078,7 @@
       $('link-title').value = '';
       $('link-url').value = '';
       $('add-link-form').classList.add('hidden');
+      $('add-link-toggle').classList.remove('is-open');
       saveState();
       renderLinks();
     });

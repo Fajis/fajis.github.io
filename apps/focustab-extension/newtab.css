@@ -1056,6 +1056,25 @@ body {
   gap: 7px 10px;
 }
 
+.icon-btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
+#add-link-toggle {
+  display: inline-grid;
+  place-items: center;
+}
+
+#add-link-toggle svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#add-link-toggle.is-open svg {
+  transform: rotate(45deg);
+}
+
 .widget-settings {
   display: flex;
   flex-direction: column;
