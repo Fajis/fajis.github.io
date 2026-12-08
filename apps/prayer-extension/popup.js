@@ -107,12 +107,35 @@ async function saveCityAndRefresh() {
     await refresh(true);
 }
 
+async function detectByIp() {
+    const res = await fetch('https://ipwho.is/');
+    if (!res.ok) throw new Error(`IP HTTP ${res.status}`);
+    const data = await res.json();
+    if (!data.success || data.latitude == null || data.longitude == null) {
+        throw new Error('IP lookup failed');
+    }
+    if (data.city) cityInput.value = data.city;
+    if (data.country && PRAYER_COUNTRIES.some(c => c.country === data.country)) {
+        countrySelect.value = data.country;
+    }
+    await chrome.storage.local.set({
+        mode: 'coords',
+        city: data.city || cityInput.value,
+        country: data.country || countrySelect.value,
+        lat: Number(Number(data.latitude).toFixed(4)),
+        lon: Number(Number(data.longitude).toFixed(4))
+    });
+    await refresh(true);
+}
+
 function detectLocation() {
+    statusText.textContent = 'Detecting location…';
     if (!navigator.geolocation) {
-        statusText.textContent = 'Geolocation not supported';
+        detectByIp().catch(() => {
+            statusText.textContent = 'Could not detect location';
+        });
         return;
     }
-    statusText.textContent = 'Detecting location…';
     navigator.geolocation.getCurrentPosition(
         async pos => {
             await chrome.storage.local.set({
@@ -123,9 +146,12 @@ function detectLocation() {
             await refresh(true);
         },
         () => {
-            statusText.textContent = 'Location permission denied';
+            // Chrome popups don't show permission prompts; fall back to IP location
+            detectByIp().catch(() => {
+                statusText.textContent = 'Location permission denied';
+            });
         },
-        { timeout: 8000 }
+        { timeout: 6000 }
     );
 }
 

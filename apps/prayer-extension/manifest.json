@@ -10,7 +10,8 @@
     "geolocation"
   ],
   "host_permissions": [
-    "https://api.aladhan.com/*"
+    "https://api.aladhan.com/*",
+    "https://ipwho.is/*"
   ],
   "icons": {
     "16": "icon.png",
