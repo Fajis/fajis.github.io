@@ -229,23 +229,22 @@ function restoreRootCssVars() {
     savedRootVars.clear();
 }
 
-function recolorGradient(bgImage, isSurfaceOverlay) {
+function recolorGradient(bgImage) {
     let out = bgImage.replace(/color-mix\((?:[^()]|\([^()]*\))*\)/gi, match => {
         if (/transparent/i.test(match)) {
-            return isSurfaceOverlay ? 'rgba(22, 24, 28, 0.35)' : 'rgba(31, 34, 40, 0.45)';
+            return /\b0(?:\.0+)?%/.test(match) ? 'rgba(0, 0, 0, 0)' : 'rgba(31, 34, 40, 0.45)';
         }
-        return isSurfaceOverlay ? '#16181c' : '#2a2e36';
+        return '#2a2e36';
     });
     let idx = 0;
-    const palette = isSurfaceOverlay ? ['#16181c', '#1f2228'] : ['#22252a', '#2c3037', '#353a44'];
+    const palette = ['#22252a', '#2c3037', '#353a44'];
     return out.replace(/color\([^)]+\)|rgba?\([^)]+\)|hsla?\([^)]+\)|oklch\([^)]+\)|oklab\([^)]+\)|#[0-9a-f]{3,8}/gi, match => {
         if (/,\s*0(?:\.0+)?\s*\)$|\/\s*0(?:\.0+)?%?\s*\)$/i.test(match)) {
             return 'rgba(0, 0, 0, 0)';
         }
         const c = parseColor(match);
         if (!c) return palette[idx++ % palette.length];
-        if (c.a < 0.95) return `rgba(22, 24, 28, ${c.a.toFixed(2)})`;
-        if (isSurfaceOverlay) return (c.lum > 0.75 || c.lum < 0.2) ? '#16181c' : '#1f2228';
+        if (c.a < 0.95) return `rgba(31, 34, 40, ${c.a.toFixed(2)})`;
         if (c.lum > 0.75) return '#22252a';
         if (c.lum > 0.45) return '#2a2e36';
         return '#363b45';
@@ -332,12 +331,12 @@ function darkenElement(el) {
         if (!el.hasAttribute('data-dm-bgimg')) {
             el.setAttribute('data-dm-bgimg', el.style.getPropertyValue('background-image'));
         }
-        el.style.setProperty('background-image', recolorGradient(cs.backgroundImage, !isInteractive && !isCardLevel), 'important');
+        el.style.setProperty('background-image', recolorGradient(cs.backgroundImage), 'important');
         if (bg && bg.a >= 0.35 && !isOverlayOverMedia) {
             if (!el.hasAttribute('data-dm-bg')) {
                 el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
             }
-            const gShade = isInteractive ? '#353a44' : (isCardLevel ? '#2a2e36' : ((bg.lum > 0.85 || bg.lum < 0.2) ? '#16181c' : '#1f2228'));
+            const gShade = isInteractive ? '#353a44' : (isCardLevel ? '#2a2e36' : '#1f2228');
             el.style.setProperty('background-color', gShade, 'important');
         }
     } else if (bg && !isUnstyledInnerBtn && !(isOverlayOverMedia && bg.a < 0.85)) {
@@ -362,7 +361,7 @@ function darkenElement(el) {
             } else if (isLayout) {
                 shade = '#1f2228';
             } else {
-                shade = (bg.lum > 0.85 || bg.lum < 0.2) ? '#16181c' : '#1f2228';
+                shade = bg.lum > 0.7 ? '#23272e' : '#2f343d';
             }
             el.style.setProperty('background-color', shade, 'important');
         }
