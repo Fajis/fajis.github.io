@@ -246,7 +246,13 @@ function darkenElement(el) {
     }
 
     const cs = getComputedStyle(el);
-    if (cs.backgroundImage && cs.backgroundImage.includes('data:image/svg+xml')) {
+    if (
+        cs.backgroundImage &&
+        cs.backgroundImage.includes('data:image/svg+xml') &&
+        tag !== 'SELECT' && tag !== 'INPUT' && tag !== 'TEXTAREA' &&
+        el.offsetWidth <= 36 && el.offsetHeight <= 36 &&
+        !el.textContent.trim()
+    ) {
         if (!el.hasAttribute('data-dm-filter')) {
             el.setAttribute('data-dm-filter', el.style.getPropertyValue('filter'));
         }
