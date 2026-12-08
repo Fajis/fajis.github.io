@@ -154,7 +154,75 @@
             </label>
           </div>
         </div>
-      </div>
+
+        <!-- Compact Pills Row Below Goal -->
+        <div class="hero-pills-row anim-in" style="--delay: 0.3s">
+          <!-- FX Pill -->
+          <div class="popover-anchor" id="fx-wrap">
+            <button id="fx-btn" class="pill-btn icon-pill" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 2 5 1.5 5 4a2.5 2.5 0 0 1-5 0"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
+              <span id="fx-result">FX</span>
+            </button>
+            <div id="fx-popover" class="popover popover-up hidden">
+              <div class="popover-header">
+                <span id="fx-summary">FX Settings</span>
+                <button id="fx-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+              </div>
+              <div class="fx-row-2">
+                <select id="fx-from">
+                  <option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option>
+                  <option value="SAR">SAR</option><option value="AED">AED</option><option value="BHD">BHD</option><option value="INR">INR</option>
+                </select>
+                <span>→</span>
+                <select id="fx-to">
+                  <option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option>
+                  <option value="SAR">SAR</option><option value="AED">AED</option><option value="BHD">BHD</option><option value="INR">INR</option>
+                </select>
+              </div>
+              <label class="toggle-row" style="margin-top:8px"><input id="fx-show-rate" type="checkbox" checked> Show pair in title</label>
+            </div>
+          </div>
+
+          <!-- Gold Pill -->
+          <div class="popover-anchor" id="gold-wrap">
+            <button id="gold-btn" class="pill-btn icon-pill" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 18 4 21 10 3 10"/><polygon points="3 14 21 14 19 20 5 20"/></svg>
+              <span id="gold-box">Gold</span>
+            </button>
+            <div id="gold-popover" class="popover popover-up hidden">
+              <div class="popover-header">
+                <span id="gold-summary">Gold Settings</span>
+                <button id="gold-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+              </div>
+              <div class="gold-row-3">
+                <select id="gold-unit" aria-label="Weight unit"><option value="g">g</option><option value="oz">oz</option></select>
+                <select id="gold-karat" aria-label="Gold karat"><option value="24">24K</option><option value="22">22K</option><option value="21">21K</option><option value="18">18K</option></select>
+                <select id="gold-currency" aria-label="Currency"><option value="USD">USD</option><option value="SAR">SAR</option><option value="AED">AED</option><option value="BHD">BHD</option><option value="EUR">EUR</option><option value="GBP">GBP</option></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Crypto Pill -->
+          <div class="popover-anchor" id="crypto-wrap">
+            <button id="crypto-btn" class="pill-btn icon-pill" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              <span id="crypto-summary">Crypto</span>
+            </button>
+            <div id="crypto-popover" class="popover popover-up popover-right hidden">
+              <div class="popover-header">
+                <span>Crypto Coins</span>
+                <button id="crypto-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+              </div>
+              <ul id="crypto-list" class="prayer-list" style="margin-bottom:10px"></ul>
+              <div class="widget-toggles-grid">
+                <label class="toggle-row"><input type="checkbox" data-coin="bitcoin" checked> BTC</label>
+                <label class="toggle-row"><input type="checkbox" data-coin="ethereum" checked> ETH</label>
+                <label class="toggle-row"><input type="checkbox" data-coin="solana" checked> SOL</label>
+                <label class="toggle-row"><input type="checkbox" data-coin="ripple"> XRP</label>
+              </div>
+            </div>
+          </div>
+        </div>      </div>
 
       <!-- Non-modal Floating Quick Setup Strip -->
       <div id="guide-strip" class="guide-strip hidden" role="region" aria-label="Quick Guide">
@@ -192,126 +260,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Corner Cards Row (Above Bottom Bar) -->
-    <div class="corner-cards-row anim-in" style="--delay: 0.3s">
-      <div class="cards-group">
-        <!-- FX Card -->
-        <div class="widget-card widget-item" id="fx-wrap" data-widget="fx">
-          <div class="card-inner">
-            <div class="card-front">
-              <div class="card-head">
-                <span class="card-title" id="fx-summary">FX</span>
-                <div class="inline-row">
-                  <button id="fx-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
-                  <button class="icon-btn widget-flip-btn" type="button" title="FX settings">⚙</button>
-                </div>
-              </div>
-              <div id="fx-result" class="card-value">--</div>
-            </div>
-            <div class="card-back">
-              <div class="card-head">
-                <span class="card-title">FX Settings</span>
-                <button class="text-btn widget-flip-btn" type="button">Done</button>
-              </div>
-              <div class="fx-row-2">
-                <select id="fx-from">
-                  <option value="USD">USD</option>
-                  <option value="EUR">EUR</option>
-                  <option value="GBP">GBP</option>
-                  <option value="SAR">SAR</option>
-                  <option value="AED">AED</option>
-                  <option value="BHD">BHD</option>
-                  <option value="INR">INR</option>
-                </select>
-                <span>→</span>
-                <select id="fx-to">
-                  <option value="USD">USD</option>
-                  <option value="EUR">EUR</option>
-                  <option value="GBP">GBP</option>
-                  <option value="SAR">SAR</option>
-                  <option value="AED">AED</option>
-                  <option value="BHD">BHD</option>
-                  <option value="INR">INR</option>
-                </select>
-              </div>
-              <label class="toggle-row"><input id="fx-show-rate" type="checkbox" checked> Show pair in title</label>
-            </div>
-          </div>
-        </div>
-
-        <!-- Gold Card -->
-        <div class="widget-card widget-item" id="gold-wrap" data-widget="gold">
-          <div class="card-inner">
-            <div class="card-front">
-              <div class="card-head">
-                <span class="card-title" id="gold-summary">Gold</span>
-                <div class="inline-row">
-                  <button id="gold-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
-                  <button class="icon-btn widget-flip-btn" type="button" title="Gold settings">⚙</button>
-                </div>
-              </div>
-              <div id="gold-box" class="card-value">Gold: --</div>
-            </div>
-            <div class="card-back">
-              <div class="card-head">
-                <span class="card-title">Gold Settings</span>
-                <button class="text-btn widget-flip-btn" type="button">Done</button>
-              </div>
-              <select id="gold-unit" aria-label="Weight unit">
-                <option value="g">Per Gram (g)</option>
-                <option value="oz">Per Ounce (oz)</option>
-              </select>
-              <select id="gold-karat" aria-label="Gold karat">
-                <option value="24">24K</option>
-                <option value="22">22K</option>
-                <option value="21">21K</option>
-                <option value="18">18K</option>
-              </select>
-              <select id="gold-currency" aria-label="Currency">
-                <option value="USD">USD</option>
-                <option value="SAR">SAR</option>
-                <option value="AED">AED</option>
-                <option value="BHD">BHD</option>
-                <option value="EUR">EUR</option>
-                <option value="GBP">GBP</option>
-              </select>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="cards-group">
-        <!-- Crypto Card -->
-        <div class="widget-card widget-item" id="crypto-wrap" data-widget="crypto">
-          <div class="card-inner">
-            <div class="card-front">
-              <div class="card-head">
-                <span class="card-title" id="crypto-summary">Crypto</span>
-                <div class="inline-row">
-                  <button id="crypto-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
-                  <button class="icon-btn widget-flip-btn" type="button" title="Crypto settings">⚙</button>
-                </div>
-              </div>
-              <ul id="crypto-list" class="card-list"></ul>
-            </div>
-            <div class="card-back">
-              <div class="card-head">
-                <span class="card-title">Crypto Coins</span>
-                <button class="text-btn widget-flip-btn" type="button">Done</button>
-              </div>
-              <div class="widget-toggles-grid">
-                <label class="toggle-row"><input type="checkbox" data-coin="bitcoin" checked> BTC</label>
-                <label class="toggle-row"><input type="checkbox" data-coin="ethereum" checked> ETH</label>
-                <label class="toggle-row"><input type="checkbox" data-coin="solana" checked> SOL</label>
-                <label class="toggle-row"><input type="checkbox" data-coin="ripple"> XRP</label>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
 
     <!-- Bottom Controls Bar -->
     <footer class="bottom-bar anim-in" style="--delay: 0.34s">

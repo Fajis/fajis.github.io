@@ -910,8 +910,8 @@ body {
   background: rgba(18, 21, 28, 0.42);
 }
 
-.hero-cards-row {
-  margin-top: 20px;
+.hero-pills-row {
+  margin-top: 22px;
   display: flex;
   align-items: center;
   justify-content: center;

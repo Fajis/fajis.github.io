@@ -531,7 +531,7 @@
 
     if (state.goldCache && state.goldCache.price) {
       const gPrice = (Number(state.goldCache.price) / divUnit) * karatRatio * curRate;
-      $('gold-box').textContent = `${gPrice.toFixed(2)} ${state.goldCurrency}/${state.goldUnit}`;
+      $('gold-box').textContent = `${state.goldKarat}K Gold: ${gPrice.toFixed(2)} ${state.goldCurrency}/${state.goldUnit}`;
       $('gold-summary').textContent = `${state.goldKarat}K Gold`;
     } else {
       $('gold-box').textContent = 'Gold: Unavailable';
@@ -910,6 +910,9 @@
     togglePopover('links-btn', 'links-popover');
     togglePopover('prayer-btn', 'prayer-popover');
     togglePopover('weather-btn', 'weather-popover');
+    togglePopover('fx-btn', 'fx-popover');
+    togglePopover('gold-btn', 'gold-popover');
+    togglePopover('crypto-btn', 'crypto-popover');
     togglePopover('settings-btn', 'settings-popover');
 
     $('weather-unit').addEventListener('change', () => {
