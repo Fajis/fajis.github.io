@@ -448,7 +448,6 @@
     document.querySelectorAll('[data-vis]').forEach(cb => {
       cb.checked = Boolean(state[cb.dataset.vis]);
     });
-    $('toggle-24h').checked = Boolean(state.use24h);
     $('dim-range').value = state.dim;
     $('blur-range').value = state.blur;
     $('custom-bg-url').value = state.customBgUrl && !state.customBgUrl.startsWith('data:') ? state.customBgUrl : '';
@@ -1190,13 +1189,6 @@
         saveState();
         renderVisibility();
       });
-    });
-
-    $('toggle-24h').addEventListener('change', () => {
-      state.use24h = $('toggle-24h').checked;
-      saveState();
-      renderClockAndGreeting();
-      renderPrayerUI();
     });
 
     $('dim-range').addEventListener('input', () => {
