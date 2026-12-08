@@ -12,8 +12,13 @@
                 <span class="eyebrow" id="countLabel">0 PENDING</span>
                 <h1>Tasks</h1>
             </div>
-            <button type="button" id="clearDoneBtn" class="btn-ghost">Clear</button>
+            <button type="button" id="clearDoneBtn" class="btn-ghost" title="Clear pending tasks">Clear</button>
         </header>
+
+        <nav class="tabs" id="taskTabs">
+            <button type="button" class="tab is-active" data-tab="pending">Pending (<span id="pendingCount">0</span>)</button>
+            <button type="button" class="tab" data-tab="done">Done (<span id="doneCount">0</span>)</button>
+        </nav>
 
         <form id="taskForm" class="task-form">
             <input type="text" id="taskInput" maxlength="160" placeholder="Add a task…" autocomplete="off">

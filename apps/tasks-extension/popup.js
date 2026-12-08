@@ -1,10 +1,14 @@
 const STORAGE_KEY = 'quick_tasks';
 const countLabel = document.getElementById('countLabel');
+const pendingCountEl = document.getElementById('pendingCount');
+const doneCountEl = document.getElementById('doneCount');
+const taskTabs = document.getElementById('taskTabs');
 const taskForm = document.getElementById('taskForm');
 const taskInput = document.getElementById('taskInput');
 const taskList = document.getElementById('taskList');
-const clearDoneBtn = document.getElementById('clearDoneBtn');
+const clearBtn = document.getElementById('clearDoneBtn');
 
+let activeTab = 'pending';
 let draggedId = null;
 
 function createSvgIcon(paths, size = 14) {
@@ -39,18 +43,23 @@ async function saveTasks(tasks) {
 }
 
 function render(tasks) {
-    const pending = tasks.filter(t => !t.done).length;
-    countLabel.textContent = `${pending} PENDING`;
+    const pendingTasks = tasks.filter(t => !t.done);
+    const doneTasks = tasks.filter(t => t.done);
+    const visible = activeTab === 'done' ? doneTasks : pendingTasks;
 
-    if (!tasks.length) {
+    countLabel.textContent = `${pendingTasks.length} PENDING`;
+    pendingCountEl.textContent = String(pendingTasks.length);
+    doneCountEl.textContent = String(doneTasks.length);
+
+    if (!visible.length) {
         const empty = document.createElement('li');
         empty.className = 'empty';
-        empty.textContent = 'No tasks yet.';
+        empty.textContent = activeTab === 'done' ? 'No completed tasks.' : 'No pending tasks.';
         taskList.replaceChildren(empty);
         return;
     }
 
-    taskList.replaceChildren(...tasks.map(task => {
+    taskList.replaceChildren(...visible.map(task => {
         const li = document.createElement('li');
         li.className = 'task';
         li.classList.toggle('is-done', Boolean(task.done));
@@ -130,6 +139,14 @@ function render(tasks) {
     }));
 }
 
+taskTabs.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', async () => {
+        activeTab = btn.dataset.tab;
+        taskTabs.querySelectorAll('.tab').forEach(b => b.classList.toggle('is-active', b === btn));
+        render(await loadTasks());
+    });
+});
+
 taskForm.addEventListener('submit', async e => {
     e.preventDefault();
     const text = taskInput.value.trim();
@@ -137,9 +154,16 @@ taskForm.addEventListener('submit', async e => {
     taskInput.value = '';
     const tasks = await loadTasks();
     tasks.unshift({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, text, done: false });
+    if (activeTab !== 'pending') {
+        activeTab = 'pending';
+        taskTabs.querySelectorAll('.tab').forEach(b => b.classList.toggle('is-active', b.dataset.tab === 'pending'));
+    }
     await saveTasks(tasks);
 });
 
-clearDoneBtn.addEventListener('click', () => saveTasks([]));
+clearBtn.addEventListener('click', async () => {
+    const tasks = await loadTasks();
+    await saveTasks(tasks.filter(t => t.done));
+});
 
 loadTasks().then(saveTasks).then(() => taskInput.focus());

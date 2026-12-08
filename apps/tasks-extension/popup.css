@@ -50,6 +50,29 @@ h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
 }
 .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
+.tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.tab {
+    padding: 7px 8px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--bg-raised);
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.tab.is-active {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
 .task-form {
     display: flex;
     gap: 8px;
