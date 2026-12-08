@@ -74,9 +74,9 @@ function rewriteRootCssVars() {
                 }
 
                 if (isTextVar && c.lum < 0.5) {
-                    root.style.setProperty(prop, '#e5e5e5', 'important');
+                    root.style.setProperty(prop, '#e6e8eb', 'important');
                 } else if ((isBgVar || c.lum > 0.72) && c.lum > 0.52) {
-                    const shade = c.a < 0.95 ? 'rgba(20, 20, 20, 0.9)' : (c.lum > 0.85 ? '#121212' : '#1a1a1a');
+                    const shade = c.a < 0.95 ? 'rgba(34, 37, 42, 0.92)' : (c.lum > 0.85 ? '#202328' : '#272b30');
                     root.style.setProperty(prop, shade, 'important');
                 }
             }
@@ -112,15 +112,15 @@ function darkenElement(el) {
             if (!el.hasAttribute('data-dm-bg')) {
                 el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
             }
-            el.style.setProperty('background-color', '#161616', 'important');
+            el.style.setProperty('background-color', '#24272c', 'important');
         }
     } else if (bg && bg.lum > 0.5) {
         if (!el.hasAttribute('data-dm-bg')) {
             el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
         }
         const shade = bg.a < 0.95
-            ? 'rgba(20, 20, 20, 0.9)'
-            : (bg.lum > 0.85 ? '#121212' : '#1a1a1a');
+            ? 'rgba(34, 37, 42, 0.92)'
+            : (bg.lum > 0.85 ? '#202328' : '#272b30');
         el.style.setProperty('background-color', shade, 'important');
     }
 
@@ -129,7 +129,7 @@ function darkenElement(el) {
         if (!el.hasAttribute('data-dm-fg')) {
             el.setAttribute('data-dm-fg', el.style.getPropertyValue('color'));
         }
-        el.style.setProperty('color', tag === 'A' ? '#ffb000' : '#e5e5e5', 'important');
+        el.style.setProperty('color', tag === 'A' ? '#ffb000' : '#e6e8eb', 'important');
     }
 
     const border = parseColor(cs.borderTopColor);
@@ -137,7 +137,7 @@ function darkenElement(el) {
         if (!el.hasAttribute('data-dm-bd')) {
             el.setAttribute('data-dm-bd', el.style.getPropertyValue('border-color'));
         }
-        el.style.setProperty('border-color', '#2c2c2c', 'important');
+        el.style.setProperty('border-color', '#383d44', 'important');
     }
 }
 
@@ -200,13 +200,13 @@ function updateBaseStyle(enabled, settings) {
     style.textContent = `
         html {
             color-scheme: dark !important;
-            background-color: #0e0e0e !important;
+            background-color: #1c1e22 !important;
             filter: brightness(${b}%) contrast(${c}%) sepia(${s}%) !important;
         }
         input, textarea, select {
-            background-color: #181818 !important;
-            color: #e5e5e5 !important;
-            border-color: #333 !important;
+            background-color: #25292e !important;
+            color: #e6e8eb !important;
+            border-color: #3a3f47 !important;
         }
     `;
 }
