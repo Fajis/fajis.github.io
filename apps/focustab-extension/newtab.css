@@ -327,22 +327,48 @@ body {
   border-bottom-color: var(--fg);
 }
 
+.focus-active {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(18, 21, 28, 0.44);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 12px 22px 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.focus-active:hover {
+  background: rgba(18, 21, 28, 0.58);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
 .focus-label {
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   color: var(--fg-muted);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .focus-item {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-size: 23px;
+  font-size: 21px;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .focus-item input[type="checkbox"],
+.focus-item input[type="checkbox"] {
+  border-radius: 999px;
+  width: 20px;
+  height: 20px;
+}
+
 .tasks-list input[type="checkbox"],
 .toggle-row input[type="checkbox"] {
   appearance: none;
@@ -357,6 +383,12 @@ body {
   cursor: pointer;
   flex-shrink: 0;
   transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.focus-item input[type="checkbox"] {
+  border-radius: 999px;
+  width: 20px;
+  height: 20px;
 }
 
 .tasks-list input[type="checkbox"],
@@ -399,12 +431,14 @@ body {
 }
 
 .focus-clear {
-  opacity: 0.6;
-  font-size: 20px;
+  opacity: 0.35;
+  font-size: 18px;
+  transition: opacity 0.15s ease;
 }
 
+.focus-active:hover .focus-clear,
 .focus-clear:hover {
-  opacity: 1;
+  opacity: 0.9;
 }
 
 /* Unified Widget Dock */
