@@ -1,6 +1,17 @@
 if (!window.__fajisDarkModeInit) {
 window.__fajisDarkModeInit = true;
 const STYLE_ID = 'fajis-smart-dark-mode';
+const FAST_KEY = '__fajis_dm';
+
+// Synchronous pre-paint guard to prevent white flash before async chrome.storage resolves
+try {
+    if (localStorage.getItem(FAST_KEY) === '1' && !document.getElementById(STYLE_ID)) {
+        const pre = document.createElement('style');
+        pre.id = STYLE_ID;
+        pre.textContent = 'html, body { background-color: #1c1e22 !important; color-scheme: dark !important; }';
+        (document.head || document.documentElement).appendChild(pre);
+    }
+} catch { /* ignore restricted storage */ }
 
 const DEFAULTS = {
     globalEnabled: false,
@@ -291,6 +302,10 @@ function applySettings(settings) {
     const nextEnabled = Object.prototype.hasOwnProperty.call(overrides, host)
         ? Boolean(overrides[host])
         : Boolean(settings.globalEnabled);
+
+    try {
+        localStorage.setItem(FAST_KEY, nextEnabled ? '1' : '0');
+    } catch { /* ignore restricted storage */ }
 
     updateBaseStyle(nextEnabled, settings);
 
