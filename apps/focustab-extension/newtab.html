@@ -175,47 +175,63 @@
       <div id="zone-bl" class="drop-zone bottom-left" data-zone="bl">
         <!-- FX Card -->
         <div class="widget-card widget-item" id="fx-wrap" data-widget="fx" draggable="true">
-          <div class="card-head">
-            <span class="card-title" id="fx-summary">FX</span>
-            <div class="inline-row">
-              <button id="fx-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
-              <button class="icon-btn widget-gear-btn" data-gear="fx-settings" type="button" title="FX settings">⚙</button>
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-head">
+                <span class="card-title" id="fx-summary">FX</span>
+                <div class="inline-row">
+                  <button id="fx-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+                  <button class="icon-btn widget-flip-btn" type="button" title="FX settings">⚙</button>
+                </div>
+              </div>
+              <div class="fx-row">
+                <input id="fx-amount" type="number" value="100" min="0" step="any">
+                <select id="fx-from">
+                  <option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option>
+                  <option value="SAR">SAR</option><option value="AED">AED</option><option value="BHD">BHD</option><option value="INR">INR</option>
+                </select>
+                <span>→</span>
+                <select id="fx-to">
+                  <option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option>
+                  <option value="SAR">SAR</option><option value="AED">AED</option><option value="BHD">BHD</option><option value="INR">INR</option>
+                </select>
+              </div>
+              <div id="fx-result" class="card-value">--</div>
+            </div>
+            <div class="card-back">
+              <div class="card-head">
+                <span class="card-title">FX Settings</span>
+                <button class="text-btn widget-flip-btn" type="button">Done</button>
+              </div>
+              <label class="toggle-row"><input id="fx-show-rate" type="checkbox" checked> Show rate in title</label>
             </div>
           </div>
-          <div id="fx-settings" class="widget-settings hidden">
-            <label class="toggle-row"><input id="fx-show-rate" type="checkbox" checked> Show rate in title</label>
-          </div>
-          <div class="fx-row">
-            <input id="fx-amount" type="number" value="100" min="0" step="any">
-            <select id="fx-from">
-              <option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option>
-              <option value="SAR">SAR</option><option value="AED">AED</option><option value="BHD">BHD</option><option value="INR">INR</option>
-            </select>
-            <span>→</span>
-            <select id="fx-to">
-              <option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option>
-              <option value="SAR">SAR</option><option value="AED">AED</option><option value="BHD">BHD</option><option value="INR">INR</option>
-            </select>
-          </div>
-          <div id="fx-result" class="card-value">--</div>
         </div>
 
         <!-- Gold Card -->
         <div class="widget-card widget-item" id="gold-wrap" data-widget="gold" draggable="true">
-          <div class="card-head">
-            <span class="card-title" id="gold-summary">Gold &amp; Silver</span>
-            <div class="inline-row">
-              <button id="gold-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
-              <button class="icon-btn widget-gear-btn" data-gear="gold-settings" type="button" title="Gold settings">⚙</button>
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-head">
+                <span class="card-title" id="gold-summary">Gold &amp; Silver</span>
+                <div class="inline-row">
+                  <button id="gold-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+                  <button class="icon-btn widget-flip-btn" type="button" title="Gold settings">⚙</button>
+                </div>
+              </div>
+              <div id="gold-box" class="card-value">Gold: --</div>
+              <div id="silver-box" class="card-sub">Silver: --</div>
+            </div>
+            <div class="card-back">
+              <div class="card-head">
+                <span class="card-title">Gold Settings</span>
+                <button class="text-btn widget-flip-btn" type="button">Done</button>
+              </div>
+              <select id="gold-unit" aria-label="Weight unit"><option value="g">Per Gram (g)</option><option value="oz">Per Ounce (oz)</option></select>
+              <select id="gold-karat" aria-label="Gold karat"><option value="24">24K</option><option value="22">22K</option><option value="21">21K</option><option value="18">18K</option></select>
+              <select id="gold-currency" aria-label="Currency"><option value="USD">USD</option><option value="SAR">SAR</option><option value="AED">AED</option><option value="BHD">BHD</option><option value="EUR">EUR</option><option value="GBP">GBP</option></select>
             </div>
           </div>
-          <div id="gold-settings" class="widget-settings hidden">
-            <select id="gold-unit" aria-label="Weight unit"><option value="g">Per Gram (g)</option><option value="oz">Per Ounce (oz)</option></select>
-            <select id="gold-karat" aria-label="Gold karat"><option value="24">24K</option><option value="22">22K</option><option value="21">21K</option><option value="18">18K</option></select>
-            <select id="gold-currency" aria-label="Currency"><option value="USD">USD</option><option value="SAR">SAR</option><option value="AED">AED</option><option value="BHD">BHD</option><option value="EUR">EUR</option><option value="GBP">GBP</option></select>
-          </div>
-          <div id="gold-box" class="card-value">Gold: --</div>
-          <div id="silver-box" class="card-sub">Silver: --</div>
         </div>
 
         <button id="bg-next" class="pill-btn icon-pill" type="button" title="Switch theme">
@@ -232,57 +248,83 @@
       <div id="zone-br" class="drop-zone bottom-right" data-zone="br">
         <!-- Crypto Card -->
         <div class="widget-card widget-item" id="crypto-wrap" data-widget="crypto" draggable="true">
-          <div class="card-head">
-            <span class="card-title" id="crypto-summary">Crypto</span>
-            <div class="inline-row">
-              <button id="crypto-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
-              <button class="icon-btn widget-gear-btn" data-gear="crypto-settings" type="button" title="Crypto settings">⚙</button>
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-head">
+                <span class="card-title" id="crypto-summary">Crypto</span>
+                <div class="inline-row">
+                  <button id="crypto-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+                  <button class="icon-btn widget-flip-btn" type="button" title="Crypto settings">⚙</button>
+                </div>
+              </div>
+              <ul id="crypto-list" class="card-list"></ul>
+            </div>
+            <div class="card-back">
+              <div class="card-head">
+                <span class="card-title">Crypto Coins</span>
+                <button class="text-btn widget-flip-btn" type="button">Done</button>
+              </div>
+              <div class="widget-toggles-grid">
+                <label class="toggle-row"><input type="checkbox" data-coin="bitcoin" checked> BTC</label>
+                <label class="toggle-row"><input type="checkbox" data-coin="ethereum" checked> ETH</label>
+                <label class="toggle-row"><input type="checkbox" data-coin="solana" checked> SOL</label>
+                <label class="toggle-row"><input type="checkbox" data-coin="ripple"> XRP</label>
+              </div>
             </div>
           </div>
-          <div id="crypto-settings" class="widget-settings hidden">
-            <label class="toggle-row"><input type="checkbox" data-coin="bitcoin" checked> BTC</label>
-            <label class="toggle-row"><input type="checkbox" data-coin="ethereum" checked> ETH</label>
-            <label class="toggle-row"><input type="checkbox" data-coin="solana" checked> SOL</label>
-            <label class="toggle-row"><input type="checkbox" data-coin="ripple"> XRP</label>
-          </div>
-          <ul id="crypto-list" class="card-list"></ul>
         </div>
 
         <!-- Tasks Card -->
         <div class="widget-card widget-item" id="tasks-wrap" data-widget="tasks" draggable="true">
-          <div class="card-head">
-            <span class="card-title" id="tasks-summary">Tasks</span>
-            <div class="inline-row">
-              <button id="tasks-clear-done" class="text-btn" type="button">Clear</button>
-              <button class="icon-btn widget-gear-btn" data-gear="tasks-settings" type="button" title="Tasks settings">⚙</button>
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-head">
+                <span class="card-title" id="tasks-summary">Tasks</span>
+                <div class="inline-row">
+                  <button id="tasks-clear-done" class="text-btn" type="button">Clear</button>
+                  <button class="icon-btn widget-flip-btn" type="button" title="Tasks settings">⚙</button>
+                </div>
+              </div>
+              <ul id="tasks-list" class="tasks-list"></ul>
+              <form id="task-form" class="task-form">
+                <input id="task-input" type="text" placeholder="New task..." maxlength="80" autocomplete="off">
+              </form>
+            </div>
+            <div class="card-back">
+              <div class="card-head">
+                <span class="card-title">Tasks Settings</span>
+                <button class="text-btn widget-flip-btn" type="button">Done</button>
+              </div>
+              <label class="toggle-row"><input id="tasks-hide-done" type="checkbox"> Hide completed</label>
             </div>
           </div>
-          <div id="tasks-settings" class="widget-settings hidden">
-            <label class="toggle-row"><input id="tasks-hide-done" type="checkbox"> Hide done</label>
-          </div>
-          <ul id="tasks-list" class="tasks-list"></ul>
-          <form id="task-form" class="task-form">
-            <input id="task-input" type="text" placeholder="New task..." maxlength="80" autocomplete="off">
-          </form>
         </div>
 
         <!-- Dark Mode Card -->
         <div class="widget-card widget-item" id="darkmode-wrap" data-widget="darkmode" draggable="true">
-          <div class="card-head">
-            <span class="card-title">Dark Mode</span>
-            <div class="inline-row">
-              <button id="dm-reset" class="text-btn" type="button">Reset</button>
-              <button class="icon-btn widget-gear-btn" data-gear="dm-settings" type="button" title="Dark Mode settings">⚙</button>
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-head">
+                <span class="card-title">Dark Mode</span>
+                <div class="inline-row">
+                  <button id="dm-reset" class="text-btn" type="button">Reset</button>
+                  <button class="icon-btn widget-flip-btn" type="button" title="Dark Mode settings">⚙</button>
+                </div>
+              </div>
+              <div class="setting-field">
+                <span>Brightness <span id="dm-b-val">100</span>%</span>
+                <input id="dm-brightness" type="range" min="60" max="125" value="100">
+              </div>
             </div>
-          </div>
-          <div class="setting-field">
-            <span>Brightness <span id="dm-b-val">100</span>%</span>
-            <input id="dm-brightness" type="range" min="60" max="125" value="100">
-          </div>
-          <div id="dm-settings" class="widget-settings hidden">
-            <div class="setting-field"><span>Contrast <span id="dm-c-val">100</span>%</span><input id="dm-contrast" type="range" min="75" max="125" value="100"></div>
-            <div class="setting-field"><span>Warmth <span id="dm-s-val">0</span>%</span><input id="dm-sepia" type="range" min="0" max="60" value="0"></div>
-            <a class="dm-ext-link" href="https://fajis.github.io/downloads/smart-dark-mode-extension.zip" target="_blank" rel="noopener">Get Smart Dark Mode ↗</a>
+            <div class="card-back">
+              <div class="card-head">
+                <span class="card-title">Dark Mode</span>
+                <button class="text-btn widget-flip-btn" type="button">Done</button>
+              </div>
+              <div class="setting-field"><span>Contrast <span id="dm-c-val">100</span>%</span><input id="dm-contrast" type="range" min="75" max="125" value="100"></div>
+              <div class="setting-field"><span>Warmth <span id="dm-s-val">0</span>%</span><input id="dm-sepia" type="range" min="0" max="60" value="0"></div>
+              <a class="dm-ext-link" href="https://fajis.github.io/downloads/smart-dark-mode-extension.zip" target="_blank" rel="noopener">Get Smart Dark Mode ↗</a>
+            </div>
           </div>
         </div>
 

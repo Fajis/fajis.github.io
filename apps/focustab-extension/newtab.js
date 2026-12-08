@@ -1099,6 +1099,13 @@
         if (panel) panel.classList.toggle('hidden');
       });
     });
+    document.querySelectorAll('.widget-flip-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const card = btn.closest('.widget-card');
+        if (card) card.classList.toggle('flipped');
+      });
+    });
 
     document.addEventListener('click', e => {
       if (!e.target.closest('.popover-anchor')) closeAllPopovers(null);

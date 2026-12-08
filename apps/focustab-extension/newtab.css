@@ -924,7 +924,25 @@ body {
 /* Corner Widget Cards */
 .widget-card {
   width: 218px;
-  background: rgba(16, 19, 26, 0.56);
+  perspective: 900px;
+}
+
+.card-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.widget-card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: rgba(16, 19, 26, 0.62);
   backdrop-filter: blur(16px);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -934,11 +952,16 @@ body {
   flex-direction: column;
   gap: 7px;
   text-align: left;
-  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+  transition: border-color 0.18s ease, background 0.18s ease;
 }
 
-.widget-card:hover {
-  background: rgba(16, 19, 26, 0.72);
+.card-back {
+  transform: rotateY(180deg);
+}
+
+.widget-card:hover .card-front,
+.widget-card:hover .card-back {
+  background: rgba(16, 19, 26, 0.78);
   border-color: rgba(255, 255, 255, 0.24);
 }
 
