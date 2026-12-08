@@ -28,7 +28,7 @@ const pendingNodes = new Set();
 let rafScheduled = false;
 let activeHoverEl = null;
 
-const INTERACTIVE_SEL = 'a, button, [role="button"], summary, .nav-link, .menu-item';
+const INTERACTIVE_SEL = 'a, button, [role="button"], [role="option"], [role="menuitem"], [role="tab"], summary, .nav-link, .menu-item, [class*="menu-item"], [class*="dropdown-item"], [class*="select-item"]';
 
 function resolveHoverTarget(raw) {
     const target = raw && raw.closest ? raw.closest(INTERACTIVE_SEL) : null;
@@ -43,7 +43,17 @@ function resolveHoverTarget(raw) {
 
 function onPointerOver(e) {
     if (!isEnabled) return;
-    const target = resolveHoverTarget(e.target);
+    let target = resolveHoverTarget(e.target);
+    if (!target && e.target && e.target.nodeType === 1) {
+        let cur = e.target;
+        for (let i = 0; i < 4 && cur && cur !== document.body; i++, cur = cur.parentElement) {
+            const c = parseColor(getComputedStyle(cur).backgroundColor);
+            if (c && c.lum > 0.45) {
+                target = cur;
+                break;
+            }
+        }
+    }
     if (!target || target === activeHoverEl) return;
     if (activeHoverEl) resetHover(activeHoverEl);
 
