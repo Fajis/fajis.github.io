@@ -348,6 +348,7 @@ body {
   gap: 12px;
   font-size: 24px;
   font-weight: 500;
+  line-height: 1;
   cursor: pointer;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
 }

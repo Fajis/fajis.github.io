@@ -527,12 +527,16 @@
     $('gold-currency').value = state.goldCurrency || 'USD';
 
     const curRate = (state.fxCache && state.fxCache.rates && state.fxCache.rates[state.goldCurrency]) || 1;
-    const divUnit = state.goldUnit === 'g' ? 31.1034768 : 1;
+    const unitGramsMap = { g: 1, '8g': 8, tola: 11.6638038, '10g': 10, oz: 31.1034768, kg: 1000 };
+    const unitLabelMap = { g: 'g', '8g': 'pavan', tola: 'tola', '10g': '10g', oz: 'oz', kg: 'kg' };
+    const unitKey = state.goldUnit || 'g';
+    const unitGrams = unitGramsMap[unitKey] || 1;
+    const unitLabel = unitLabelMap[unitKey] || unitKey;
     const karatRatio = (Number(state.goldKarat) || 24) / 24;
 
     if (state.goldCache && state.goldCache.price) {
-      const gPrice = (Number(state.goldCache.price) / divUnit) * karatRatio * curRate;
-      $('gold-box').textContent = `${state.goldKarat}K Gold: ${gPrice.toFixed(2)} ${state.goldCurrency}/${state.goldUnit}`;
+      const gPrice = (Number(state.goldCache.price) / 31.1034768) * unitGrams * karatRatio * curRate;
+      $('gold-box').textContent = `${state.goldKarat}K Gold: ${gPrice.toFixed(2)} ${state.goldCurrency}/${unitLabel}`;
       $('gold-summary').textContent = `${state.goldKarat}K Gold`;
     } else {
       $('gold-box').textContent = 'Gold: Unavailable';
