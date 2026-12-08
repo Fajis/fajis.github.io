@@ -333,6 +333,9 @@ function applySettings(settings) {
                 if (!isEnabled) return;
                 for (const m of mutations) {
                     if (m.type === 'attributes') {
+                        if (m.target === document.documentElement || m.target === document.body) {
+                            rewriteRootCssVars();
+                        }
                         if (m.attributeName === 'style' && (
                             m.target.hasAttribute('data-dm-bg') ||
                             m.target.hasAttribute('data-dm-fg')
@@ -351,7 +354,7 @@ function applySettings(settings) {
                 childList: true,
                 subtree: true,
                 attributes: true,
-                attributeFilter: ['class', 'style']
+                attributeFilter: ['class', 'style', 'data-theme', 'data-bs-theme']
             });
         }
     } else {
