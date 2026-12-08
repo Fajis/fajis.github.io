@@ -1,0 +1,423 @@
+:root {
+  --fg: #f3f4f6;
+  --fg-muted: rgba(243, 244, 246, 0.72);
+  --surface: rgba(24, 27, 34, 0.78);
+  --surface-solid: #1c2028;
+  --border: rgba(255, 255, 255, 0.14);
+  --hover: rgba(255, 255, 255, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  color: var(--fg);
+  background: #16181c;
+  overflow: hidden;
+  user-select: none;
+}
+
+.bg-layer, .bg-dim {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bg-layer {
+  background-size: cover;
+  background-position: center;
+  transition: background 0.5s ease;
+  z-index: 0;
+}
+
+.bg-dim {
+  background: rgba(12, 14, 18, 0.35);
+  z-index: 1;
+}
+
+.shell {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 26px;
+}
+
+.top-bar, .bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.top-left, .top-right, .bottom-left, .bottom-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pill-btn, .pill-static {
+  background: rgba(22, 24, 28, 0.45);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.pill-btn {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.pill-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.search-pill {
+  display: flex;
+  align-items: center;
+  background: rgba(22, 24, 28, 0.45);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 12px 3px 8px;
+  gap: 6px;
+}
+
+.search-engine {
+  background: transparent;
+  border: none;
+  color: var(--fg-muted);
+  font-size: 12px;
+  outline: none;
+  cursor: pointer;
+}
+
+.search-engine option {
+  background: var(--surface-solid);
+  color: var(--fg);
+}
+
+.search-pill input {
+  background: transparent;
+  border: none;
+  color: var(--fg);
+  font-size: 13px;
+  width: 190px;
+  outline: none;
+}
+
+.search-pill input::placeholder {
+  color: var(--fg-muted);
+}
+
+/* Center Hero */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: auto 0;
+  padding: 0 16px;
+}
+
+.clock {
+  font-size: clamp(72px, 12vw, 148px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  cursor: pointer;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.greeting-row {
+  margin-top: 8px;
+  font-size: clamp(22px, 3vw, 38px);
+  font-weight: 500;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.editable-name {
+  outline: none;
+  border-bottom: 2px solid transparent;
+  padding: 0 2px;
+  cursor: text;
+}
+
+.editable-name:focus {
+  border-bottom-color: var(--fg);
+}
+
+.focus-block {
+  margin-top: 34px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.focus-prompt {
+  display: block;
+  font-size: 20px;
+  color: var(--fg);
+  margin-bottom: 10px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.focus-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.55);
+  color: var(--fg);
+  font-size: 24px;
+  text-align: center;
+  padding: 6px 8px;
+  outline: none;
+}
+
+.focus-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--fg-muted);
+  margin-bottom: 8px;
+}
+
+.focus-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.focus-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #e2e5ea;
+  cursor: pointer;
+}
+
+.focus-text.done {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+.focus-clear {
+  opacity: 0.6;
+  font-size: 20px;
+}
+
+.focus-clear:hover {
+  opacity: 1;
+}
+
+/* Bottom Quote */
+.quote-box {
+  max-width: 560px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--fg-muted);
+  cursor: pointer;
+  line-height: 1.4;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+}
+
+.quote-box:hover {
+  color: var(--fg);
+}
+
+.bg-label {
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+
+/* Popovers */
+.popover-anchor {
+  position: relative;
+}
+
+.popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 280px;
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  z-index: 20;
+}
+
+.popover-right {
+  left: auto;
+  right: 0;
+}
+
+.popover-up {
+  top: auto;
+  bottom: calc(100% + 10px);
+}
+
+.popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.icon-btn, .text-btn {
+  background: transparent;
+  border: none;
+  color: var(--fg-muted);
+  cursor: pointer;
+  font-size: 15px;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.text-btn {
+  font-size: 12px;
+}
+
+.icon-btn:hover, .text-btn:hover {
+  color: var(--fg);
+  background: var(--hover);
+}
+
+.btn-primary {
+  background: #353a44;
+  border: 1px solid var(--border);
+  color: var(--fg);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #434956;
+}
+
+.add-link-form, .prayer-city-row, .settings-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.add-link-form {
+  margin-bottom: 10px;
+}
+
+.prayer-city-row {
+  margin-bottom: 10px;
+}
+
+.inline-row {
+  display: flex;
+  gap: 6px;
+}
+
+.popover input[type="text"],
+.popover input[type="url"] {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 12px;
+  outline: none;
+}
+
+.links-list, .tasks-list, .prayer-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.links-list li, .tasks-list li, .prayer-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 5px 6px;
+  border-radius: 8px;
+}
+
+.links-list li:hover, .tasks-list li:hover {
+  background: var(--hover);
+}
+
+.links-list a {
+  color: var(--fg);
+  text-decoration: none;
+  flex: 1;
+}
+
+.tasks-list label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  cursor: pointer;
+}
+
+.tasks-list span.done {
+  text-decoration: line-through;
+  color: var(--fg-muted);
+}
+
+.task-form {
+  margin-top: 10px;
+}
+
+.prayer-list li.next-prayer {
+  background: rgba(255, 255, 255, 0.1);
+  font-weight: 600;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.setting-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--fg-muted);
+  margin-top: 4px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 720px) {
+  .search-pill input {
+    width: 120px;
+  }
+  .bg-label, #date-pill {
+    display: none;
+  }
+}

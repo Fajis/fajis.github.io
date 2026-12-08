@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Tab</title>
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <div id="bg-layer" class="bg-layer"></div>
+  <div id="bg-dim" class="bg-dim"></div>
+
+  <main class="shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="top-left">
+        <div class="popover-anchor">
+          <button id="links-btn" class="pill-btn" type="button" title="Quick Links">Links</button>
+          <div id="links-popover" class="popover hidden">
+            <div class="popover-header">
+              <span>Quick Links</span>
+              <button id="add-link-toggle" class="icon-btn" type="button" title="Add link">+</button>
+            </div>
+            <form id="add-link-form" class="add-link-form hidden">
+              <input id="link-title" type="text" placeholder="Title (e.g. GitHub)" required maxlength="24">
+              <input id="link-url" type="url" placeholder="https://..." required>
+              <button type="submit" class="btn-primary">Add</button>
+            </form>
+            <ul id="links-list" class="links-list"></ul>
+          </div>
+        </div>
+
+        <form id="search-form" class="search-pill">
+          <select id="search-engine" class="search-engine" aria-label="Search engine">
+            <option value="https://www.google.com/search?q=">Google</option>
+            <option value="https://duckduckgo.com/?q=">DuckDuckGo</option>
+            <option value="https://chatgpt.com/?q=">ChatGPT</option>
+            <option value="https://www.youtube.com/results?search_query=">YouTube</option>
+          </select>
+          <input id="search-input" type="text" placeholder="Search..." autocomplete="off">
+        </form>
+      </div>
+
+      <div class="top-right">
+        <div id="date-pill" class="pill-static" title="Gregorian &amp; Hijri date"></div>
+        <div class="popover-anchor" id="prayer-wrap">
+          <button id="prayer-btn" class="pill-btn" type="button" title="Next Prayer">
+            <span id="prayer-summary">Prayer</span>
+          </button>
+          <div id="prayer-popover" class="popover popover-right hidden">
+            <div class="popover-header">
+              <span id="prayer-location-label">Prayer Times</span>
+              <button id="prayer-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
+            </div>
+            <div class="prayer-city-row">
+              <input id="prayer-city" type="text" placeholder="City (e.g. Riyadh)">
+              <input id="prayer-country" type="text" placeholder="Country (e.g. Saudi Arabia)">
+              <button id="prayer-save" class="btn-primary" type="button">Set</button>
+            </div>
+            <ul id="prayer-list" class="prayer-list"></ul>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Center Hero -->
+    <section class="hero">
+      <div id="clock" class="clock" title="Click to toggle 12h / 24h">00:00</div>
+      <div class="greeting-row">
+        <span id="greeting-prefix">Good afternoon,</span>
+        <span id="greeting-name" class="editable-name" contenteditable="true" spellcheck="false" title="Click to edit name">Friend</span><span>.</span>
+      </div>
+
+      <div id="focus-block" class="focus-block">
+        <form id="focus-form" class="focus-form">
+          <label for="focus-input" class="focus-prompt">What is your main focus for today?</label>
+          <input id="focus-input" class="focus-input" type="text" maxlength="100" autocomplete="off">
+        </form>
+        <div id="focus-active" class="focus-active hidden">
+          <div class="focus-label">TODAY</div>
+          <label class="focus-item">
+            <input id="focus-check" type="checkbox">
+            <span id="focus-text" class="focus-text"></span>
+            <button id="focus-clear" class="icon-btn focus-clear" type="button" title="Clear focus">×</button>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Bar -->
+    <footer class="bottom-bar">
+      <div class="bottom-left">
+        <button id="bg-next" class="pill-btn" type="button" title="Change background">Theme</button>
+        <span id="bg-label" class="bg-label">Obsidian Mist</span>
+      </div>
+
+      <div id="quote-box" class="quote-box" title="Click for another quote">
+        <span id="quote-text"></span>
+      </div>
+
+      <div class="bottom-right">
+        <div class="popover-anchor" id="tasks-wrap">
+          <button id="tasks-btn" class="pill-btn" type="button">Tasks</button>
+          <div id="tasks-popover" class="popover popover-up popover-right hidden">
+            <div class="popover-header">
+              <span>Quick Tasks</span>
+              <button id="tasks-clear-done" class="text-btn" type="button">Clear done</button>
+            </div>
+            <ul id="tasks-list" class="tasks-list"></ul>
+            <form id="task-form" class="task-form">
+              <input id="task-input" type="text" placeholder="New task..." maxlength="80" autocomplete="off">
+            </form>
+          </div>
+        </div>
+
+        <div class="popover-anchor">
+          <button id="settings-btn" class="pill-btn" type="button" title="Settings">⚙</button>
+          <div id="settings-popover" class="popover popover-up popover-right hidden">
+            <div class="popover-header">
+              <span>Dashboard Settings</span>
+            </div>
+            <div class="settings-body">
+              <label class="toggle-row"><input type="checkbox" data-vis="showSearch"> Search bar</label>
+              <label class="toggle-row"><input type="checkbox" data-vis="showLinks"> Quick links</label>
+              <label class="toggle-row"><input type="checkbox" data-vis="showPrayer"> Prayer countdown</label>
+              <label class="toggle-row"><input type="checkbox" data-vis="showFocus"> Daily focus</label>
+              <label class="toggle-row"><input type="checkbox" data-vis="showQuote"> Daily quote</label>
+              <label class="toggle-row"><input type="checkbox" data-vis="showTasks"> Quick tasks</label>
+              <label class="toggle-row"><input id="toggle-24h" type="checkbox"> 24-hour clock</label>
+              <div class="setting-field">
+                <span>Dim overlay</span>
+                <input id="dim-range" type="range" min="0" max="80" value="35">
+              </div>
+              <div class="setting-field">
+                <span>Custom wallpaper URL</span>
+                <div class="inline-row">
+                  <input id="custom-bg-url" type="url" placeholder="https://...">
+                  <button id="apply-bg-url" type="button" class="btn-primary">Set</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="newtab.js"></script>
+</body>
+</html>

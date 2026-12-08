@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "FocusTab — Daily New Tab",
+  "version": "1.0.0",
+  "description": "A clean Momentum-style New Tab dashboard with clock, Hijri date, daily focus, quick tasks, bookmarks, search, and prayer countdown.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.aladhan.com/*"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
