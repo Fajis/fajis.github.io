@@ -1097,15 +1097,16 @@
       });
     });
 
+    function setAddLinkOpen(open) {
+      $('add-link-form').classList.toggle('hidden', !open);
+      $('add-link-toggle').classList.toggle('is-open', open);
+      $('links-list').classList.toggle('hidden', open);
+      $('open-all-links').classList.toggle('hidden', open);
+    }
     $('add-link-toggle').addEventListener('click', () => {
-      const form = $('add-link-form');
-      const isOpen = form.classList.toggle('hidden') === false;
-      $('add-link-toggle').classList.toggle('is-open', isOpen);
+      setAddLinkOpen($('add-link-form').classList.contains('hidden'));
     });
-    $('add-link-cancel').addEventListener('click', () => {
-      $('add-link-form').classList.add('hidden');
-      $('add-link-toggle').classList.remove('is-open');
-    });
+    $('add-link-cancel').addEventListener('click', () => setAddLinkOpen(false));
     $('add-link-form').addEventListener('submit', e => {
       e.preventDefault();
       const title = $('link-title').value.trim();
@@ -1114,8 +1115,7 @@
       state.links.push({ title, url });
       $('link-title').value = '';
       $('link-url').value = '';
-      $('add-link-form').classList.add('hidden');
-      $('add-link-toggle').classList.remove('is-open');
+      setAddLinkOpen(false);
       saveState();
       renderLinks();
     });
