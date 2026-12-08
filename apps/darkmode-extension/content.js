@@ -42,6 +42,11 @@ function onPointerOver(e) {
     target.style.setProperty('background-image', 'none', 'important');
     target.style.setProperty('background-color', '#3e4450', 'important');
     target.style.setProperty('color', '#ffffff', 'important');
+    requestAnimationFrame(() => {
+        if (activeHoverEl === target) {
+            target.querySelectorAll('*').forEach(darkenElement);
+        }
+    });
 }
 
 function resetHover(el) {
