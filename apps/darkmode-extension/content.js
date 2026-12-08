@@ -397,6 +397,12 @@ function darkenElement(el) {
             ? `rgba(255, 255, 255, ${Math.min(0.14, maxAlpha).toFixed(2)})`
             : '#464d59';
         el.style.setProperty('border-color', bdShade, 'important');
+        if ((isInteractive || (tag === 'A' && cs.borderRadius !== '0px')) && !bg && !hasImageBg && !hasGradient) {
+            if (!el.hasAttribute('data-dm-bg')) {
+                el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
+            }
+            el.style.setProperty('background-color', 'rgba(31, 34, 40, 0.82)', 'important');
+        }
     }
 
     if (cs.boxShadow && cs.boxShadow !== 'none') {
