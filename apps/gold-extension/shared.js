@@ -125,7 +125,8 @@ function computeGoldPrice(spotUsd, fxRate, unitKey, purityLabel, metalSymbol = '
 
 function formatGoldValue(value) {
     if (isNaN(value)) return '0.000';
-    return value.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+    const digits = value >= 10000 ? 0 : (value >= 100 ? 2 : 3);
+    return value.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
 
 function formatBadgeValue(value) {
