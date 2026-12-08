@@ -145,7 +145,7 @@
     goldKarat: '24',
     goldCurrency: 'USD',
     goldCache: null,
-    cryptoCoins: ['bitcoin', 'ethereum', 'solana'],
+    cryptoCoin: 'bitcoin',
     cryptoCache: null,
     showWeather: true,
     weatherUnit: 'C',
@@ -573,9 +573,9 @@
   function renderCrypto() {
     const list = $('crypto-list');
     list.innerHTML = '';
-    const active = state.cryptoCoins || ['bitcoin', 'ethereum', 'solana'];
-    document.querySelectorAll('[data-coin]').forEach(cb => {
-      cb.checked = active.includes(cb.dataset.coin);
+    const active = state.cryptoCoin || (state.cryptoCoins && state.cryptoCoins[0]) || 'bitcoin';
+    document.querySelectorAll('[data-coin]').forEach(el => {
+      el.checked = el.dataset.coin === active;
     });
 
     const data = state.cryptoCache && state.cryptoCache.data;
@@ -583,30 +583,23 @@
       $('crypto-summary').textContent = 'Crypto';
       return;
     }
-    const coins = [
-      { id: 'bitcoin', sym: 'BTC' },
-      { id: 'ethereum', sym: 'ETH' },
-      { id: 'solana', sym: 'SOL' },
-      { id: 'ripple', sym: 'XRP' }
-    ].filter(c => active.includes(c.id));
+    const syms = { bitcoin: 'BTC', ethereum: 'ETH', solana: 'SOL', ripple: 'XRP' };
+    const sym = syms[active] || 'BTC';
+    const info = data[active];
+    if (!info) {
+      $('crypto-summary').textContent = sym;
+      return;
+    }
+    const chg = info.usd_24h_change ? ` (${info.usd_24h_change >= 0 ? '+' : ''}${info.usd_24h_change.toFixed(1)}%)` : '';
+    $('crypto-summary').textContent = `${sym} $${Number(info.usd).toLocaleString()}${chg}`;
 
-    const first = coins[0] && data[coins[0].id];
-    $('crypto-summary').textContent = first
-      ? `${coins[0].sym} $${Number(first.usd).toLocaleString()}`
-      : 'Crypto';
-
-    coins.forEach(c => {
-      const info = data[c.id];
-      if (!info) return;
-      const li = document.createElement('li');
-      const left = document.createElement('span');
-      left.textContent = c.sym;
-      const right = document.createElement('span');
-      const chg = info.usd_24h_change ? ` (${info.usd_24h_change >= 0 ? '+' : ''}${info.usd_24h_change.toFixed(1)}%)` : '';
-      right.textContent = `$${Number(info.usd).toLocaleString()}${chg}`;
-      li.append(left, right);
-      list.appendChild(li);
-    });
+    const li = document.createElement('li');
+    const left = document.createElement('span');
+    left.textContent = sym;
+    const right = document.createElement('span');
+    right.textContent = `$${Number(info.usd).toLocaleString()}${chg}`;
+    li.append(left, right);
+    list.appendChild(li);
   }
 
   async function fetchCrypto(force) {
@@ -1057,12 +1050,13 @@
       saveState();
       renderFxAndGold();
     });
-    document.querySelectorAll('[data-coin]').forEach(cb => {
-      cb.addEventListener('change', () => {
-        const list = Array.from(document.querySelectorAll('[data-coin]:checked')).map(el => el.dataset.coin);
-        state.cryptoCoins = list.length ? list : ['bitcoin'];
-        saveState();
-        renderCrypto();
+    document.querySelectorAll('[data-coin]').forEach(el => {
+      el.addEventListener('change', () => {
+        if (el.checked) {
+          state.cryptoCoin = el.dataset.coin;
+          saveState();
+          renderCrypto();
+        }
       });
     });
     $('crypto-refresh').addEventListener('click', () => fetchCrypto(true));

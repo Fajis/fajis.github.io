@@ -418,6 +418,25 @@ body {
   border-color: #f3f4f6;
 }
 
+.toggle-row input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(18, 21, 28, 0.55);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.toggle-row input[type="radio"]:checked {
+  border-color: #f3f4f6;
+  background: radial-gradient(circle, #f3f4f6 42%, transparent 48%);
+}
+
 .focus-item input[type="checkbox"]:checked::after,
 .tasks-list input[type="checkbox"]:checked::after,
 .toggle-row input[type="checkbox"]:checked::after {
