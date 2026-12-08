@@ -30,9 +30,20 @@ let activeHoverEl = null;
 
 const INTERACTIVE_SEL = 'a, button, [role="button"], summary, .nav-link, .menu-item';
 
+function resolveHoverTarget(raw) {
+    const target = raw && raw.closest ? raw.closest(INTERACTIVE_SEL) : null;
+    if (!target) return null;
+    const cs = getComputedStyle(target);
+    const parent = target.parentElement;
+    if (cs.borderRadius === '0px' && parent && getComputedStyle(parent).borderRadius !== '0px') {
+        return parent;
+    }
+    return target;
+}
+
 function onPointerOver(e) {
     if (!isEnabled) return;
-    const target = e.target && e.target.closest ? e.target.closest(INTERACTIVE_SEL) : null;
+    const target = resolveHoverTarget(e.target);
     if (!target || target === activeHoverEl) return;
     if (activeHoverEl) resetHover(activeHoverEl);
     activeHoverEl = target;
@@ -74,15 +85,17 @@ function onPointerOut(e) {
 
 function onPointerDown(e) {
     if (!isEnabled) return;
-    const target = e.target && e.target.closest ? e.target.closest(INTERACTIVE_SEL) : null;
+    const target = resolveHoverTarget(e.target);
     if (target) {
         target.style.setProperty('background-color', '#4a5160', 'important');
+        target.style.setProperty('box-shadow', '0 0 0 2px rgba(255, 255, 255, 0.14)', 'important');
     }
 }
 
 function onPointerUp() {
     if (!isEnabled || !activeHoverEl) return;
     activeHoverEl.style.setProperty('background-color', '#3e4450', 'important');
+    activeHoverEl.style.setProperty('box-shadow', 'none', 'important');
 }
 
 function scheduleDarken(node) {
@@ -446,6 +459,9 @@ function updateBaseStyle(enabled, settings) {
         }
         a {
             color: #f3f4f6 !important;
+        }
+        *:focus, *:focus-visible {
+            outline-color: #6b7280 !important;
         }
         input, textarea, select {
             background-color: #3c424d !important;
