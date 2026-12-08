@@ -164,7 +164,6 @@
   };
 
   let state = { ...DEFAULTS };
-  let guideStep = 0;
   let particles = [];
   let ripples = [];
   let particleMode = 'stars';
@@ -895,25 +894,12 @@
     });
   }
 
-  function showGuideStep(step) {
-    guideStep = Math.max(0, Math.min(3, step));
-    document.querySelectorAll('.guide-tab').forEach(el => {
-      el.classList.toggle('active', Number(el.dataset.tab) === guideStep);
-    });
-    document.querySelectorAll('.guide-pane').forEach(el => {
-      el.classList.toggle('hidden', Number(el.dataset.pane) !== guideStep);
-    });
-    const nextBtn = $('guide-next');
-    if (nextBtn) nextBtn.classList.toggle('hidden', guideStep === 3);
-  }
-
   function openGuide() {
     $('guide-name').value = state.name === 'Friend' ? '' : state.name;
     $('guide-24h').checked = Boolean(state.use24h);
     syncLocationInputs();
     $('guide-detect-status').textContent = '';
     renderGuideThemes();
-    showGuideStep(0);
     $('hero-main').classList.add('hidden');
     $('guide-strip').classList.remove('hidden');
   }
@@ -1204,9 +1190,6 @@
       if ($('guide-strip').classList.contains('hidden')) openGuide();
       else finishGuide();
     });
-    document.querySelectorAll('.guide-tab').forEach(btn => {
-      btn.addEventListener('click', () => showGuideStep(Number(btn.dataset.tab)));
-    });
     $('guide-name').addEventListener('input', () => {
       const val = $('guide-name').value.trim() || 'Friend';
       state.name = val;
@@ -1220,7 +1203,6 @@
       renderPrayerUI();
       renderVisibility();
     });
-    $('guide-next').addEventListener('click', () => showGuideStep(guideStep + 1));
     $('guide-done').addEventListener('click', finishGuide);
   }
 

@@ -206,7 +206,7 @@
               <div class="gold-row-3">
                 <select id="gold-unit" aria-label="Weight unit"><option value="g">g</option><option value="8g">Pavan (8g)</option><option value="tola">Tola</option><option value="10g">10g</option><option value="oz">oz</option><option value="kg">kg</option></select>
                 <select id="gold-karat" aria-label="Gold karat"><option value="24">24K</option><option value="22">22K</option><option value="21">21K</option><option value="18">18K</option></select>
-                <select id="gold-currency" aria-label="Currency"><option value="USD">USD</option><option value="SAR">SAR</option><option value="AED">AED</option><option value="BHD">BHD</option><option value="EUR">EUR</option><option value="GBP">GBP</option></select>
+                <select id="gold-currency" aria-label="Currency"><option value="USD">USD</option><option value="SAR">SAR</option><option value="AED">AED</option><option value="BHD">BHD</option><option value="INR">INR</option><option value="EUR">EUR</option><option value="GBP">GBP</option></select>
               </div>
             </div>
           </div>
@@ -244,48 +244,47 @@
           <p class="guide-subtitle">Set up your name, background, and city in seconds.</p>
         </div>
 
-        <div class="guide-tabs">
-          <button type="button" class="guide-tab active" data-tab="0">1. Name &amp; Time</button>
-          <button type="button" class="guide-tab" data-tab="1">2. Background</button>
-          <button type="button" class="guide-tab" data-tab="2">3. City</button>
-          <button type="button" class="guide-tab" data-tab="3">4. Tips</button>
-        </div>
-
-        <div class="guide-pane" data-pane="0">
-          <input id="guide-name" type="text" placeholder="Your name" maxlength="28">
-          <label class="toggle-row"><input id="guide-24h" type="checkbox" checked> 24-hour clock</label>
-          <div class="guide-hint">Click the clock or your name anytime to change it.</div>
-        </div>
-
-        <div class="guide-pane hidden" data-pane="1">
-          <div id="guide-themes" class="guide-swatches"></div>
-          <div class="guide-hint">Move your mouse or click the sky to play with the stars.</div>
-        </div>
-
-        <div class="guide-pane hidden" data-pane="2">
-          <input id="guide-city" type="text" placeholder="City">
-          <select id="guide-country" aria-label="Country"></select>
-          <button id="guide-detect" class="pill-btn" type="button">Find my city</button>
-          <div id="guide-detect-status" class="guide-hint"></div>
-        </div>
-
-        <div class="guide-pane guide-tips hidden" data-pane="3">
-          <div class="guide-tip">
-            <span class="guide-tip-kicker">Pills &amp; Order</span>
-            <span>Click FX, Gold, or Crypto to change settings or use ← → to arrange them.</span>
+        <div class="guide-sections">
+          <div class="guide-section">
+            <span class="guide-label">Name &amp; Clock</span>
+            <div class="guide-row">
+              <input id="guide-name" type="text" placeholder="Your name" maxlength="28">
+              <label class="toggle-row"><input id="guide-24h" type="checkbox" checked> 24-hour clock</label>
+            </div>
           </div>
-          <div class="guide-tip">
-            <span class="guide-tip-kicker">Today&apos;s Goal</span>
-            <span>Type one goal for today. Click the text to mark it done, or × to clear.</span>
+
+          <div class="guide-section">
+            <span class="guide-label">Background</span>
+            <div id="guide-themes" class="guide-swatches"></div>
           </div>
-          <div class="guide-tip">
-            <span class="guide-tip-kicker">Customize</span>
-            <span>Click ⚙ at the bottom-right to hide/show widgets or upload your own photo.</span>
+
+          <div class="guide-section">
+            <span class="guide-label">City</span>
+            <div class="guide-row">
+              <input id="guide-city" type="text" placeholder="City">
+              <select id="guide-country" aria-label="Country"></select>
+              <button id="guide-detect" class="pill-btn" type="button">Find my city</button>
+              <span id="guide-detect-status" class="guide-hint"></span>
+            </div>
+          </div>
+
+          <div class="guide-tips">
+            <div class="guide-tip">
+              <span class="guide-tip-kicker">Pills &amp; Order</span>
+              <span>Click FX, Gold, or Crypto to change settings or use ← → to arrange them.</span>
+            </div>
+            <div class="guide-tip">
+              <span class="guide-tip-kicker">Today&apos;s Goal</span>
+              <span>Type one goal for today. Click the text to mark it done, or × to clear.</span>
+            </div>
+            <div class="guide-tip">
+              <span class="guide-tip-kicker">Customize</span>
+              <span>Click ⚙ at the bottom-right to hide/show widgets or upload your own photo.</span>
+            </div>
           </div>
         </div>
 
         <div class="guide-footer">
-          <button type="button" id="guide-next" class="pill-btn">Next →</button>
           <button type="button" id="guide-done" class="btn-primary guide-done-btn">Done</button>
         </div>
       </div>
