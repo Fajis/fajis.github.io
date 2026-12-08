@@ -399,16 +399,19 @@ html, body {
   background: #353b47;
   border: 1px solid var(--border);
   color: var(--fg);
-  border-radius: 8px;
-  padding: 7px 12px;
-  font-size: 12px;
+  border-radius: 999px;
+  padding: 7px 15px;
+  font-size: 13px;
   font-weight: 500;
+  line-height: 1.2;
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
 }
 
 .btn-primary:hover {
   background: #454d5c;
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
 }
 
 .add-link-form, .prayer-city-row, .settings-body {
@@ -430,7 +433,8 @@ html, body {
 .popover input[type="url"],
 .popover input[type="number"],
 .popover select,
-.guide-card input[type="text"] {
+.guide-card input[type="text"],
+.guide-card select {
   width: 100%;
   background: rgba(0, 0, 0, 0.32);
   border: 1px solid var(--border);
@@ -439,6 +443,26 @@ html, body {
   padding: 7px 9px;
   font-size: 12px;
   outline: none;
+}
+
+.popover select option,
+.guide-card select option {
+  background: var(--surface-solid);
+  color: var(--fg);
+}
+
+.guide-loc-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.detect-status {
+  font-size: 11.5px;
+  color: var(--fg-muted);
+  min-height: 14px;
+  margin-top: 4px;
 }
 
 .links-list, .tasks-list, .prayer-list {

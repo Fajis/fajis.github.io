@@ -60,8 +60,12 @@
             </div>
             <div class="prayer-city-row">
               <input id="prayer-city" type="text" placeholder="City (e.g. Riyadh)">
-              <input id="prayer-country" type="text" placeholder="Country (e.g. Saudi Arabia)">
-              <button id="prayer-save" class="btn-primary" type="button">Set</button>
+              <select id="prayer-country" aria-label="Country"></select>
+              <div class="inline-row">
+                <button id="prayer-detect" class="pill-btn" type="button">Auto-detect</button>
+                <button id="prayer-save" class="btn-primary" type="button">Set</button>
+              </div>
+              <div id="prayer-detect-status" class="detect-status"></div>
             </div>
             <ul id="prayer-list" class="prayer-list"></ul>
           </div>
@@ -295,10 +299,12 @@
       <div class="guide-step hidden" data-step="2">
         <h2>Quick Tour &amp; Location</h2>
         <p class="guide-sub">Set your city for live Prayer Times and see where everything lives:</p>
-        <div class="inline-row">
+        <div class="guide-loc-row">
           <input id="guide-city" type="text" placeholder="City (e.g. Riyadh)">
-          <input id="guide-country" type="text" placeholder="Country (e.g. Saudi Arabia)">
+          <select id="guide-country" aria-label="Country"></select>
+          <button id="guide-detect" class="pill-btn" type="button">Auto-detect</button>
         </div>
+        <div id="guide-detect-status" class="detect-status"></div>
         <div class="tour-grid">
           <div class="tour-item"><strong>Top Bar</strong><span>Quick Links, Multi-Search &amp; Prayer Countdown</span></div>
           <div class="tour-item"><strong>Center</strong><span>Click clock for 12h/24h · Set Daily Focus</span></div>

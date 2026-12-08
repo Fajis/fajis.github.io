@@ -78,6 +78,42 @@
     'Start where you are. Use what you have. Do what you can.'
   ];
 
+  const COUNTRIES = [
+    'Afghanistan', 'Albania', 'Algeria', 'Argentina', 'Australia', 'Austria',
+    'Bahrain', 'Bangladesh', 'Belgium', 'Bosnia and Herzegovina', 'Brazil', 'Brunei',
+    'Canada', 'China', 'Denmark', 'Egypt', 'Finland', 'France', 'Germany',
+    'Greece', 'India', 'Indonesia', 'Iran', 'Iraq', 'Ireland', 'Italy',
+    'Japan', 'Jordan', 'Kazakhstan', 'Kenya', 'Kuwait', 'Lebanon', 'Libya',
+    'Malaysia', 'Maldives', 'Morocco', 'Netherlands', 'New Zealand', 'Nigeria',
+    'Norway', 'Oman', 'Pakistan', 'Palestine', 'Philippines', 'Poland', 'Portugal',
+    'Qatar', 'Russia', 'Saudi Arabia', 'Senegal', 'Singapore', 'Somalia',
+    'South Africa', 'South Korea', 'Spain', 'Sudan', 'Sweden', 'Switzerland',
+    'Syria', 'Thailand', 'Tunisia', 'Turkey', 'United Arab Emirates',
+    'United Kingdom', 'United States', 'Uzbekistan', 'Yemen'
+  ];
+
+  const TIMEZONE_FALLBACKS = {
+    'Asia/Riyadh': ['Riyadh', 'Saudi Arabia'],
+    'Asia/Bahrain': ['Manama', 'Bahrain'],
+    'Asia/Dubai': ['Dubai', 'United Arab Emirates'],
+    'Asia/Qatar': ['Doha', 'Qatar'],
+    'Asia/Kuwait': ['Kuwait City', 'Kuwait'],
+    'Asia/Muscat': ['Muscat', 'Oman'],
+    'Africa/Cairo': ['Cairo', 'Egypt'],
+    'Asia/Amman': ['Amman', 'Jordan'],
+    'Asia/Beirut': ['Beirut', 'Lebanon'],
+    'Europe/Istanbul': ['Istanbul', 'Turkey'],
+    'Europe/London': ['London', 'United Kingdom'],
+    'Asia/Karachi': ['Karachi', 'Pakistan'],
+    'Asia/Kolkata': ['New Delhi', 'India'],
+    'Asia/Dhaka': ['Dhaka', 'Bangladesh'],
+    'Asia/Jakarta': ['Jakarta', 'Indonesia'],
+    'Asia/Kuala_Lumpur': ['Kuala Lumpur', 'Malaysia'],
+    'America/New_York': ['New York', 'United States'],
+    'America/Los_Angeles': ['Los Angeles', 'United States'],
+    'America/Toronto': ['Toronto', 'Canada']
+  };
+
   const DEFAULTS = {
     guideSeen: false,
     name: 'Friend',
@@ -477,10 +513,98 @@
     return Number.isFinite(h) && Number.isFinite(m) ? h * 60 + m : null;
   }
 
+  function setCountrySelectValue(sel, country) {
+    if (!sel || !country) return;
+    const norm = country.trim().toLowerCase();
+    const match = Array.from(sel.options).find(o => o.value.toLowerCase() === norm);
+    if (match) {
+      sel.value = match.value;
+    } else {
+      const opt = document.createElement('option');
+      opt.value = country.trim();
+      opt.textContent = country.trim();
+      sel.appendChild(opt);
+      sel.value = opt.value;
+    }
+  }
+
+  function populateCountrySelects() {
+    [$('prayer-country'), $('guide-country')].forEach(sel => {
+      if (!sel) return;
+      sel.innerHTML = '';
+      COUNTRIES.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        sel.appendChild(opt);
+      });
+    });
+  }
+
+  function syncLocationInputs() {
+    $('prayer-city').value = state.prayerCity;
+    $('guide-city').value = state.prayerCity;
+    setCountrySelectValue($('prayer-country'), state.prayerCountry);
+    setCountrySelectValue($('guide-country'), state.prayerCountry);
+  }
+
+  async function detectLocation(useGeo, statusId) {
+    const statusEl = statusId ? $(statusId) : null;
+    if (statusEl) statusEl.textContent = 'Detecting location...';
+
+    let city = '';
+    let country = '';
+
+    if (useGeo && typeof navigator !== 'undefined' && navigator.geolocation) {
+      try {
+        const pos = await new Promise((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 6000, maximumAge: 300000 });
+        });
+        const { latitude, longitude } = pos.coords;
+        const res = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`);
+        if (res.ok) {
+          const data = await res.json();
+          city = data.city || data.locality || data.principalSubdivision || '';
+          country = data.countryName || '';
+        }
+      } catch { /* fallback to IP */ }
+    }
+
+    if (!city || !country) {
+      try {
+        const res = await fetch('https://ipapi.co/json/');
+        if (res.ok) {
+          const data = await res.json();
+          city = city || data.city || '';
+          country = country || data.country_name || '';
+        }
+      } catch { /* fallback to timezone */ }
+    }
+
+    if (!city || !country) {
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (TIMEZONE_FALLBACKS[tz]) {
+          [city, country] = TIMEZONE_FALLBACKS[tz];
+        }
+      } catch { /* ignore */ }
+    }
+
+    if (city && country) {
+      state.prayerCity = city;
+      state.prayerCountry = country;
+      saveState();
+      syncLocationInputs();
+      fetchPrayerTimes(true);
+      if (statusEl) statusEl.textContent = `Detected: ${city}, ${country}`;
+    } else if (statusEl) {
+      statusEl.textContent = 'Could not detect automatically — please select manually.';
+    }
+  }
+
   function renderPrayerUI() {
     const cache = state.prayerCache;
-    $('prayer-city').value = state.prayerCity;
-    $('prayer-country').value = state.prayerCountry;
+    syncLocationInputs();
     $('prayer-location-label').textContent = state.prayerCity || 'Prayer Times';
 
     const list = $('prayer-list');
@@ -588,8 +712,8 @@
   function openGuide() {
     $('guide-name').value = state.name === 'Friend' ? '' : state.name;
     $('guide-24h').checked = Boolean(state.use24h);
-    $('guide-city').value = state.prayerCity;
-    $('guide-country').value = state.prayerCountry;
+    syncLocationInputs();
+    $('guide-detect-status').textContent = '';
     renderGuideThemes();
     showGuideStep(0);
     $('guide-modal').classList.remove('hidden');
@@ -603,10 +727,11 @@
     }
     state.use24h = $('guide-24h').checked;
     state.prayerCity = $('guide-city').value.trim() || state.prayerCity;
-    state.prayerCountry = $('guide-country').value.trim() || state.prayerCountry;
+    state.prayerCountry = $('guide-country').value || state.prayerCountry;
     state.guideSeen = true;
     saveState();
     $('guide-modal').classList.add('hidden');
+    syncLocationInputs();
     renderClockAndGreeting();
     renderVisibility();
     fetchPrayerTimes(true);
@@ -771,10 +896,13 @@
 
     $('prayer-save').addEventListener('click', () => {
       state.prayerCity = $('prayer-city').value.trim() || 'Riyadh';
-      state.prayerCountry = $('prayer-country').value.trim() || 'Saudi Arabia';
+      state.prayerCountry = $('prayer-country').value || 'Saudi Arabia';
       saveState();
+      syncLocationInputs();
       fetchPrayerTimes(true);
     });
+    $('prayer-detect').addEventListener('click', () => detectLocation(true, 'prayer-detect-status'));
+    $('guide-detect').addEventListener('click', () => detectLocation(true, 'guide-detect-status'));
     $('prayer-refresh').addEventListener('click', () => fetchPrayerTimes(true));
 
     document.querySelectorAll('[data-vis]').forEach(cb => {
@@ -831,6 +959,7 @@
   }
 
   async function init() {
+    populateCountrySelects();
     state = await loadState();
     $('greeting-name').textContent = state.name || 'Friend';
     $('search-engine').value = state.searchEngine || DEFAULTS.searchEngine;
@@ -847,11 +976,14 @@
     renderCrypto();
     bindEvents();
 
-    fetchPrayerTimes(false);
+    if (!state.guideSeen) {
+      openGuide();
+      detectLocation(false, 'guide-detect-status');
+    } else {
+      fetchPrayerTimes(false);
+    }
     fetchFxAndGold(false);
     fetchCrypto(false);
-
-    if (!state.guideSeen) openGuide();
 
     setInterval(() => {
       renderClockAndGreeting();

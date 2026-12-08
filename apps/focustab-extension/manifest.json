@@ -10,7 +10,9 @@
     "https://api.aladhan.com/*",
     "https://open.er-api.com/*",
     "https://api.coingecko.com/*",
-    "https://api.gold-api.com/*"
+    "https://api.gold-api.com/*",
+    "https://api.bigdatacloud.net/*",
+    "https://ipapi.co/*"
   ],
   "chrome_url_overrides": {
     "newtab": "newtab.html"
