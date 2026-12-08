@@ -16,7 +16,7 @@
     <!-- Top Bar -->
     <header class="top-bar anim-in" style="--delay: 0.05s">
       <div id="zone-tl" class="drop-zone top-left" data-zone="tl">
-        <div class="popover-anchor widget-item" id="links-wrap" data-widget="links" draggable="true">
+        <div class="popover-anchor widget-item" id="links-wrap" data-widget="links">
           <button id="links-btn" class="pill-btn icon-pill" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             <span>Links</span>
@@ -35,7 +35,7 @@
           </div>
         </div>
 
-        <form id="search-form" class="search-pill widget-item" data-widget="search" draggable="true">
+        <form id="search-form" class="search-pill widget-item" data-widget="search">
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <select id="search-engine" class="search-engine" aria-label="Search engine">
             <option value="https://www.google.com/search?q=">Google</option>
@@ -49,8 +49,8 @@
       </div>
 
       <div id="zone-tr" class="drop-zone top-right" data-zone="tr">
-        <div id="date-pill" class="pill-static widget-item" data-widget="date" draggable="true"></div>
-        <div class="popover-anchor widget-item" id="prayer-wrap" data-widget="prayer" draggable="true">
+        <div id="date-pill" class="pill-static widget-item" data-widget="date"></div>
+        <div class="popover-anchor widget-item" id="prayer-wrap" data-widget="prayer">
           <button id="prayer-btn" class="pill-btn icon-pill" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             <span id="prayer-summary">Prayer</span>
@@ -163,7 +163,6 @@
         </div>
 
         <div class="guide-pane guide-tips hidden" data-pane="3">
-          <div class="guide-tip"><strong>Move cards:</strong> Drag any card (FX, Gold, Crypto, Tasks, Dark Mode) to any corner.</div>
           <div class="guide-tip"><strong>Card settings:</strong> Click ⚙ on any card to customize it, or ⚙ in the corner to hide/show cards.</div>
           <div class="guide-tip"><strong>Daily goal:</strong> Type one main goal for today and check it off when done.</div>
         </div>
@@ -174,7 +173,7 @@
     <footer class="bottom-bar anim-in" style="--delay: 0.34s">
       <div id="zone-bl" class="drop-zone bottom-left" data-zone="bl">
         <!-- FX Card -->
-        <div class="widget-card widget-item" id="fx-wrap" data-widget="fx" draggable="true">
+        <div class="widget-card widget-item" id="fx-wrap" data-widget="fx">
           <div class="card-inner">
             <div class="card-front">
               <div class="card-head">
@@ -210,7 +209,7 @@
         </div>
 
         <!-- Gold Card -->
-        <div class="widget-card widget-item" id="gold-wrap" data-widget="gold" draggable="true">
+        <div class="widget-card widget-item" id="gold-wrap" data-widget="gold">
           <div class="card-inner">
             <div class="card-front">
               <div class="card-head">
@@ -248,7 +247,7 @@
 
       <div id="zone-br" class="drop-zone bottom-right" data-zone="br">
         <!-- Crypto Card -->
-        <div class="widget-card widget-item" id="crypto-wrap" data-widget="crypto" draggable="true">
+        <div class="widget-card widget-item" id="crypto-wrap" data-widget="crypto">
           <div class="card-inner">
             <div class="card-front">
               <div class="card-head">
@@ -276,7 +275,7 @@
         </div>
 
         <!-- Tasks Card -->
-        <div class="widget-card widget-item" id="tasks-wrap" data-widget="tasks" draggable="true">
+        <div class="widget-card widget-item" id="tasks-wrap" data-widget="tasks">
           <div class="card-inner">
             <div class="card-front">
               <div class="card-head">
@@ -301,34 +300,6 @@
           </div>
         </div>
 
-        <!-- Dark Mode Card -->
-        <div class="widget-card widget-item" id="darkmode-wrap" data-widget="darkmode" draggable="true">
-          <div class="card-inner">
-            <div class="card-front">
-              <div class="card-head">
-                <span class="card-title">Dark Mode</span>
-                <div class="inline-row">
-                  <button id="dm-reset" class="text-btn" type="button">Reset</button>
-                  <button class="icon-btn widget-flip-btn" type="button" title="Dark Mode settings">⚙</button>
-                </div>
-              </div>
-              <div class="setting-field">
-                <span>Brightness <span id="dm-b-val">100</span>%</span>
-                <input id="dm-brightness" type="range" min="60" max="125" value="100">
-              </div>
-            </div>
-            <div class="card-back">
-              <div class="card-head">
-                <span class="card-title">Dark Mode</span>
-                <button class="text-btn widget-flip-btn" type="button">Done</button>
-              </div>
-              <div class="setting-field"><span>Contrast <span id="dm-c-val">100</span>%</span><input id="dm-contrast" type="range" min="75" max="125" value="100"></div>
-              <div class="setting-field"><span>Warmth <span id="dm-s-val">0</span>%</span><input id="dm-sepia" type="range" min="0" max="60" value="0"></div>
-              <a class="dm-ext-link" href="https://fajis.github.io/downloads/smart-dark-mode-extension.zip" target="_blank" rel="noopener">Get Smart Dark Mode ↗</a>
-            </div>
-          </div>
-        </div>
-
         <button id="open-guide-btn" class="pill-btn icon-pill" type="button" title="Open Quick Guide">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
           <span>Guide</span>
@@ -340,8 +311,7 @@
           <div id="settings-popover" class="popover popover-up popover-right hidden">
             <div class="popover-header">
               <span>Show / Hide Widgets</span>
-              <button id="reset-layout-btn" class="text-btn" type="button">Reset positions</button>
-            </div>
+              </div>
             <div class="settings-body">
               <div class="widget-toggles-grid">
                 <label class="toggle-row"><input type="checkbox" data-vis="showSearch"> Search</label>
@@ -354,11 +324,9 @@
                 <label class="toggle-row"><input type="checkbox" data-vis="showGold"> Gold</label>
                 <label class="toggle-row"><input type="checkbox" data-vis="showCrypto"> Crypto</label>
                 <label class="toggle-row"><input type="checkbox" data-vis="showTasks"> Tasks</label>
-                <label class="toggle-row"><input type="checkbox" data-vis="showDarkMode"> Dark Mode</label>
                 <label class="toggle-row"><input type="checkbox" data-vis="showQuote"> Quote</label>
                 <label class="toggle-row"><input id="toggle-24h" type="checkbox"> 24h clock</label>
               </div>
-              <div class="guide-hint">Drag any card or pill to any corner.</div>
               <div class="setting-field">
                 <span>Darkness</span>
                 <input id="dim-range" type="range" min="0" max="80" value="28">

@@ -151,9 +151,6 @@
     cryptoCoins: ['bitcoin', 'ethereum', 'solana'],
     cryptoCache: null,
     tasksHideDone: false,
-    dmBrightness: 100,
-    dmContrast: 100,
-    dmSepia: 0,
     showWeather: true,
     weatherUnit: 'C',
     weatherCache: null,
@@ -166,14 +163,7 @@
     showGold: true,
     showCrypto: true,
     showTasks: true,
-    showDarkMode: true,
-    showQuote: true,
-    widgetLayout: {
-      tl: ['links', 'search'],
-      tr: ['date', 'prayer'],
-      bl: ['fx', 'gold'],
-      br: ['crypto', 'tasks', 'darkmode']
-    }
+    showQuote: true
   };
 
   let state = { ...DEFAULTS };
@@ -475,102 +465,6 @@
     });
   }
 
-  function applyWidgetLayout() {
-    const layout = state.widgetLayout || DEFAULTS.widgetLayout;
-    if (layout.dock && layout.dock.length) {
-      layout.bl = [...new Set([...(layout.bl || []), ...layout.dock.filter(w => w === 'fx' || w === 'gold')])];
-      layout.br = [...new Set([...(layout.br || []), ...layout.dock.filter(w => w !== 'fx' && w !== 'gold')])];
-      delete layout.dock;
-    }
-    const zones = {
-      tl: $('zone-tl'),
-      tr: $('zone-tr'),
-      bl: $('zone-bl'),
-      br: $('zone-br')
-    };
-    const items = {};
-    document.querySelectorAll('.widget-item[data-widget]').forEach(el => {
-      items[el.dataset.widget] = el;
-    });
-    for (const [zKey, ids] of Object.entries(layout)) {
-      const zoneEl = zones[zKey];
-      if (!zoneEl || !Array.isArray(ids)) continue;
-      ids.forEach(id => {
-        if (items[id]) {
-          if (zKey === 'bl') {
-            zoneEl.insertBefore(items[id], $('bg-next'));
-          } else if (zKey === 'br') {
-            zoneEl.insertBefore(items[id], $('open-guide-btn'));
-          } else {
-            zoneEl.appendChild(items[id]);
-          }
-          delete items[id];
-        }
-      });
-    }
-    Object.values(items).forEach(el => zones.br && zones.br.insertBefore(el, $('open-guide-btn')));
-  }
-
-  function setupDragAndDrop() {
-    let draggedId = null;
-    const allZones = document.querySelectorAll('.drop-zone[data-zone]');
-
-    document.querySelectorAll('.widget-item[data-widget]').forEach(item => {
-      item.addEventListener('dragstart', e => {
-        if (e.target.closest('input, select')) {
-          e.preventDefault();
-          return;
-        }
-        draggedId = item.dataset.widget;
-        item.classList.add('dragging');
-        closeAllPopovers(null);
-        allZones.forEach(z => z.classList.add('drag-active'));
-        e.dataTransfer.effectAllowed = 'move';
-        e.dataTransfer.setData('text/plain', draggedId);
-      });
-
-      item.addEventListener('dragend', () => {
-        item.classList.remove('dragging');
-        allZones.forEach(z => z.classList.remove('drag-active', 'drag-over'));
-        draggedId = null;
-      });
-    });
-
-    allZones.forEach(zone => {
-      zone.addEventListener('dragover', e => {
-        if (!draggedId) return;
-        e.preventDefault();
-        e.dataTransfer.dropEffect = 'move';
-        zone.classList.add('drag-over');
-      });
-
-      zone.addEventListener('dragleave', e => {
-        if (!zone.contains(e.relatedTarget)) {
-          zone.classList.remove('drag-over');
-        }
-      });
-
-      zone.addEventListener('drop', e => {
-        e.preventDefault();
-        zone.classList.remove('drag-over');
-        const id = draggedId || e.dataTransfer.getData('text/plain');
-        const targetZone = zone.dataset.zone;
-        if (!id || !targetZone) return;
-
-        const nextLayout = JSON.parse(JSON.stringify(state.widgetLayout || DEFAULTS.widgetLayout));
-        for (const key of Object.keys(nextLayout)) {
-          nextLayout[key] = (nextLayout[key] || []).filter(w => w !== id);
-        }
-        if (!nextLayout[targetZone]) nextLayout[targetZone] = [];
-        nextLayout[targetZone].push(id);
-
-        state.widgetLayout = nextLayout;
-        saveState();
-        applyWidgetLayout();
-      });
-    });
-  }
-
   function renderVisibility() {
     $('search-form').classList.toggle('hidden', !state.showSearch);
     $('links-wrap').classList.toggle('hidden', !state.showLinks);
@@ -582,7 +476,6 @@
     $('gold-wrap').classList.toggle('hidden', !state.showGold);
     $('crypto-wrap').classList.toggle('hidden', !state.showCrypto);
     $('tasks-wrap').classList.toggle('hidden', !state.showTasks);
-    $('darkmode-wrap').classList.toggle('hidden', !state.showDarkMode);
     $('quote-box').classList.toggle('hidden', !state.showQuote);
 
     document.querySelectorAll('[data-vis]').forEach(cb => {
@@ -992,21 +885,6 @@
     renderPrayerUI();
   }
 
-  function renderDarkModeFilter() {
-    const b = state.dmBrightness ?? 100;
-    const c = state.dmContrast ?? 100;
-    const s = state.dmSepia ?? 0;
-    document.documentElement.style.filter = (b === 100 && c === 100 && s === 0)
-      ? ''
-      : `brightness(${b}%) contrast(${c}%) sepia(${s}%)`;
-    $('dm-brightness').value = b;
-    $('dm-contrast').value = c;
-    $('dm-sepia').value = s;
-    $('dm-b-val').textContent = b;
-    $('dm-c-val').textContent = c;
-    $('dm-s-val').textContent = s;
-  }
-
   /* Non-modal Floating Guide Strip */
   function renderGuideThemes() {
     const wrap = $('guide-themes');
@@ -1325,29 +1203,6 @@
       reader.readAsDataURL(file);
     });
 
-    $('dm-brightness').addEventListener('input', () => {
-      state.dmBrightness = Number($('dm-brightness').value);
-      saveState();
-      renderDarkModeFilter();
-    });
-    $('dm-contrast').addEventListener('input', () => {
-      state.dmContrast = Number($('dm-contrast').value);
-      saveState();
-      renderDarkModeFilter();
-    });
-    $('dm-sepia').addEventListener('input', () => {
-      state.dmSepia = Number($('dm-sepia').value);
-      saveState();
-      renderDarkModeFilter();
-    });
-    $('dm-reset').addEventListener('click', () => {
-      state.dmBrightness = 100;
-      state.dmContrast = 100;
-      state.dmSepia = 0;
-      saveState();
-      renderDarkModeFilter();
-    });
-
     $('open-guide-btn').addEventListener('click', () => {
       if ($('guide-strip').classList.contains('hidden')) openGuide();
       else $('guide-strip').classList.add('hidden');
@@ -1368,11 +1223,6 @@
       renderVisibility();
     });
     $('guide-done').addEventListener('click', finishGuide);
-    $('reset-layout-btn').addEventListener('click', () => {
-      state.widgetLayout = JSON.parse(JSON.stringify(DEFAULTS.widgetLayout));
-      saveState();
-      applyWidgetLayout();
-    });
   }
 
   async function init() {
@@ -1384,13 +1234,10 @@
 
     renderClockAndGreeting();
     renderBackground();
-    renderDarkModeFilter();
     renderFocus();
     renderLinks();
     renderTasks();
-    applyWidgetLayout();
     renderVisibility();
-    setupDragAndDrop();
     renderPrayerUI();
     renderWeather();
     renderFxAndGold();
