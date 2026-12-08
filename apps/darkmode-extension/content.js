@@ -262,13 +262,14 @@ function recolorShadow(shadowStr) {
 
 function darkenElement(el) {
     if (!el || el.nodeType !== 1) return;
-    const tag = el.tagName;
+    const tag = el.tagName ? el.tagName.toUpperCase() : '';
     if (tag === 'IMG' || tag === 'VIDEO' || tag === 'CANVAS' || tag === 'PICTURE' || tag === 'IFRAME') return;
+    if (typeof SVGElement !== 'undefined' && el instanceof SVGElement && tag !== 'SVG') return;
 
     if (tag === 'SVG') {
         const w = el.clientWidth || parseFloat(el.getAttribute('width')) || 0;
         const h = el.clientHeight || parseFloat(el.getAttribute('height')) || 0;
-        if (w > 0 && w <= 48 && h > 0 && h <= 48) {
+        if (w > 0 && w <= 64 && h > 0 && h <= 64) {
             const csSvg = getComputedStyle(el);
             const cSvg = parseColor(csSvg.color);
             if (cSvg && cSvg.lum < 0.45) {
@@ -350,7 +351,11 @@ function darkenElement(el) {
                 el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
             }
             let shade;
-            if (bg.a < 0.95) {
+            if (bg.lum < 0.4 && el.offsetWidth > 0 && el.offsetHeight > 0 &&
+                Math.min(el.offsetWidth, el.offsetHeight) <= 16 &&
+                Math.max(el.offsetWidth, el.offsetHeight) <= 80 && !el.textContent.trim()) {
+                shade = `rgba(226, 229, 234, ${Math.max(0.45, bg.a).toFixed(2)})`;
+            } else if (bg.a < 0.95) {
                 shade = `rgba(31, 34, 40, ${bg.a.toFixed(2)})`;
             } else if (el === document.body || el === document.documentElement) {
                 shade = '#16181c';
