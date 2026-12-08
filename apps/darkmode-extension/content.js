@@ -37,7 +37,9 @@ function onPointerOver(e) {
     if (activeHoverEl) resetHover(activeHoverEl);
     activeHoverEl = target;
     target.setAttribute('data-dm-pre-hover-bg', target.style.getPropertyValue('background-color'));
+    target.setAttribute('data-dm-pre-hover-bgimg', target.style.getPropertyValue('background-image'));
     target.setAttribute('data-dm-pre-hover-fg', target.style.getPropertyValue('color'));
+    target.style.setProperty('background-image', 'none', 'important');
     target.style.setProperty('background-color', '#3e4450', 'important');
     target.style.setProperty('color', '#ffffff', 'important');
 }
@@ -45,12 +47,16 @@ function onPointerOver(e) {
 function resetHover(el) {
     if (!el || !el.hasAttribute('data-dm-pre-hover-bg')) return;
     const prevBg = el.getAttribute('data-dm-pre-hover-bg');
+    const prevBgImg = el.getAttribute('data-dm-pre-hover-bgimg');
     const prevFg = el.getAttribute('data-dm-pre-hover-fg');
     if (prevBg) el.style.setProperty('background-color', prevBg, 'important');
     else el.style.removeProperty('background-color');
+    if (prevBgImg) el.style.setProperty('background-image', prevBgImg, 'important');
+    else el.style.removeProperty('background-image');
     if (prevFg) el.style.setProperty('color', prevFg, 'important');
     else el.style.removeProperty('color');
     el.removeAttribute('data-dm-pre-hover-bg');
+    el.removeAttribute('data-dm-pre-hover-bgimg');
     el.removeAttribute('data-dm-pre-hover-fg');
 }
 
