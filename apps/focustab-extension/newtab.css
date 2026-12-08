@@ -1,7 +1,7 @@
 :root {
   --fg: #f3f4f6;
   --fg-muted: rgba(243, 244, 246, 0.72);
-  --surface: rgba(20, 23, 30, 0.82);
+  --surface: rgba(16, 19, 26, 0.96);
   --surface-solid: #1b1f27;
   --border: rgba(255, 255, 255, 0.14);
   --hover: rgba(255, 255, 255, 0.12);
