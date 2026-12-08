@@ -85,9 +85,6 @@
               </div>
             </div>
             <div id="prayer-settings" class="widget-settings hidden">
-              <button id="prayer-detect" class="pill-btn" type="button">Detect</button>
-              <select id="prayer-country" aria-label="Country"></select>
-              <input id="prayer-city" type="text" placeholder="City">
               <select id="prayer-method" aria-label="Calculation method">
                 <option value="4">Umm Al-Qura (Makkah)</option>
                 <option value="2">ISNA (North America)</option>
@@ -95,8 +92,6 @@
                 <option value="5">Egyptian General Authority</option>
                 <option value="1">Karachi</option>
               </select>
-              <button id="prayer-save" class="btn-primary" type="button">Save</button>
-              <div id="prayer-detect-status" class="detect-status"></div>
             </div>
             <ul id="prayer-list" class="prayer-list"></ul>
           </div>
@@ -137,11 +132,6 @@
                 <option value="C">Celsius (°C)</option>
                 <option value="F">Fahrenheit (°F)</option>
               </select>
-              <button id="weather-detect" class="pill-btn" type="button">Detect</button>
-              <select id="weather-country" aria-label="Country"></select>
-              <input id="weather-city" type="text" placeholder="City">
-              <button id="weather-save" class="btn-primary" type="button">Save</button>
-              <div id="weather-detect-status" class="detect-status"></div>
             </div>
             <div id="weather-detail" class="card-sub">--</div>
           </div>
@@ -314,22 +304,29 @@
         <div class="guide-sections">
           <div class="guide-grid-2">
             <div class="guide-section">
-              <span class="guide-label">Name &amp; Clock</span>
+              <span class="guide-label">Name</span>
               <div class="guide-row">
                 <input id="guide-name" type="text" placeholder="Your name" maxlength="28">
-                <label class="toggle-row"><input id="guide-24h" type="checkbox" checked> 24-hour</label>
               </div>
             </div>
 
             <div class="guide-section">
-              <span class="guide-label">City</span>
-              <div class="guide-row">
-                <input id="guide-city" type="text" placeholder="City">
-                <select id="guide-country" aria-label="Country"></select>
-                <button id="guide-detect" class="pill-btn guide-detect-btn" type="button">Detect</button>
+              <span class="guide-label">Clock</span>
+              <div class="guide-clock-switch" role="group" aria-label="Clock format">
+                <button type="button" class="guide-clock-opt" data-24h="false">12-hour</button>
+                <button type="button" class="guide-clock-opt" data-24h="true">24-hour</button>
               </div>
-              <span id="guide-detect-status" class="guide-hint"></span>
             </div>
+          </div>
+
+          <div class="guide-section">
+            <span class="guide-label">Location</span>
+            <div class="guide-row">
+              <button id="guide-detect" class="pill-btn guide-detect-btn" type="button">Detect</button>
+              <select id="guide-country" aria-label="Country"></select>
+              <input id="guide-city" type="text" placeholder="City">
+            </div>
+            <span id="guide-detect-status" class="guide-hint"></span>
           </div>
 
           <div class="guide-section">
