@@ -48,6 +48,10 @@ function onPointerOver(e) {
     if (activeHoverEl) resetHover(activeHoverEl);
 
     const cs = getComputedStyle(target);
+    const hasImageBg = cs.backgroundImage && cs.backgroundImage.includes('url(') && !cs.backgroundImage.includes('data:image/svg+xml');
+    const isMediaOnly = Boolean(target.querySelector('img, picture, video')) && !target.textContent.trim();
+    if (hasImageBg || isMediaOnly) return;
+
     const hasSurface = Boolean(parseColor(cs.backgroundColor)) ||
         (cs.backgroundImage && cs.backgroundImage !== 'none') ||
         parseFloat(cs.borderTopWidth) > 0;
@@ -93,7 +97,7 @@ function onPointerOut(e) {
 function onPointerDown(e) {
     if (!isEnabled) return;
     const target = resolveHoverTarget(e.target);
-    if (target) {
+    if (target && target === activeHoverEl) {
         target.style.setProperty('background-color', '#4a5160', 'important');
         target.style.setProperty('box-shadow', '0 0 0 2px rgba(255, 255, 255, 0.14)', 'important');
     }
