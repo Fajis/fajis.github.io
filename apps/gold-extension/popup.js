@@ -16,6 +16,14 @@ let isFetching = false;
 let checkDebounce = null;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+function fitCardText(el) {
+    el.style.fontSize = '';
+    if (el.scrollWidth <= el.clientWidth) return;
+    el.style.fontSize = '12.5px';
+    if (el.scrollWidth <= el.clientWidth) return;
+    el.style.fontSize = '11px';
+}
+
 function animateNumber(el, target, formatFn, duration = 360) {
     if (!el || isNaN(target)) return;
     if (el._rafId) cancelAnimationFrame(el._rafId);
@@ -23,6 +31,7 @@ function animateNumber(el, target, formatFn, duration = 360) {
     if (reduceMotion || startVal === target) {
         el._numVal = target;
         el.textContent = formatFn(target);
+        fitCardText(el);
         return;
     }
     const startTime = performance.now();
@@ -32,11 +41,13 @@ function animateNumber(el, target, formatFn, duration = 360) {
         const current = startVal + (target - startVal) * eased;
         el._numVal = current;
         el.textContent = formatFn(current);
+        fitCardText(el);
         if (t < 1) {
             el._rafId = requestAnimationFrame(tick);
         } else {
             el._numVal = target;
             el.textContent = formatFn(target);
+            fitCardText(el);
         }
     }
     el._rafId = requestAnimationFrame(tick);

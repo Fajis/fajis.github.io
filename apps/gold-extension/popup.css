@@ -148,7 +148,7 @@ input[type="number"]:focus {
     display: block;
     margin-top: 4px;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 600;
     white-space: nowrap;
 }
