@@ -132,6 +132,21 @@ function parseColor(str) {
             return { r, g, b, a, lum: (0.299 * r + 0.587 * g + 0.114 * b) / 255 };
         }
     }
+    const srgb = s.match(/^color\(\s*srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+%?))?\s*\)$/i);
+    if (srgb) {
+        let a = 1;
+        if (srgb[4] !== undefined) {
+            a = srgb[4].endsWith('%') ? parseFloat(srgb[4]) / 100 : parseFloat(srgb[4]);
+        }
+        if (a <= 0.02) return null;
+        const r = Math.round(parseFloat(srgb[1]) * 255);
+        const g = Math.round(parseFloat(srgb[2]) * 255);
+        const b = Math.round(parseFloat(srgb[3]) * 255);
+        return { r, g, b, a, lum: (0.299 * r + 0.587 * g + 0.114 * b) / 255 };
+    }
+    if (/^(?:oklch|oklab|lch|lab)\(/i.test(s)) {
+        return { r: 60, g: 60, b: 60, a: 1, lum: 0.25 };
+    }
     return null;
 }
 
