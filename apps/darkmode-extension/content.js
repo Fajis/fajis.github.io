@@ -129,6 +129,26 @@ function restoreRootCssVars() {
     savedRootVars.clear();
 }
 
+function recolorGradient(bgImage) {
+    return bgImage.replace(/rgba?\([^)]+\)|#[0-9a-f]{3,8}/gi, match => {
+        const c = parseColor(match);
+        if (!c) return match;
+        if (c.a < 0.95) return `rgba(34, 37, 42, ${Math.min(0.92, c.a).toFixed(2)})`;
+        if (c.lum > 0.75) return '#22252a';
+        if (c.lum > 0.45) return '#282c32';
+        return '#2e3239';
+    });
+}
+
+function recolorShadow(shadowStr) {
+    return shadowStr.replace(/rgba?\([^)]+\)|#[0-9a-f]{3,8}/gi, match => {
+        const c = parseColor(match);
+        if (!c) return 'rgba(0, 0, 0, 0.3)';
+        if (c.lum > 0.7) return `rgba(255, 255, 255, ${Math.min(0.08, c.a * 0.25).toFixed(2)})`;
+        return `rgba(0, 0, 0, ${Math.max(0.25, Math.min(0.45, c.a)).toFixed(2)})`;
+    });
+}
+
 function darkenElement(el) {
     if (!el || el.nodeType !== 1) return;
     const tag = el.tagName;
@@ -144,11 +164,13 @@ function darkenElement(el) {
         if (!el.hasAttribute('data-dm-bgimg')) {
             el.setAttribute('data-dm-bgimg', el.style.getPropertyValue('background-image'));
         }
-        el.style.setProperty('background-image', 'none', 'important');
-        if (!el.hasAttribute('data-dm-bg')) {
-            el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
+        el.style.setProperty('background-image', recolorGradient(cs.backgroundImage), 'important');
+        if (bg) {
+            if (!el.hasAttribute('data-dm-bg')) {
+                el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
+            }
+            el.style.setProperty('background-color', isCardLevel ? '#282c32' : '#22252a', 'important');
         }
-        el.style.setProperty('background-color', isCardLevel ? '#282c32' : '#22252a', 'important');
     } else if (bg) {
         if (!el.hasAttribute('data-dm-bg')) {
             el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
@@ -189,7 +211,7 @@ function darkenElement(el) {
         if (!el.hasAttribute('data-dm-shadow')) {
             el.setAttribute('data-dm-shadow', el.style.getPropertyValue('box-shadow'));
         }
-        el.style.setProperty('box-shadow', 'none', 'important');
+        el.style.setProperty('box-shadow', recolorShadow(cs.boxShadow), 'important');
     }
 }
 
@@ -274,13 +296,6 @@ function updateBaseStyle(enabled, settings) {
         }
         hr {
             border-color: #383d46 !important;
-        }
-        * {
-            box-shadow: none !important;
-        }
-        *::before, *::after {
-            background-image: none !important;
-            box-shadow: none !important;
         }
         ::-webkit-scrollbar {
             width: 10px;
