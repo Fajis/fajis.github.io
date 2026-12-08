@@ -8,35 +8,96 @@ const DEFAULTS = {
     sepia: 0
 };
 
-function isPageAlreadyDark() {
-    const target = document.body || document.documentElement;
-    if (!target) return false;
-    const bg = getComputedStyle(target).backgroundColor;
-    const match = bg && bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
-    if (!match) return false;
-    const alpha = match[4] !== undefined ? parseFloat(match[4]) : 1;
-    if (alpha === 0) return false;
-    const lum = (0.299 * Number(match[1]) + 0.587 * Number(match[2]) + 0.114 * Number(match[3])) / 255;
-    return lum < 0.42;
+let observer = null;
+let isEnabled = false;
+
+function parseRgb(str) {
+    const m = str && str.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+    if (!m) return null;
+    const a = m[4] !== undefined ? parseFloat(m[4]) : 1;
+    if (a === 0) return null;
+    const r = Number(m[1]), g = Number(m[2]), b = Number(m[3]);
+    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    return { r, g, b, a, lum };
 }
 
-function buildCss(brightness, contrast, sepia, skipInvert) {
-    if (skipInvert) {
-        return `
-            html {
-                color-scheme: dark !important;
-                filter: brightness(${brightness}%) contrast(${contrast}%) sepia(${sepia}%) !important;
-            }
-        `;
+function darkenElement(el) {
+    if (!el || el.nodeType !== 1) return;
+    const tag = el.tagName;
+    if (tag === 'IMG' || tag === 'VIDEO' || tag === 'SVG' || tag === 'CANVAS' || tag === 'PICTURE') return;
+
+    const cs = getComputedStyle(el);
+    const bg = parseRgb(cs.backgroundColor);
+    if (bg && bg.lum > 0.52) {
+        if (!el.hasAttribute('data-dm-bg')) {
+            el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
+        }
+        const shade = bg.lum > 0.85 ? '#121212' : '#1a1a1a';
+        el.style.setProperty('background-color', shade, 'important');
     }
-    return `
+
+    const fg = parseRgb(cs.color);
+    if (fg && fg.lum < 0.45) {
+        if (!el.hasAttribute('data-dm-fg')) {
+            el.setAttribute('data-dm-fg', el.style.getPropertyValue('color'));
+        }
+        el.style.setProperty('color', tag === 'A' ? '#ffb000' : '#e5e5e5', 'important');
+    }
+}
+
+function darkenTree(root) {
+    if (!root) return;
+    if (root === document.documentElement || root === document.body) {
+        darkenElement(document.documentElement);
+        darkenElement(document.body);
+    } else {
+        darkenElement(root);
+    }
+    const nodes = root.querySelectorAll ? root.querySelectorAll('*') : [];
+    for (let i = 0; i < nodes.length; i++) {
+        darkenElement(nodes[i]);
+    }
+}
+
+function restoreTree() {
+    document.querySelectorAll('[data-dm-bg]').forEach(el => {
+        const prev = el.getAttribute('data-dm-bg');
+        if (prev) el.style.setProperty('background-color', prev);
+        else el.style.removeProperty('background-color');
+        el.removeAttribute('data-dm-bg');
+    });
+    document.querySelectorAll('[data-dm-fg]').forEach(el => {
+        const prev = el.getAttribute('data-dm-fg');
+        if (prev) el.style.setProperty('color', prev);
+        else el.style.removeProperty('color');
+        el.removeAttribute('data-dm-fg');
+    });
+}
+
+function updateBaseStyle(enabled, settings) {
+    let style = document.getElementById(STYLE_ID);
+    if (!enabled) {
+        if (style) style.remove();
+        return;
+    }
+    if (!style) {
+        style = document.createElement('style');
+        style.id = STYLE_ID;
+        (document.head || document.documentElement).appendChild(style);
+    }
+    const b = settings.brightness ?? 100;
+    const c = settings.contrast ?? 100;
+    const s = settings.sepia ?? 0;
+    style.textContent = `
         html {
             color-scheme: dark !important;
-            filter: invert(0.9) hue-rotate(180deg) brightness(${brightness}%) contrast(${contrast}%) sepia(${sepia}%) !important;
-            background-color: #121212 !important;
+            background-color: #0e0e0e !important;
+            filter: brightness(${b}%) contrast(${c}%) sepia(${s}%) !important;
         }
-        img, video, picture, canvas, iframe, svg, [style*="background-image"] {
-            filter: invert(1) hue-rotate(180deg) !important;
+        input, textarea, select {
+            background-color: #181818 !important;
+            color: #e5e5e5 !important;
+            border-color: #333 !important;
         }
     `;
 }
@@ -44,32 +105,34 @@ function buildCss(brightness, contrast, sepia, skipInvert) {
 function applySettings(settings) {
     const host = location.hostname;
     const overrides = settings.siteOverrides || {};
-    const enabled = Object.prototype.hasOwnProperty.call(overrides, host)
+    const nextEnabled = Object.prototype.hasOwnProperty.call(overrides, host)
         ? Boolean(overrides[host])
         : Boolean(settings.globalEnabled);
 
-    let style = document.getElementById(STYLE_ID);
-    if (!enabled) {
-        if (style) style.remove();
-        return;
-    }
+    updateBaseStyle(nextEnabled, settings);
 
-    // Temporarily disable our style while checking the page's natural background
-    if (style) style.disabled = true;
-    const alreadyDark = isPageAlreadyDark();
-    if (style) style.disabled = false;
-
-    if (!style) {
-        style = document.createElement('style');
-        style.id = STYLE_ID;
-        (document.head || document.documentElement).appendChild(style);
+    if (nextEnabled) {
+        isEnabled = true;
+        if (document.body) darkenTree(document.body);
+        if (!observer) {
+            observer = new MutationObserver(mutations => {
+                if (!isEnabled) return;
+                for (const m of mutations) {
+                    for (const node of m.addedNodes) {
+                        if (node.nodeType === 1) darkenTree(node);
+                    }
+                }
+            });
+            observer.observe(document.documentElement, { childList: true, subtree: true });
+        }
+    } else {
+        isEnabled = false;
+        if (observer) {
+            observer.disconnect();
+            observer = null;
+        }
+        restoreTree();
     }
-    style.textContent = buildCss(
-        settings.brightness ?? 100,
-        settings.contrast ?? 100,
-        settings.sepia ?? 0,
-        alreadyDark
-    );
 }
 
 chrome.storage.local.get(DEFAULTS, applySettings);
