@@ -398,7 +398,6 @@
     $('focus-form').classList.toggle('hidden', hasFocus);
     $('focus-active').classList.toggle('hidden', !hasFocus);
     $('focus-text').textContent = state.focusText;
-    $('focus-active').classList.toggle('done', Boolean(state.focusDone));
     $('focus-text').classList.toggle('done', Boolean(state.focusDone));
   }
 
@@ -1009,13 +1008,11 @@
       renderFocus();
     });
 
-    const toggleFocusDone = () => {
+    $('focus-text').addEventListener('click', () => {
       state.focusDone = !state.focusDone;
       saveState();
       renderFocus();
-    };
-    $('focus-text').addEventListener('click', toggleFocusDone);
-    $('focus-toggle').addEventListener('click', toggleFocusDone);
+    });
 
     $('focus-clear').addEventListener('click', e => {
       e.preventDefault();
