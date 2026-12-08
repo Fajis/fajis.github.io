@@ -26,6 +26,53 @@ let isEnabled = false;
 const savedRootVars = new Map();
 const pendingNodes = new Set();
 let rafScheduled = false;
+let activeHoverEl = null;
+
+const INTERACTIVE_SEL = 'a, button, [role="button"], summary, .nav-link, .menu-item';
+
+function onPointerOver(e) {
+    if (!isEnabled) return;
+    const target = e.target && e.target.closest ? e.target.closest(INTERACTIVE_SEL) : null;
+    if (!target || target === activeHoverEl) return;
+    if (activeHoverEl) resetHover(activeHoverEl);
+    activeHoverEl = target;
+    target.setAttribute('data-dm-pre-hover-bg', target.style.getPropertyValue('background-color'));
+    target.setAttribute('data-dm-pre-hover-fg', target.style.getPropertyValue('color'));
+    target.style.setProperty('background-color', '#3e4450', 'important');
+    target.style.setProperty('color', '#ffffff', 'important');
+}
+
+function resetHover(el) {
+    if (!el || !el.hasAttribute('data-dm-pre-hover-bg')) return;
+    const prevBg = el.getAttribute('data-dm-pre-hover-bg');
+    const prevFg = el.getAttribute('data-dm-pre-hover-fg');
+    if (prevBg) el.style.setProperty('background-color', prevBg, 'important');
+    else el.style.removeProperty('background-color');
+    if (prevFg) el.style.setProperty('color', prevFg, 'important');
+    else el.style.removeProperty('color');
+    el.removeAttribute('data-dm-pre-hover-bg');
+    el.removeAttribute('data-dm-pre-hover-fg');
+}
+
+function onPointerOut(e) {
+    if (!activeHoverEl) return;
+    if (e.relatedTarget && activeHoverEl.contains(e.relatedTarget)) return;
+    resetHover(activeHoverEl);
+    activeHoverEl = null;
+}
+
+function onPointerDown(e) {
+    if (!isEnabled) return;
+    const target = e.target && e.target.closest ? e.target.closest(INTERACTIVE_SEL) : null;
+    if (target) {
+        target.style.setProperty('background-color', '#4a5160', 'important');
+    }
+}
+
+function onPointerUp() {
+    if (!isEnabled || !activeHoverEl) return;
+    activeHoverEl.style.setProperty('background-color', '#3e4450', 'important');
+}
 
 function scheduleDarken(node) {
     if (!isEnabled || !node || node.nodeType !== 1) return;
@@ -237,6 +284,10 @@ function darkenTree(root) {
 }
 
 function restoreTree() {
+    if (activeHoverEl) {
+        resetHover(activeHoverEl);
+        activeHoverEl = null;
+    }
     restoreRootCssVars();
     document.querySelectorAll('[data-dm-bgimg]').forEach(el => {
         const prev = el.getAttribute('data-dm-bgimg');
@@ -374,18 +425,38 @@ function applySettings(settings) {
     }
 }
 
+document.addEventListener('mouseover', onPointerOver, true);
+document.addEventListener('mouseout', onPointerOut, true);
+document.addEventListener('mousedown', onPointerDown, true);
+document.addEventListener('mouseup', onPointerUp, true);
+
 chrome.storage.local.get(DEFAULTS, applySettings);
 
 document.addEventListener('DOMContentLoaded', () => {
-    chrome.storage.local.get(DEFAULTS, applySettings);
+    document.addEventListener('mouseover', onPointerOver, true);
+document.addEventListener('mouseout', onPointerOut, true);
+document.addEventListener('mousedown', onPointerDown, true);
+document.addEventListener('mouseup', onPointerUp, true);
+
+chrome.storage.local.get(DEFAULTS, applySettings);
 });
 
 window.addEventListener('load', () => {
-    chrome.storage.local.get(DEFAULTS, applySettings);
+    document.addEventListener('mouseover', onPointerOver, true);
+document.addEventListener('mouseout', onPointerOut, true);
+document.addEventListener('mousedown', onPointerDown, true);
+document.addEventListener('mouseup', onPointerUp, true);
+
+chrome.storage.local.get(DEFAULTS, applySettings);
 });
 
 chrome.storage.onChanged.addListener((_changes, area) => {
     if (area !== 'local') return;
-    chrome.storage.local.get(DEFAULTS, applySettings);
+    document.addEventListener('mouseover', onPointerOver, true);
+document.addEventListener('mouseout', onPointerOut, true);
+document.addEventListener('mousedown', onPointerDown, true);
+document.addEventListener('mouseup', onPointerUp, true);
+
+chrome.storage.local.get(DEFAULTS, applySettings);
 });
 }
