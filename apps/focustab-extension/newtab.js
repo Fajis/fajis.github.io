@@ -148,10 +148,22 @@
     dmSepia: 0,
     showSearch: true,
     showLinks: true,
+    showDate: true,
     showPrayer: true,
     showFocus: true,
-    showDock: true,
-    showQuote: true
+    showCalc: true,
+    showFx: true,
+    showCrypto: true,
+    showTasks: true,
+    showDarkMode: true,
+    showQuote: true,
+    widgetLayout: {
+      tl: ['links', 'search'],
+      tr: ['date', 'prayer'],
+      dock: ['calc', 'fx', 'crypto', 'tasks', 'darkmode'],
+      bl: [],
+      br: []
+    }
   };
 
   let state = { ...DEFAULTS };
@@ -452,12 +464,108 @@
     });
   }
 
+  function applyWidgetLayout() {
+    const layout = state.widgetLayout || DEFAULTS.widgetLayout;
+    const zones = {
+      tl: $('zone-tl'),
+      tr: $('zone-tr'),
+      dock: $('widget-dock'),
+      bl: $('zone-bl'),
+      br: $('zone-br')
+    };
+    const items = {};
+    document.querySelectorAll('.widget-item[data-widget]').forEach(el => {
+      items[el.dataset.widget] = el;
+    });
+    for (const [zKey, ids] of Object.entries(layout)) {
+      const zoneEl = zones[zKey];
+      if (!zoneEl || !Array.isArray(ids)) continue;
+      ids.forEach(id => {
+        if (items[id]) {
+          if (zKey === 'br') {
+            zoneEl.insertBefore(items[id], $('open-guide-btn'));
+          } else {
+            zoneEl.appendChild(items[id]);
+          }
+          delete items[id];
+        }
+      });
+    }
+    // Append any unplaced widgets back to dock
+    Object.values(items).forEach(el => zones.dock && zones.dock.appendChild(el));
+  }
+
+  function setupDragAndDrop() {
+    let draggedId = null;
+    const allZones = document.querySelectorAll('.drop-zone[data-zone]');
+
+    document.querySelectorAll('.widget-item[data-widget]').forEach(item => {
+      item.addEventListener('dragstart', e => {
+        if (e.target.closest('input, select')) {
+          e.preventDefault();
+          return;
+        }
+        draggedId = item.dataset.widget;
+        item.classList.add('dragging');
+        closeAllPopovers(null);
+        allZones.forEach(z => z.classList.add('drag-active'));
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', draggedId);
+      });
+
+      item.addEventListener('dragend', () => {
+        item.classList.remove('dragging');
+        allZones.forEach(z => z.classList.remove('drag-active', 'drag-over'));
+        draggedId = null;
+      });
+    });
+
+    allZones.forEach(zone => {
+      zone.addEventListener('dragover', e => {
+        if (!draggedId) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        zone.classList.add('drag-over');
+      });
+
+      zone.addEventListener('dragleave', e => {
+        if (!zone.contains(e.relatedTarget)) {
+          zone.classList.remove('drag-over');
+        }
+      });
+
+      zone.addEventListener('drop', e => {
+        e.preventDefault();
+        zone.classList.remove('drag-over');
+        const id = draggedId || e.dataTransfer.getData('text/plain');
+        const targetZone = zone.dataset.zone;
+        if (!id || !targetZone) return;
+
+        const nextLayout = JSON.parse(JSON.stringify(state.widgetLayout || DEFAULTS.widgetLayout));
+        for (const key of Object.keys(nextLayout)) {
+          nextLayout[key] = (nextLayout[key] || []).filter(w => w !== id);
+        }
+        if (!nextLayout[targetZone]) nextLayout[targetZone] = [];
+        nextLayout[targetZone].push(id);
+
+        state.widgetLayout = nextLayout;
+        saveState();
+        applyWidgetLayout();
+      });
+    });
+  }
+
   function renderVisibility() {
     $('search-form').classList.toggle('hidden', !state.showSearch);
     $('links-wrap').classList.toggle('hidden', !state.showLinks);
+    $('date-pill').classList.toggle('hidden', !state.showDate);
     $('prayer-wrap').classList.toggle('hidden', !state.showPrayer);
     $('focus-block').classList.toggle('hidden', !state.showFocus);
-    $('widget-dock').classList.toggle('hidden', !state.showDock);
+    $('calc-wrap').classList.toggle('hidden', !state.showCalc);
+    $('fx-wrap').classList.toggle('hidden', !state.showFx);
+    $('crypto-wrap').classList.toggle('hidden', !state.showCrypto);
+    $('tasks-wrap').classList.toggle('hidden', !state.showTasks);
+    $('darkmode-wrap').classList.toggle('hidden', !state.showDarkMode);
     $('quote-box').classList.toggle('hidden', !state.showQuote);
 
     document.querySelectorAll('[data-vis]').forEach(cb => {
@@ -1099,6 +1207,11 @@
       renderVisibility();
     });
     $('guide-done').addEventListener('click', finishGuide);
+    $('reset-layout-btn').addEventListener('click', () => {
+      state.widgetLayout = JSON.parse(JSON.stringify(DEFAULTS.widgetLayout));
+      saveState();
+      applyWidgetLayout();
+    });
   }
 
   async function init() {
@@ -1114,7 +1227,9 @@
     renderFocus();
     renderLinks();
     renderTasks();
+    applyWidgetLayout();
     renderVisibility();
+    setupDragAndDrop();
     renderPrayerUI();
     renderFxAndGold();
     renderCrypto();
