@@ -46,6 +46,13 @@ function onPointerOver(e) {
     const target = resolveHoverTarget(e.target);
     if (!target || target === activeHoverEl) return;
     if (activeHoverEl) resetHover(activeHoverEl);
+
+    const cs = getComputedStyle(target);
+    const hasSurface = Boolean(parseColor(cs.backgroundColor)) ||
+        (cs.backgroundImage && cs.backgroundImage !== 'none') ||
+        parseFloat(cs.borderTopWidth) > 0;
+    if (!hasSurface) return;
+
     activeHoverEl = target;
     target.setAttribute('data-dm-pre-hover-bg', target.style.getPropertyValue('background-color'));
     target.setAttribute('data-dm-pre-hover-bgimg', target.style.getPropertyValue('background-image'));
