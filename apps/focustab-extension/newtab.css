@@ -799,19 +799,40 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 20px;
   text-align: center;
-  animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.guide-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.guide-title {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.guide-subtitle {
+  font-size: 14.5px;
+  color: var(--fg-muted);
 }
 
 .guide-tabs {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 4px;
   flex-wrap: wrap;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 4px;
+  background: rgba(18, 21, 28, 0.5);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
 }
 
 .guide-tab {
@@ -819,27 +840,22 @@ body {
   border: 1px solid transparent;
   color: var(--fg-muted);
   border-radius: 999px;
-  padding: 5px 12px;
+  padding: 7px 14px;
   font-size: 12.5px;
+  font-weight: 500;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
 .guide-tab:hover {
   color: var(--fg);
-  background: var(--hover);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .guide-tab.active {
   color: var(--fg);
-  background: rgba(255, 255, 255, 0.12);
-  border-color: var(--border);
-}
-
-.guide-done-btn {
-  margin-left: auto;
-  padding: 5px 14px;
-  font-size: 12.5px;
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 .guide-pane {
@@ -848,18 +864,26 @@ body {
   justify-content: center;
   gap: 10px;
   flex-wrap: wrap;
+  min-height: 44px;
 }
 
 .guide-pane input[type="text"],
 .guide-pane select {
-  background: rgba(0, 0, 0, 0.32);
-  border: 1px solid var(--border);
+  height: 36px;
+  background: rgba(18, 21, 28, 0.52);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: var(--fg);
   border-radius: 999px;
-  padding: 6px 12px;
-  font-size: 12.5px;
+  padding: 0 14px;
+  font-size: 13px;
   outline: none;
-  min-width: 140px;
+  min-width: 150px;
+}
+
+.guide-pane input[type="text"]:focus,
+.guide-pane select:focus {
+  border-color: rgba(255, 255, 255, 0.38);
 }
 
 .guide-pane select option {
@@ -868,49 +892,56 @@ body {
 }
 
 .guide-hint {
-  font-size: 12px;
+  flex-basis: 100%;
+  font-size: 12.5px;
   color: var(--fg-muted);
+  margin-top: 2px;
 }
 
 .guide-tips {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 12px;
   width: 100%;
+  text-align: left;
 }
 
 .guide-tip {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 10px 12px;
+  background: rgba(18, 21, 28, 0.46);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 12px;
+  gap: 5px;
+  font-size: 12.5px;
   color: var(--fg-muted);
   line-height: 1.45;
 }
 
-.guide-tip strong {
+.guide-tip-kicker {
   color: var(--fg);
   font-size: 12.5px;
+  font-weight: 600;
 }
 
 .guide-swatches {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   flex-wrap: wrap;
 }
 
 .guide-swatch {
-  height: 30px;
-  padding: 0 12px;
+  height: 36px;
+  padding: 0 15px;
   border-radius: 999px;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: var(--fg);
-  font-size: 12px;
+  font-size: 12.5px;
+  font-weight: 500;
   cursor: pointer;
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
@@ -921,7 +952,20 @@ body {
 
 .guide-swatch.active {
   border-color: #ffffff;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28);
+}
+
+.guide-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.guide-done-btn {
+  height: 36px;
+  padding: 0 18px;
+  font-size: 13px;
 }
 
 .drop-zone {

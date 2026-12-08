@@ -237,38 +237,56 @@
           </div>
         </div>      </div>
 
-      <!-- Non-modal Floating Quick Setup Strip -->
+      <!-- Non-modal Borderless Floating Quick Setup -->
       <div id="guide-strip" class="guide-strip hidden" role="region" aria-label="Quick Guide">
+        <div class="guide-hero">
+          <h2 class="guide-title">Welcome to FocusTab</h2>
+          <p class="guide-subtitle">Set up your name, background, and city in seconds.</p>
+        </div>
+
         <div class="guide-tabs">
           <button type="button" class="guide-tab active" data-tab="0">1. Name &amp; Time</button>
           <button type="button" class="guide-tab" data-tab="1">2. Background</button>
           <button type="button" class="guide-tab" data-tab="2">3. City</button>
           <button type="button" class="guide-tab" data-tab="3">4. Tips</button>
-          <button type="button" id="guide-done" class="btn-primary guide-done-btn">Done</button>
         </div>
 
         <div class="guide-pane" data-pane="0">
           <input id="guide-name" type="text" placeholder="Your name" maxlength="28">
           <label class="toggle-row"><input id="guide-24h" type="checkbox" checked> 24-hour clock</label>
-          <span class="guide-hint">Click the clock or your name above anytime to change it.</span>
+          <div class="guide-hint">Click the clock or your name anytime to change it.</div>
         </div>
 
         <div class="guide-pane hidden" data-pane="1">
           <div id="guide-themes" class="guide-swatches"></div>
-          <span class="guide-hint">Move your mouse or click the sky to play with the stars.</span>
+          <div class="guide-hint">Move your mouse or click the sky to play with the stars.</div>
         </div>
 
         <div class="guide-pane hidden" data-pane="2">
           <input id="guide-city" type="text" placeholder="City">
           <select id="guide-country" aria-label="Country"></select>
           <button id="guide-detect" class="pill-btn" type="button">Find my city</button>
-          <span id="guide-detect-status" class="guide-hint"></span>
+          <div id="guide-detect-status" class="guide-hint"></div>
         </div>
 
         <div class="guide-pane guide-tips hidden" data-pane="3">
-          <div class="guide-tip"><strong>Pills &amp; Order</strong><span>Click FX, Gold, or Crypto to change currency, unit, coin, or use ← → to arrange them.</span></div>
-          <div class="guide-tip"><strong>Today&apos;s Goal</strong><span>Type one goal for today. Click the text to mark it done, or × to clear it.</span></div>
-          <div class="guide-tip"><strong>Customize</strong><span>Click ⚙ at the bottom-right to hide/show anything or upload your own photo.</span></div>
+          <div class="guide-tip">
+            <span class="guide-tip-kicker">Pills &amp; Order</span>
+            <span>Click FX, Gold, or Crypto to change settings or use ← → to arrange them.</span>
+          </div>
+          <div class="guide-tip">
+            <span class="guide-tip-kicker">Today&apos;s Goal</span>
+            <span>Type one goal for today. Click the text to mark it done, or × to clear.</span>
+          </div>
+          <div class="guide-tip">
+            <span class="guide-tip-kicker">Customize</span>
+            <span>Click ⚙ at the bottom-right to hide/show widgets or upload your own photo.</span>
+          </div>
+        </div>
+
+        <div class="guide-footer">
+          <button type="button" id="guide-next" class="pill-btn">Next →</button>
+          <button type="button" id="guide-done" class="btn-primary guide-done-btn">Done</button>
         </div>
       </div>
     </section>

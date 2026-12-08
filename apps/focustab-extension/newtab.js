@@ -903,6 +903,8 @@
     document.querySelectorAll('.guide-pane').forEach(el => {
       el.classList.toggle('hidden', Number(el.dataset.pane) !== guideStep);
     });
+    const nextBtn = $('guide-next');
+    if (nextBtn) nextBtn.classList.toggle('hidden', guideStep === 3);
   }
 
   function openGuide() {
@@ -1218,6 +1220,7 @@
       renderPrayerUI();
       renderVisibility();
     });
+    $('guide-next').addEventListener('click', () => showGuideStep(guideStep + 1));
     $('guide-done').addEventListener('click', finishGuide);
   }
 
