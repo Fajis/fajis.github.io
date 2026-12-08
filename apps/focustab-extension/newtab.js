@@ -663,13 +663,17 @@
     if (state.fxCache && state.fxCache.rates) {
       const rFrom = state.fxCache.rates[state.fxFrom] || 1;
       const rTo = state.fxCache.rates[state.fxTo] || 1;
-      const converted = (Number(state.fxAmount) || 0) * (rTo / rFrom);
-      $('fx-result').textContent = `${converted.toFixed(2)} ${state.fxTo}`;
+      const rate = rTo / rFrom;
+      const amt = Number(state.fxAmount) || 0;
+      const converted = amt * rate;
+      $('fx-result').textContent = `1 ${state.fxFrom} = ${rate.toFixed(2)} ${state.fxTo}`;
+      $('fx-sub').textContent = `${amt} ${state.fxFrom} = ${converted.toFixed(2)} ${state.fxTo}`;
       $('fx-summary').textContent = state.fxShowRate !== false
-        ? `1 ${state.fxFrom} = ${(rTo / rFrom).toFixed(2)} ${state.fxTo}`
+        ? `${state.fxFrom} → ${state.fxTo}`
         : 'FX';
     } else {
       $('fx-result').textContent = 'Unavailable offline';
+      $('fx-sub').textContent = '--';
       $('fx-summary').textContent = 'FX';
     }
 
