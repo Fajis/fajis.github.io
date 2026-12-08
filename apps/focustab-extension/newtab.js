@@ -140,14 +140,12 @@
     prayerCache: null,
     fxFrom: 'USD',
     fxTo: 'USD',
-    fxAmount: 100,
     fxShowRate: true,
     fxCache: null,
     goldUnit: 'g',
     goldKarat: '24',
     goldCurrency: 'USD',
     goldCache: null,
-    silverCache: null,
     cryptoCoins: ['bitcoin', 'ethereum', 'solana'],
     cryptoCache: null,
     tasksHideDone: false,
@@ -550,23 +548,18 @@
   function renderFxAndGold() {
     $('fx-from').value = state.fxFrom;
     $('fx-to').value = state.fxTo;
-    $('fx-amount').value = state.fxAmount;
     $('fx-show-rate').checked = state.fxShowRate !== false;
 
     if (state.fxCache && state.fxCache.rates) {
       const rFrom = state.fxCache.rates[state.fxFrom] || 1;
       const rTo = state.fxCache.rates[state.fxTo] || 1;
       const rate = rTo / rFrom;
-      const amt = Number(state.fxAmount) || 0;
-      const converted = amt * rate;
       $('fx-result').textContent = `1 ${state.fxFrom} = ${rate.toFixed(2)} ${state.fxTo}`;
-      $('fx-sub').textContent = `${amt} ${state.fxFrom} = ${converted.toFixed(2)} ${state.fxTo}`;
       $('fx-summary').textContent = state.fxShowRate !== false
         ? `${state.fxFrom} → ${state.fxTo}`
         : 'FX';
     } else {
       $('fx-result').textContent = 'Unavailable offline';
-      $('fx-sub').textContent = '--';
       $('fx-summary').textContent = 'FX';
     }
 
@@ -580,16 +573,11 @@
 
     if (state.goldCache && state.goldCache.price) {
       const gPrice = (Number(state.goldCache.price) / divUnit) * karatRatio * curRate;
-      $('gold-box').textContent = `${state.goldKarat}K Gold (${state.goldUnit}): ${gPrice.toFixed(2)} ${state.goldCurrency}`;
-      $('gold-summary').textContent = `Gold ${gPrice.toFixed(0)} ${state.goldCurrency}/${state.goldUnit}`;
+      $('gold-box').textContent = `${gPrice.toFixed(2)} ${state.goldCurrency}/${state.goldUnit}`;
+      $('gold-summary').textContent = `${state.goldKarat}K Gold`;
     } else {
       $('gold-box').textContent = 'Gold: Unavailable';
       $('gold-summary').textContent = 'Gold';
-    }
-
-    if (state.silverCache && state.silverCache.price) {
-      const sPrice = (Number(state.silverCache.price) / divUnit) * curRate;
-      $('silver-box').textContent = `Silver (${state.goldUnit}): ${sPrice.toFixed(2)} ${state.goldCurrency}`;
     }
   }
 
@@ -615,19 +603,6 @@
           const json = await res.json();
           if (json && json.price) {
             state.goldCache = { ts: now, price: json.price };
-            saveState();
-          }
-        }
-      } catch { /* offline fallback */ }
-    }
-
-    if (force || !state.silverCache || now - state.silverCache.ts >= 3600000) {
-      try {
-        const res = await fetch('https://api.gold-api.com/price/XAG');
-        if (res.ok) {
-          const json = await res.json();
-          if (json && json.price) {
-            state.silverCache = { ts: now, price: json.price };
             saveState();
           }
         }
@@ -1065,11 +1040,6 @@
       renderLinks();
     });
 
-    $('fx-amount').addEventListener('input', () => {
-      state.fxAmount = Number($('fx-amount').value) || 0;
-      saveState();
-      renderFxAndGold();
-    });
     $('fx-from').addEventListener('change', () => {
       state.fxFrom = $('fx-from').value;
       saveState();

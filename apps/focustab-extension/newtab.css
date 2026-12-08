@@ -673,6 +673,13 @@ body {
   gap: 4px;
 }
 
+.fx-row-2 {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 6px;
+}
+
 .fx-result {
   margin-top: 10px;
   font-size: 18px;
