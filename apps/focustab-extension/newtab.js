@@ -154,6 +154,9 @@
     dmBrightness: 100,
     dmContrast: 100,
     dmSepia: 0,
+    showWeather: true,
+    weatherUnit: 'C',
+    weatherCache: null,
     showSearch: true,
     showLinks: true,
     showDate: true,
@@ -168,9 +171,8 @@
     widgetLayout: {
       tl: ['links', 'search'],
       tr: ['date', 'prayer'],
-      dock: ['fx', 'gold', 'crypto', 'tasks', 'darkmode'],
-      bl: [],
-      br: []
+      bl: ['fx', 'gold'],
+      br: ['crypto', 'tasks', 'darkmode']
     }
   };
 
@@ -475,10 +477,14 @@
 
   function applyWidgetLayout() {
     const layout = state.widgetLayout || DEFAULTS.widgetLayout;
+    if (layout.dock && layout.dock.length) {
+      layout.bl = [...new Set([...(layout.bl || []), ...layout.dock.filter(w => w === 'fx' || w === 'gold')])];
+      layout.br = [...new Set([...(layout.br || []), ...layout.dock.filter(w => w !== 'fx' && w !== 'gold')])];
+      delete layout.dock;
+    }
     const zones = {
       tl: $('zone-tl'),
       tr: $('zone-tr'),
-      dock: $('widget-dock'),
       bl: $('zone-bl'),
       br: $('zone-br')
     };
@@ -491,7 +497,9 @@
       if (!zoneEl || !Array.isArray(ids)) continue;
       ids.forEach(id => {
         if (items[id]) {
-          if (zKey === 'br') {
+          if (zKey === 'bl') {
+            zoneEl.insertBefore(items[id], $('bg-next'));
+          } else if (zKey === 'br') {
             zoneEl.insertBefore(items[id], $('open-guide-btn'));
           } else {
             zoneEl.appendChild(items[id]);
@@ -500,8 +508,7 @@
         }
       });
     }
-    // Append any unplaced widgets back to dock
-    Object.values(items).forEach(el => zones.dock && zones.dock.appendChild(el));
+    Object.values(items).forEach(el => zones.br && zones.br.insertBefore(el, $('open-guide-btn')));
   }
 
   function setupDragAndDrop() {
@@ -569,6 +576,7 @@
     $('links-wrap').classList.toggle('hidden', !state.showLinks);
     $('date-pill').classList.toggle('hidden', !state.showDate);
     $('prayer-wrap').classList.toggle('hidden', !state.showPrayer);
+    $('weather-wrap').classList.toggle('hidden', !state.showWeather);
     $('focus-block').classList.toggle('hidden', !state.showFocus);
     $('fx-wrap').classList.toggle('hidden', !state.showFx);
     $('gold-wrap').classList.toggle('hidden', !state.showGold);
@@ -584,6 +592,65 @@
     $('dim-range').value = state.dim;
     $('blur-range').value = state.blur;
     $('custom-bg-url').value = state.customBgUrl && !state.customBgUrl.startsWith('data:') ? state.customBgUrl : '';
+  }
+
+  /* Weather in Center */
+  const WMO_TEXT = {
+    0: 'Clear', 1: 'Mostly clear', 2: 'Partly cloudy', 3: 'Cloudy',
+    45: 'Fog', 48: 'Fog', 51: 'Drizzle', 61: 'Rain', 63: 'Rain', 65: 'Heavy rain',
+    71: 'Snow', 80: 'Showers', 95: 'Thunderstorm'
+  };
+
+  function renderWeather() {
+    $('weather-unit').value = state.weatherUnit || 'C';
+    const w = state.weatherCache;
+    if (!w || w.tempC === undefined) {
+      $('weather-summary').textContent = state.prayerCity ? `${state.prayerCity} · --°` : 'Set city for weather';
+      $('weather-detail').textContent = 'Unavailable offline';
+      return;
+    }
+    const isF = state.weatherUnit === 'F';
+    const temp = isF ? Math.round((w.tempC * 9) / 5 + 32) : Math.round(w.tempC);
+    const unit = isF ? '°F' : '°C';
+    const desc = WMO_TEXT[w.code] || 'Clear';
+    $('weather-summary').textContent = `${temp}${unit} · ${desc} · ${w.city}`;
+    $('weather-detail').textContent = `${w.city}: ${temp}${unit}, ${desc}`;
+  }
+
+  async function fetchWeather(force) {
+    const city = state.prayerCity;
+    if (!city) {
+      renderWeather();
+      return;
+    }
+    const now = Date.now();
+    if (!force && state.weatherCache && state.weatherCache.city === city && now - state.weatherCache.ts < 1800000) {
+      renderWeather();
+      return;
+    }
+    try {
+      const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`);
+      if (geoRes.ok) {
+        const geo = await geoRes.json();
+        const place = geo && geo.results && geo.results[0];
+        if (place) {
+          const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,weather_code`);
+          if (wRes.ok) {
+            const wJson = await wRes.json();
+            if (wJson && wJson.current) {
+              state.weatherCache = {
+                ts: now,
+                city,
+                tempC: wJson.current.temperature_2m,
+                code: wJson.current.weather_code
+              };
+              saveState();
+            }
+          }
+        }
+      }
+    } catch { /* offline */ }
+    renderWeather();
   }
 
   /* FX & Gold */
@@ -837,6 +904,7 @@
       syncLocationInputs();
       renderFxAndGold();
       fetchPrayerTimes(true);
+      fetchWeather(true);
       if (statusEl) statusEl.textContent = `Saved: ${city}, ${country}`;
     } else if (statusEl) {
       statusEl.textContent = 'Could not detect automatically — please pick your country.';
@@ -1014,12 +1082,15 @@
   function bindEvents() {
     togglePopover('links-btn', 'links-popover');
     togglePopover('prayer-btn', 'prayer-popover');
-    togglePopover('fx-btn', 'fx-popover');
-    togglePopover('gold-btn', 'gold-popover');
-    togglePopover('crypto-btn', 'crypto-popover');
-    togglePopover('tasks-btn', 'tasks-popover');
-    togglePopover('darkmode-btn', 'darkmode-popover');
+    togglePopover('weather-btn', 'weather-popover');
     togglePopover('settings-btn', 'settings-popover');
+
+    $('weather-unit').addEventListener('change', () => {
+      state.weatherUnit = $('weather-unit').value;
+      saveState();
+      renderWeather();
+    });
+    $('weather-refresh').addEventListener('click', () => fetchWeather(true));
 
     document.querySelectorAll('.widget-gear-btn').forEach(btn => {
       btn.addEventListener('click', e => {
@@ -1310,6 +1381,7 @@
     renderVisibility();
     setupDragAndDrop();
     renderPrayerUI();
+    renderWeather();
     renderFxAndGold();
     renderCrypto();
     bindEvents();
@@ -1318,6 +1390,7 @@
       detectLocation(false, !state.guideSeen ? 'guide-detect-status' : 'prayer-detect-status');
     } else {
       fetchPrayerTimes(false);
+      fetchWeather(false);
     }
     if (!state.guideSeen) {
       openGuide();

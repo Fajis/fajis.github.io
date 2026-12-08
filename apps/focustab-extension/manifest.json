@@ -12,7 +12,9 @@
     "https://api.coingecko.com/*",
     "https://api.gold-api.com/*",
     "https://api.bigdatacloud.net/*",
-    "https://ipapi.co/*"
+    "https://ipapi.co/*",
+    "https://api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*"
   ],
   "chrome_url_overrides": {
     "newtab": "newtab.html"
