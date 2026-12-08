@@ -108,7 +108,45 @@ input:focus { outline: none; border-color: var(--accent); }
     border-bottom: 1px solid var(--line);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 13px;
+    animation: rowIn 0.16s ease-out;
 }
+
+@keyframes rowIn {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.btn-ghost { transition: border-color 0.15s, color 0.15s, transform 0.1s; }
+.btn-ghost:active { transform: scale(0.96); }
+
+.prayer-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 24px 12px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+    animation: popupIn 0.2s ease-out;
+}
+
+.prayer-empty svg {
+    color: var(--accent);
+    opacity: 0.85;
+}
+
+.btn-retry {
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--bg-raised);
+    color: var(--fg);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    cursor: pointer;
+}
+.btn-retry:hover { border-color: var(--accent); color: var(--accent); }
 
 .timing-row.is-next {
     color: var(--accent);

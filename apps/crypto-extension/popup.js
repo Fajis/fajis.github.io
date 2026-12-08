@@ -11,6 +11,9 @@ const targetCurrency = document.getElementById('targetCurrency');
 const alertState = document.getElementById('alertState');
 const statusText = document.getElementById('statusText');
 const refreshBtn = document.getElementById('refreshBtn');
+const errorBanner = document.getElementById('errorBanner');
+const errorText = document.getElementById('errorText');
+const retryBtn = document.getElementById('retryBtn');
 
 let currentQuote = null;
 let isFetching = false;
@@ -73,12 +76,15 @@ async function refreshLive(silent = false) {
     if (!silent) statusText.textContent = 'Updating…';
     try {
         const quote = await fetchCoinPrice(coinSelect.value, currencySelect.value);
+        errorBanner.hidden = true;
         await chrome.storage.local.set({ lastQuote: quote });
         renderQuote(quote);
         chrome.runtime.sendMessage({ type: 'CHECK_NOW' }).catch(() => {});
     } catch (error) {
         console.error('Crypto fetch error:', error);
-        statusText.textContent = 'Rate limit or offline';
+        errorText.textContent = 'CoinGecko rate limit or offline.';
+        errorBanner.hidden = false;
+        statusText.textContent = 'Connection error';
     } finally {
         isFetching = false;
     }
@@ -114,6 +120,7 @@ async function init() {
         debounceTimer = setTimeout(() => chrome.runtime.sendMessage({ type: 'CHECK_NOW' }).catch(() => {}), 500);
     });
     refreshBtn.addEventListener('click', () => refreshLive(false));
+    retryBtn.addEventListener('click', () => refreshLive(false));
 
     await refreshLive(false);
     const timer = setInterval(() => refreshLive(true), 15000);

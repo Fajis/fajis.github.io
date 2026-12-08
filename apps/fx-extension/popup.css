@@ -162,4 +162,34 @@ select:focus, input:focus { outline: none; border-color: var(--accent); }
 
 .footer a { color: var(--accent); text-decoration: none; }
 .footer-links { display: flex; align-items: center; gap: 10px; }
+
+.btn-ghost, .btn-swap { transition: border-color 0.15s, color 0.15s, transform 0.12s; }
+.btn-ghost:active, .btn-swap:active { transform: scale(0.95); }
+
+.error-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 8px 10px;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    border-radius: 6px;
+    background: rgba(239, 68, 68, 0.08);
+    color: #fca5a5;
+    font-size: 11px;
+    animation: popupIn 0.18s ease-out;
+}
+.error-banner[hidden] { display: none; }
+.error-banner span { flex: 1; }
+.btn-retry {
+    padding: 3px 8px;
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    border-radius: 4px;
+    background: transparent;
+    color: #fca5a5;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    cursor: pointer;
+}
+.btn-retry:hover { background: rgba(239, 68, 68, 0.18); }
 .footer a:hover { text-decoration: underline; }

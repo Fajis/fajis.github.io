@@ -168,3 +168,14 @@ input:focus { outline: none; border-color: var(--accent); }
 }
 .footer a { color: var(--accent); text-decoration: none; }
 .footer a:hover { text-decoration: underline; }
+
+.tab { transition: border-color 0.15s, color 0.15s, background-color 0.15s; }
+.tab.is-active { background: rgba(255, 176, 0, 0.08); }
+
+.calc-empty {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    animation: popupIn 0.18s ease-out;
+}
+.calc-empty[hidden] { display: none; }

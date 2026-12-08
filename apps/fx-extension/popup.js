@@ -13,6 +13,9 @@ const alertState = document.getElementById('alertState');
 const targetRateInput = document.getElementById('targetRateInput');
 const targetPairHint = document.getElementById('targetPairHint');
 const statusText = document.getElementById('statusText');
+const errorBanner = document.getElementById('errorBanner');
+const errorText = document.getElementById('errorText');
+const retryBtn = document.getElementById('retryBtn');
 
 let currentQuote = null;
 let debounceTimer = null;
@@ -69,12 +72,15 @@ async function refreshLive() {
     statusText.textContent = 'Updating…';
     try {
         const quote = await fetchPairRate(baseSelect.value, targetSelect.value);
+        errorBanner.hidden = true;
         await chrome.storage.local.set({ lastQuote: quote });
         renderQuote(quote);
         chrome.runtime.sendMessage({ type: 'CHECK_NOW' }).catch(() => {});
     } catch (error) {
         console.error('FX error:', error);
-        statusText.textContent = 'Rate unavailable';
+        errorText.textContent = 'Offline or rate unavailable.';
+        errorBanner.hidden = false;
+        statusText.textContent = 'Connection error';
     }
 }
 
@@ -111,6 +117,7 @@ async function init() {
         debounceTimer = setTimeout(() => chrome.runtime.sendMessage({ type: 'CHECK_NOW' }).catch(() => {}), 500);
     });
     refreshBtn.addEventListener('click', refreshLive);
+    retryBtn.addEventListener('click', refreshLive);
 
     await refreshLive();
 }

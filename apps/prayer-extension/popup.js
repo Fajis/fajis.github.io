@@ -31,6 +31,48 @@ function render(cache) {
     }));
 }
 
+function renderError(message) {
+    nextTitle.textContent = 'Unavailable';
+    const li = document.createElement('li');
+    li.className = 'prayer-empty';
+
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', '26');
+    svg.setAttribute('height', '26');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', '12');
+    c.setAttribute('cy', '12');
+    c.setAttribute('r', '10');
+    const l1 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l1.setAttribute('x1', '12');
+    l1.setAttribute('y1', '8');
+    l1.setAttribute('x2', '12');
+    l1.setAttribute('y2', '12');
+    const l2 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l2.setAttribute('x1', '12');
+    l2.setAttribute('y1', '16');
+    l2.setAttribute('x2', '12.01');
+    l2.setAttribute('y2', '16');
+    svg.append(c, l1, l2);
+
+    const text = document.createElement('span');
+    text.textContent = message;
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'btn-retry';
+    retry.textContent = 'Retry';
+    retry.addEventListener('click', () => refresh(true));
+
+    li.append(svg, text, retry);
+    timingsList.replaceChildren(li);
+}
+
 async function refresh(force = false) {
     const city = cityInput.value.trim() || DEFAULT_PRAYER_SETTINGS.city;
     const country = countryInput.value.trim() || DEFAULT_PRAYER_SETTINGS.country;
@@ -42,7 +84,8 @@ async function refresh(force = false) {
         chrome.runtime.sendMessage({ type: 'REFRESH_PRAYER', force }).catch(() => {});
     } catch (error) {
         console.error('Prayer fetch error:', error);
-        statusText.textContent = 'City not found';
+        statusText.textContent = 'City not found or offline';
+        renderError('Could not load timings. Check city/country or connection.');
     }
 }
 

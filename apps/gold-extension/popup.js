@@ -7,6 +7,9 @@ const targetUnitCurrency = document.getElementById('targetUnitCurrency');
 const alertStateEl = document.getElementById('alertState');
 const statusText = document.getElementById('statusText');
 const refreshBtn = document.getElementById('refreshBtn');
+const errorBanner = document.getElementById('errorBanner');
+const errorText = document.getElementById('errorText');
+const retryBtn = document.getElementById('retryBtn');
 
 let currentQuote = null;
 let isFetching = false;
@@ -83,12 +86,15 @@ async function refreshLive(silent = false) {
     if (!silent) statusText.textContent = 'Updating…';
     try {
         const quote = await fetchGoldQuote(currencySelect.value, 'XAU');
+        errorBanner.hidden = true;
         await chrome.storage.local.set({ lastQuote: quote });
         renderQuote(quote);
         chrome.runtime.sendMessage({ type: 'CHECK_NOW' }).catch(() => {});
     } catch (error) {
         console.error('Popup fetch error:', error);
-        statusText.textContent = 'Offline or rate error';
+        errorText.textContent = 'Offline or rate unavailable.';
+        errorBanner.hidden = false;
+        statusText.textContent = 'Connection error';
     } finally {
         isFetching = false;
     }
@@ -133,6 +139,7 @@ async function init() {
         }, 600);
     });
     refreshBtn.addEventListener('click', () => refreshLive(false));
+    retryBtn.addEventListener('click', () => refreshLive(false));
 
     await refreshLive(false);
     const liveTimer = setInterval(() => refreshLive(true), 10000);

@@ -81,10 +81,21 @@ function render() {
         (parseFloat(document.getElementById('inputMonths').value) || 0);
 
     const out = cfg.calc(p, r, months);
-    document.getElementById('resultMain').textContent = out ? fmt(out.main) : '0.00';
-
+    const resultMain = document.getElementById('resultMain');
+    const calcEmpty = document.getElementById('calcEmpty');
     const breakdown = document.getElementById('breakdownRow');
-    if (cfg.sub1 && out) {
+
+    if (!out || p <= 0) {
+        resultMain.textContent = '—';
+        calcEmpty.hidden = false;
+        breakdown.style.display = 'none';
+        return;
+    }
+
+    calcEmpty.hidden = true;
+    resultMain.textContent = fmt(out.main);
+
+    if (cfg.sub1) {
         breakdown.style.display = 'grid';
         document.getElementById('subLabel1').textContent = cfg.sub1;
         document.getElementById('subLabel2').textContent = cfg.sub2;
