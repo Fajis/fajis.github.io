@@ -31,10 +31,9 @@
             <div class="popover-header">
               <span>Quick Links</span>
               <div class="inline-row">
-                <button id="open-all-links" class="text-btn" type="button" title="Open all links in new tabs">Open all</button>
-                <button id="add-link-toggle" class="icon-btn" type="button" title="Add link" aria-label="Add link">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                </button>
+                <button id="open-all-links" class="text-btn" type="button" title="Open all links in new tabs">Open
+                  all</button>
+                <button id="add-link-toggle" class="icon-btn" type="button" title="Add link">+</button>
               </div>
             </div>
             <form id="add-link-form" class="add-link-form hidden">
@@ -83,8 +82,9 @@
               </div>
             </div>
             <div id="prayer-settings" class="widget-settings hidden">
-              <input id="prayer-city" type="text" placeholder="City">
+              <button id="prayer-detect" class="pill-btn" type="button">Detect</button>
               <select id="prayer-country" aria-label="Country"></select>
+              <input id="prayer-city" type="text" placeholder="City">
               <select id="prayer-method" aria-label="Calculation method">
                 <option value="4">Umm Al-Qura (Makkah)</option>
                 <option value="2">ISNA (North America)</option>
@@ -92,10 +92,7 @@
                 <option value="5">Egyptian General Authority</option>
                 <option value="1">Karachi</option>
               </select>
-              <div class="inline-row">
-                <button id="prayer-detect" class="pill-btn" type="button">Find my city</button>
-                <button id="prayer-save" class="btn-primary" type="button">Save</button>
-              </div>
+              <button id="prayer-save" class="btn-primary" type="button">Save</button>
               <div id="prayer-detect-status" class="detect-status"></div>
             </div>
             <ul id="prayer-list" class="prayer-list"></ul>
@@ -137,6 +134,11 @@
                 <option value="C">Celsius (°C)</option>
                 <option value="F">Fahrenheit (°F)</option>
               </select>
+              <button id="weather-detect" class="pill-btn" type="button">Detect</button>
+              <select id="weather-country" aria-label="Country"></select>
+              <input id="weather-city" type="text" placeholder="City">
+              <button id="weather-save" class="btn-primary" type="button">Save</button>
+              <div id="weather-detect-status" class="detect-status"></div>
             </div>
             <div id="weather-detail" class="card-sub">--</div>
           </div>
@@ -151,8 +153,13 @@
             <div class="focus-label">TODAY&apos;S GOAL</div>
             <div class="focus-item">
               <span id="focus-text" class="focus-text"></span>
-              <button id="focus-clear" class="icon-btn focus-clear" type="button" title="Clear goal" aria-label="Clear goal">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <button id="focus-clear" class="icon-btn focus-clear" type="button" title="Clear goal"
+                aria-label="Clear goal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
               </button>
             </div>
           </div>
@@ -163,52 +170,96 @@
           <!-- FX Pill -->
           <div class="popover-anchor" id="fx-wrap">
             <button id="fx-btn" class="pill-btn icon-pill" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 2 5 1.5 5 4a2.5 2.5 0 0 1-5 0"/><line x1="12" y1="6" x2="12" y2="18"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 2 5 1.5 5 4a2.5 2.5 0 0 1-5 0" />
+                <line x1="12" y1="6" x2="12" y2="18" />
+              </svg>
               <span id="fx-result">FX</span>
             </button>
             <div id="fx-popover" class="popover popover-up hidden">
               <div class="popover-header">
                 <span id="fx-summary">FX Settings</span>
                 <div class="inline-row">
-                  <button class="icon-btn pill-move-btn" data-pill="fx" data-dir="-1" type="button" title="Move left">←</button>
-                  <button class="icon-btn pill-move-btn" data-pill="fx" data-dir="1" type="button" title="Move right">→</button>
+                  <button class="icon-btn pill-move-btn" data-pill="fx" data-dir="-1" type="button"
+                    title="Move left">←</button>
+                  <button class="icon-btn pill-move-btn" data-pill="fx" data-dir="1" type="button"
+                    title="Move right">→</button>
                   <button id="fx-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
                 </div>
               </div>
               <div class="fx-row-2">
                 <select id="fx-from">
-                  <option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option>
-                  <option value="SAR">SAR</option><option value="AED">AED</option><option value="BHD">BHD</option><option value="INR">INR</option>
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                  <option value="SAR">SAR</option>
+                  <option value="AED">AED</option>
+                  <option value="BHD">BHD</option>
+                  <option value="INR">INR</option>
                 </select>
                 <span>→</span>
                 <select id="fx-to">
-                  <option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option>
-                  <option value="SAR">SAR</option><option value="AED">AED</option><option value="BHD">BHD</option><option value="INR">INR</option>
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                  <option value="SAR">SAR</option>
+                  <option value="AED">AED</option>
+                  <option value="BHD">BHD</option>
+                  <option value="INR">INR</option>
                 </select>
               </div>
-              <label class="toggle-row" style="margin-top:8px"><input id="fx-show-rate" type="checkbox" checked> Show pair in title</label>
+              <label class="toggle-row" style="margin-top:8px"><input id="fx-show-rate" type="checkbox" checked> Show
+                pair in title</label>
             </div>
           </div>
 
           <!-- Gold Pill -->
           <div class="popover-anchor" id="gold-wrap">
             <button id="gold-btn" class="pill-btn icon-pill" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 18 4 21 10 3 10"/><polygon points="3 14 21 14 19 20 5 20"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <polygon points="6 4 18 4 21 10 3 10" />
+                <polygon points="3 14 21 14 19 20 5 20" />
+              </svg>
               <span id="gold-box">Gold</span>
             </button>
             <div id="gold-popover" class="popover popover-up hidden">
               <div class="popover-header">
                 <span id="gold-summary">Gold Settings</span>
                 <div class="inline-row">
-                  <button class="icon-btn pill-move-btn" data-pill="gold" data-dir="-1" type="button" title="Move left">←</button>
-                  <button class="icon-btn pill-move-btn" data-pill="gold" data-dir="1" type="button" title="Move right">→</button>
+                  <button class="icon-btn pill-move-btn" data-pill="gold" data-dir="-1" type="button"
+                    title="Move left">←</button>
+                  <button class="icon-btn pill-move-btn" data-pill="gold" data-dir="1" type="button"
+                    title="Move right">→</button>
                   <button id="gold-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
                 </div>
               </div>
               <div class="gold-row-3">
-                <select id="gold-unit" aria-label="Weight unit"><option value="g">g</option><option value="8g">Pavan (8g)</option><option value="tola">Tola</option><option value="10g">10g</option><option value="oz">oz</option><option value="kg">kg</option></select>
-                <select id="gold-karat" aria-label="Gold karat"><option value="24">24K</option><option value="22">22K</option><option value="21">21K</option><option value="18">18K</option></select>
-                <select id="gold-currency" aria-label="Currency"><option value="USD">USD</option><option value="SAR">SAR</option><option value="AED">AED</option><option value="BHD">BHD</option><option value="INR">INR</option><option value="EUR">EUR</option><option value="GBP">GBP</option></select>
+                <select id="gold-unit" aria-label="Weight unit">
+                  <option value="g">g</option>
+                  <option value="8g">Pavan (8g)</option>
+                  <option value="tola">Tola</option>
+                  <option value="10g">10g</option>
+                  <option value="oz">oz</option>
+                  <option value="kg">kg</option>
+                </select>
+                <select id="gold-karat" aria-label="Gold karat">
+                  <option value="24">24K</option>
+                  <option value="22">22K</option>
+                  <option value="21">21K</option>
+                  <option value="18">18K</option>
+                </select>
+                <select id="gold-currency" aria-label="Currency">
+                  <option value="USD">USD</option>
+                  <option value="SAR">SAR</option>
+                  <option value="AED">AED</option>
+                  <option value="BHD">BHD</option>
+                  <option value="INR">INR</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                </select>
               </div>
             </div>
           </div>
@@ -216,28 +267,36 @@
           <!-- Crypto Pill -->
           <div class="popover-anchor" id="crypto-wrap">
             <button id="crypto-btn" class="pill-btn icon-pill" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+                <polyline points="16 7 22 7 22 13" />
+              </svg>
               <span id="crypto-summary">Crypto</span>
             </button>
             <div id="crypto-popover" class="popover popover-up popover-right hidden">
               <div class="popover-header">
                 <span>Crypto Coins</span>
                 <div class="inline-row">
-                  <button class="icon-btn pill-move-btn" data-pill="crypto" data-dir="-1" type="button" title="Move left">←</button>
-                  <button class="icon-btn pill-move-btn" data-pill="crypto" data-dir="1" type="button" title="Move right">→</button>
+                  <button class="icon-btn pill-move-btn" data-pill="crypto" data-dir="-1" type="button"
+                    title="Move left">←</button>
+                  <button class="icon-btn pill-move-btn" data-pill="crypto" data-dir="1" type="button"
+                    title="Move right">→</button>
                   <button id="crypto-refresh" class="icon-btn" type="button" title="Refresh">↻</button>
                 </div>
               </div>
               <ul id="crypto-list" class="prayer-list" style="margin-bottom:10px"></ul>
               <div class="widget-toggles-grid">
-                <label class="toggle-row"><input type="radio" name="crypto-coin" data-coin="bitcoin" checked> BTC</label>
+                <label class="toggle-row"><input type="radio" name="crypto-coin" data-coin="bitcoin" checked>
+                  BTC</label>
                 <label class="toggle-row"><input type="radio" name="crypto-coin" data-coin="ethereum"> ETH</label>
                 <label class="toggle-row"><input type="radio" name="crypto-coin" data-coin="solana"> SOL</label>
                 <label class="toggle-row"><input type="radio" name="crypto-coin" data-coin="ripple"> XRP</label>
               </div>
             </div>
           </div>
-        </div>      </div>
+        </div>
+      </div>
 
       <!-- Non-modal Borderless Floating Quick Setup -->
       <div id="guide-strip" class="guide-strip hidden" role="region" aria-label="Quick Guide">
@@ -252,29 +311,22 @@
         <div class="guide-sections">
           <div class="guide-grid-2">
             <div class="guide-section">
-              <span class="guide-label">Name</span>
+              <span class="guide-label">Name &amp; Clock</span>
               <div class="guide-row">
                 <input id="guide-name" type="text" placeholder="Your name" maxlength="28">
+                <label class="toggle-row"><input id="guide-24h" type="checkbox" checked> 24-hour</label>
               </div>
             </div>
 
             <div class="guide-section">
-              <span class="guide-label">Clock</span>
-              <div class="guide-clock-switch" role="group" aria-label="Clock format">
-                <button type="button" class="guide-clock-opt" data-24h="false">12-hour</button>
-                <button type="button" class="guide-clock-opt" data-24h="true">24-hour</button>
+              <span class="guide-label">City</span>
+              <div class="guide-row">
+                <input id="guide-city" type="text" placeholder="City">
+                <select id="guide-country" aria-label="Country"></select>
+                <button id="guide-detect" class="pill-btn guide-detect-btn" type="button">Detect</button>
               </div>
+              <span id="guide-detect-status" class="guide-hint"></span>
             </div>
-          </div>
-
-          <div class="guide-section">
-            <span class="guide-label">Location</span>
-            <div class="guide-row">
-              <button id="guide-detect" class="pill-btn guide-detect-btn" type="button">Detect</button>
-              <select id="guide-country" aria-label="Country"></select>
-              <input id="guide-city" type="text" placeholder="City">
-            </div>
-            <span id="guide-detect-status" class="guide-hint"></span>
           </div>
 
           <div class="guide-section">
@@ -321,8 +373,16 @@
 
       <div id="zone-br" class="drop-zone bottom-right" data-zone="br">
 
-        <a class="pill-btn icon-pill bmc-pill" href="https://buymeacoffee.com/fajis" target="_blank" rel="noopener" title="Buy me a coffee">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+        <a class="pill-btn icon-pill bmc-pill" href="https://buymeacoffee.com/fajis" target="_blank" rel="noopener"
+          title="Buy me a coffee">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+            <line x1="6" y1="2" x2="6" y2="4" />
+            <line x1="10" y1="2" x2="10" y2="4" />
+            <line x1="14" y1="2" x2="14" y2="4" />
+          </svg>
           <span>Coffee</span>
         </a>
         <button id="open-guide-btn" class="pill-btn icon-pill" type="button" title="Open Quick Guide">
@@ -379,7 +439,8 @@
                   <input id="custom-bg-file" type="file" accept="image/*" hidden>
                 </label>
               </div>
-              <a class="dm-ext-link" href="https://buymeacoffee.com/fajis" target="_blank" rel="noopener">Buy me a coffee ☕ ↗</a>
+              <a class="dm-ext-link" href="https://buymeacoffee.com/fajis" target="_blank" rel="noopener">Buy me a
+                coffee ☕ ↗</a>
             </div>
           </div>
         </div>

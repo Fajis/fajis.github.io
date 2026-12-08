@@ -680,7 +680,7 @@
   }
 
   function populateCountrySelects() {
-    [$('prayer-country'), $('guide-country')].forEach(sel => {
+    [$('prayer-country'), $('weather-country'), $('guide-country')].forEach(sel => {
       if (!sel) return;
       sel.innerHTML = '';
       COUNTRIES.forEach(c => {
@@ -694,9 +694,20 @@
 
   function syncLocationInputs() {
     $('prayer-city').value = state.prayerCity;
+    if ($('weather-city')) $('weather-city').value = state.prayerCity;
     $('guide-city').value = state.prayerCity;
     setCountrySelectValue($('prayer-country'), state.prayerCountry);
+    setCountrySelectValue($('weather-country'), state.prayerCountry);
     setCountrySelectValue($('guide-country'), state.prayerCountry);
+  }
+
+  function applyLocation(city, country) {
+    state.prayerCity = (city || '').trim() || 'Riyadh';
+    state.prayerCountry = country || 'Saudi Arabia';
+    saveState();
+    syncLocationInputs();
+    fetchPrayerTimes(true);
+    fetchWeather(true);
   }
 
   const COUNTRY_CURRENCY = {
@@ -1160,14 +1171,14 @@
 
     $('prayer-method').value = state.prayerMethod || '4';
     $('prayer-save').addEventListener('click', () => {
-      state.prayerCity = $('prayer-city').value.trim() || 'Riyadh';
-      state.prayerCountry = $('prayer-country').value || 'Saudi Arabia';
       state.prayerMethod = $('prayer-method').value || '4';
-      saveState();
-      syncLocationInputs();
-      fetchPrayerTimes(true);
+      applyLocation($('prayer-city').value, $('prayer-country').value);
+    });
+    $('weather-save').addEventListener('click', () => {
+      applyLocation($('weather-city').value, $('weather-country').value);
     });
     $('prayer-detect').addEventListener('click', () => detectLocation(true, 'prayer-detect-status'));
+    $('weather-detect').addEventListener('click', () => detectLocation(true, 'weather-detect-status'));
     $('guide-detect').addEventListener('click', () => detectLocation(true, 'guide-detect-status'));
     $('prayer-refresh').addEventListener('click', () => fetchPrayerTimes(true));
 
