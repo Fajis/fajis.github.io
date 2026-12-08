@@ -13,6 +13,27 @@ const DEFAULTS = {
 let observer = null;
 let isEnabled = false;
 const savedRootVars = new Map();
+const pendingNodes = new Set();
+let rafScheduled = false;
+
+function scheduleDarken(node) {
+    if (!isEnabled || !node || node.nodeType !== 1) return;
+    pendingNodes.add(node);
+    if (rafScheduled) return;
+    rafScheduled = true;
+    requestAnimationFrame(() => {
+        rafScheduled = false;
+        if (!isEnabled) {
+            pendingNodes.clear();
+            return;
+        }
+        const batch = Array.from(pendingNodes);
+        pendingNodes.clear();
+        for (const el of batch) {
+            darkenTree(el);
+        }
+    });
+}
 
 function parseColor(str) {
     if (!str) return null;
@@ -281,12 +302,27 @@ function applySettings(settings) {
             observer = new MutationObserver(mutations => {
                 if (!isEnabled) return;
                 for (const m of mutations) {
-                    for (const node of m.addedNodes) {
-                        if (node.nodeType === 1) darkenTree(node);
+                    if (m.type === 'attributes') {
+                        if (m.attributeName === 'style' && (
+                            m.target.hasAttribute('data-dm-bg') ||
+                            m.target.hasAttribute('data-dm-fg')
+                        )) {
+                            continue;
+                        }
+                        scheduleDarken(m.target);
+                    } else {
+                        for (const node of m.addedNodes) {
+                            if (node.nodeType === 1) scheduleDarken(node);
+                        }
                     }
                 }
             });
-            observer.observe(document.documentElement, { childList: true, subtree: true });
+            observer.observe(document.documentElement, {
+                childList: true,
+                subtree: true,
+                attributes: true,
+                attributeFilter: ['class', 'style']
+            });
         }
     } else {
         isEnabled = false;
@@ -301,6 +337,10 @@ function applySettings(settings) {
 chrome.storage.local.get(DEFAULTS, applySettings);
 
 document.addEventListener('DOMContentLoaded', () => {
+    chrome.storage.local.get(DEFAULTS, applySettings);
+});
+
+window.addEventListener('load', () => {
     chrome.storage.local.get(DEFAULTS, applySettings);
 });
 
