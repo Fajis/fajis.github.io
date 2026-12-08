@@ -329,7 +329,9 @@ function darkenElement(el) {
     const hasGradient = !hasImageBg && cs.backgroundImage && cs.backgroundImage.includes('gradient(');
     const isLayout = tag === 'ASIDE' || tag === 'HEADER' || tag === 'NAV' || tag === 'MAIN' || tag === 'FOOTER' || tag === 'SECTION';
     const parentCs = el.parentElement ? getComputedStyle(el.parentElement) : null;
-    const isUnstyledInnerBtn = tag === 'BUTTON' && cs.borderRadius === '0px' && parentCs && parentCs.borderRadius !== '0px';
+    const isUnstyledInnerBtn = (tag === 'BUTTON' || el.getAttribute('role') === 'button') &&
+        cs.borderRadius === '0px' && !(parseFloat(cs.borderTopWidth) > 0) &&
+        (!el.textContent.trim() || (parentCs && parentCs.borderRadius !== '0px'));
     const isInteractive = (tag === 'BUTTON' || el.getAttribute('role') === 'button') && !isUnstyledInnerBtn;
     const isInput = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
     const isCardLevel = !isLayout && (tag === 'ARTICLE' || tag === 'FORM' || tag === 'TABLE' ||
