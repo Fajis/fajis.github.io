@@ -33,3 +33,9 @@
   summary: Daily prayer times, live countdown badge, and optional prayer-time reminders
   zip: /downloads/prayer-times-extension.zip
   icon: /apps/prayer-extension/icon.png
+
+- code: DRK
+  name: Smart Dark Mode
+  summary: Instant dark mode for any website with per-site toggles and brightness, contrast, and warmth sliders
+  zip: /downloads/smart-dark-mode-extension.zip
+  icon: /apps/darkmode-extension/icon.png

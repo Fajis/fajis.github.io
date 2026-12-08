@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Dark Mode</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <main class="popup">
+        <header class="header">
+            <div>
+                <span class="eyebrow">DISPLAY</span>
+                <h1>Smart Dark Mode</h1>
+            </div>
+            <button type="button" id="resetBtn" class="btn-ghost">Reset</button>
+        </header>
+
+        <section id="restrictedScreen" class="restricted" hidden>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>Browser internal pages cannot be styled.</span>
+            <span class="restricted-sub">Open any website to toggle dark mode.</span>
+        </section>
+
+        <section id="siteCard" class="switch-card">
+            <div class="switch-info">
+                <span class="eyebrow">THIS SITE</span>
+                <strong id="hostLabel">—</strong>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="siteToggle">
+                <span class="slider"></span>
+            </label>
+        </section>
+
+        <section class="switch-card">
+            <div class="switch-info">
+                <span class="eyebrow">ALL WEBSITES</span>
+                <strong>Global Dark Mode</strong>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="globalToggle">
+                <span class="slider"></span>
+            </label>
+        </section>
+
+        <section class="sliders">
+            <label class="range-field">
+                <div class="range-head">
+                    <span>Brightness</span>
+                    <span id="brightnessVal">100%</span>
+                </div>
+                <input type="range" id="brightnessRange" min="70" max="115" value="100">
+            </label>
+            <label class="range-field">
+                <div class="range-head">
+                    <span>Contrast</span>
+                    <span id="contrastVal">100%</span>
+                </div>
+                <input type="range" id="contrastRange" min="85" max="120" value="100">
+            </label>
+            <label class="range-field">
+                <div class="range-head">
+                    <span>Warmth</span>
+                    <span id="sepiaVal">0%</span>
+                </div>
+                <input type="range" id="sepiaRange" min="0" max="40" value="0">
+            </label>
+        </section>
+
+        <footer class="footer">
+            <span>Applies instantly</span>
+            <a href="https://buymeacoffee.com/fajis" target="_blank" rel="noopener">Support ☕</a>
+        </footer>
+    </main>
+
+    <script src="popup.js"></script>
+</body>
+</html>
