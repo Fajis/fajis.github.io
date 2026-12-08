@@ -19,6 +19,33 @@ const retryBtn = document.getElementById('retryBtn');
 
 let currentQuote = null;
 let debounceTimer = null;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function animateNumber(el, target, formatFn, duration = 360) {
+    if (!el || isNaN(target)) return;
+    if (el._rafId) cancelAnimationFrame(el._rafId);
+    const startVal = typeof el._numVal === 'number' ? el._numVal : target;
+    if (reduceMotion || startVal === target) {
+        el._numVal = target;
+        el.textContent = formatFn(target);
+        return;
+    }
+    const startTime = performance.now();
+    function tick(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const current = startVal + (target - startVal) * eased;
+        el._numVal = current;
+        el.textContent = formatFn(current);
+        if (t < 1) {
+            el._rafId = requestAnimationFrame(tick);
+        } else {
+            el._numVal = target;
+            el.textContent = formatFn(target);
+        }
+    }
+    el._rafId = requestAnimationFrame(tick);
+}
 
 function fillSelects() {
     const makeOpts = () => FX_CURRENCIES.map(c => new Option(`${c.code} — ${c.country}`, c.code));
@@ -37,9 +64,13 @@ function renderQuote(quote) {
     currentQuote = quote;
     if (!quote) return;
 
-    rateValue.textContent = `${quote.rate.toFixed(4)} ${quote.target}`;
+    animateNumber(rateValue, quote.rate, v => `${v.toFixed(4)} ${quote.target}`);
     const amt = parseFloat(amountInput.value) || 0;
-    convertedValue.textContent = `${(amt * quote.rate).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${quote.target}`;
+    animateNumber(
+        convertedValue,
+        amt * quote.rate,
+        v => `${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${quote.target}`
+    );
 
     const target = parseFloat(targetRateInput.value) || 0;
     const hit = alertEnabled.checked && target > 0 && quote.rate >= target;

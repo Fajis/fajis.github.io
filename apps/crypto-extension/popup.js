@@ -18,6 +18,33 @@ const retryBtn = document.getElementById('retryBtn');
 let currentQuote = null;
 let isFetching = false;
 let debounceTimer = null;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function animateNumber(el, target, formatFn, duration = 360) {
+    if (!el || isNaN(target)) return;
+    if (el._rafId) cancelAnimationFrame(el._rafId);
+    const startVal = typeof el._numVal === 'number' ? el._numVal : target;
+    if (reduceMotion || startVal === target) {
+        el._numVal = target;
+        el.textContent = formatFn(target);
+        return;
+    }
+    const startTime = performance.now();
+    function tick(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const current = startVal + (target - startVal) * eased;
+        el._numVal = current;
+        el.textContent = formatFn(current);
+        if (t < 1) {
+            el._rafId = requestAnimationFrame(tick);
+        } else {
+            el._numVal = target;
+            el.textContent = formatFn(target);
+        }
+    }
+    el._rafId = requestAnimationFrame(tick);
+}
 
 function fillSelects() {
     coinSelect.replaceChildren(...COINS.map(c => new Option(`${c.name} (${c.symbol})`, c.id)));
@@ -35,7 +62,7 @@ function renderQuote(quote) {
     currentQuote = quote;
     if (!quote) return;
 
-    priceValue.textContent = `${formatCryptoPrice(quote.price)} ${quote.currency}`;
+    animateNumber(priceValue, quote.price, v => `${formatCryptoPrice(v)} ${quote.currency}`);
     const chg = Number(quote.change24h) || 0;
     changeValue.textContent = `${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%`;
     changeValue.classList.toggle('is-up', chg >= 0);

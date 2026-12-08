@@ -66,8 +66,35 @@ const MODES = {
 };
 
 let activeMode = 'emi';
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const fmt = v => (isNaN(v) ? '0.00' : v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+
+function animateNumber(el, target, duration = 320) {
+    if (!el || isNaN(target)) return;
+    if (el._rafId) cancelAnimationFrame(el._rafId);
+    const startVal = typeof el._numVal === 'number' ? el._numVal : 0;
+    if (reduceMotion || startVal === target) {
+        el._numVal = target;
+        el.textContent = fmt(target);
+        return;
+    }
+    const startTime = performance.now();
+    function tick(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const current = startVal + (target - startVal) * eased;
+        el._numVal = current;
+        el.textContent = fmt(current);
+        if (t < 1) {
+            el._rafId = requestAnimationFrame(tick);
+        } else {
+            el._numVal = target;
+            el.textContent = fmt(target);
+        }
+    }
+    el._rafId = requestAnimationFrame(tick);
+}
 
 function render() {
     const cfg = MODES[activeMode];
@@ -93,14 +120,14 @@ function render() {
     }
 
     calcEmpty.hidden = true;
-    resultMain.textContent = fmt(out.main);
+    animateNumber(resultMain, out.main);
 
     if (cfg.sub1) {
         breakdown.style.display = 'grid';
         document.getElementById('subLabel1').textContent = cfg.sub1;
         document.getElementById('subLabel2').textContent = cfg.sub2;
-        document.getElementById('subVal1').textContent = fmt(out.s1);
-        document.getElementById('subVal2').textContent = fmt(out.s2);
+        animateNumber(document.getElementById('subVal1'), out.s1);
+        animateNumber(document.getElementById('subVal2'), out.s2);
     } else {
         breakdown.style.display = 'none';
     }

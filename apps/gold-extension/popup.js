@@ -14,6 +14,33 @@ const retryBtn = document.getElementById('retryBtn');
 let currentQuote = null;
 let isFetching = false;
 let checkDebounce = null;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function animateNumber(el, target, formatFn, duration = 360) {
+    if (!el || isNaN(target)) return;
+    if (el._rafId) cancelAnimationFrame(el._rafId);
+    const startVal = typeof el._numVal === 'number' ? el._numVal : target;
+    if (reduceMotion || startVal === target) {
+        el._numVal = target;
+        el.textContent = formatFn(target);
+        return;
+    }
+    const startTime = performance.now();
+    function tick(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const current = startVal + (target - startVal) * eased;
+        el._numVal = current;
+        el.textContent = formatFn(current);
+        if (t < 1) {
+            el._rafId = requestAnimationFrame(tick);
+        } else {
+            el._numVal = target;
+            el.textContent = formatFn(target);
+        }
+    }
+    el._rafId = requestAnimationFrame(tick);
+}
 
 function populateCurrencies() {
     const options = GOLD_CURRENCIES.map(item =>
@@ -39,7 +66,9 @@ function renderQuote(quote) {
 
     purities.forEach((p, idx) => {
         const value = computeGoldPrice(quote.spotUsd, quote.fxRate, unitSelect.value, p.label, 'XAU');
-        if (valueEls[idx]) valueEls[idx].textContent = `${formatGoldValue(value)} ${quote.currency}`;
+        if (valueEls[idx]) {
+            animateNumber(valueEls[idx], value, v => `${formatGoldValue(v)} ${quote.currency}`);
+        }
     });
 
     const target = parseFloat(targetPriceInput.value) || 0;
