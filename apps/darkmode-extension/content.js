@@ -370,12 +370,16 @@ function darkenElement(el) {
         el.style.setProperty('color', textShade, 'important');
     }
 
-    const hasBorder = parseFloat(cs.borderTopWidth) > 0 ||
-        parseFloat(cs.borderBottomWidth) > 0 ||
-        parseFloat(cs.borderLeftWidth) > 0 ||
-        parseFloat(cs.borderRightWidth) > 0;
-    const border = hasBorder ? parseColor(cs.borderTopColor) || parseColor(cs.borderBottomColor) : null;
-    if (border) {
+    const topW = parseFloat(cs.borderTopWidth) || 0;
+    const botW = parseFloat(cs.borderBottomWidth) || 0;
+    const leftW = parseFloat(cs.borderLeftWidth) || 0;
+    const rightW = parseFloat(cs.borderRightWidth) || 0;
+    const visibleBorder =
+        (topW > 0 && parseColor(cs.borderTopColor)) ||
+        (botW > 0 && parseColor(cs.borderBottomColor)) ||
+        (leftW > 0 && parseColor(cs.borderLeftColor)) ||
+        (rightW > 0 && parseColor(cs.borderRightColor));
+    if (visibleBorder) {
         if (!el.hasAttribute('data-dm-bd')) {
             el.setAttribute('data-dm-bd', el.style.getPropertyValue('border-color'));
         }
