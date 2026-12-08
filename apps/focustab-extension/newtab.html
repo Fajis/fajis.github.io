@@ -39,7 +39,10 @@
             <form id="add-link-form" class="add-link-form hidden">
               <input id="link-title" type="text" placeholder="Title (e.g. GitHub)" required maxlength="24">
               <input id="link-url" type="url" placeholder="https://..." required>
-              <button type="submit" class="btn-primary">Add</button>
+              <div class="inline-row">
+                <button type="submit" class="btn-primary" style="flex:1">Add</button>
+                <button type="button" id="add-link-cancel" class="pill-btn">Close</button>
+              </div>
             </form>
             <ul id="links-list" class="links-list"></ul>
           </div>
