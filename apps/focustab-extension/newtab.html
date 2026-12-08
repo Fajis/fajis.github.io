@@ -36,12 +36,14 @@
         </div>
 
         <form id="search-form" class="search-pill">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <select id="search-engine" class="search-engine" aria-label="Search engine">
             <option value="https://www.google.com/search?q=">Google</option>
-            <option value="https://duckduckgo.com/?q=">DuckDuckGo</option>
+            <option value="https://duckduckgo.com/?q=">DDG</option>
             <option value="https://chatgpt.com/?q=">ChatGPT</option>
             <option value="https://www.youtube.com/results?search_query=">YouTube</option>
           </select>
+          <span class="search-divider" aria-hidden="true"></span>
           <input id="search-input" type="text" placeholder="Search web or AI..." autocomplete="off">
         </form>
       </div>
