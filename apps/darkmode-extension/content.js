@@ -22,7 +22,8 @@ function parseColor(str) {
         const a = rgb[4] !== undefined ? parseFloat(rgb[4]) : 1;
         if (a <= 0.02) return null;
         const r = Number(rgb[1]), g = Number(rgb[2]), b = Number(rgb[3]);
-        return { r, g, b, a, lum: (0.299 * r + 0.587 * g + 0.114 * b) / 255 };
+        const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+        return { r, g, b, a, chroma, lum: (0.299 * r + 0.587 * g + 0.114 * b) / 255 };
     }
     const hex = s.match(/^#([0-9a-f]{3,8})$/i);
     if (hex) {
@@ -36,10 +37,25 @@ function parseColor(str) {
             const b = parseInt(h.slice(4, 6), 16);
             const a = h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1;
             if (a <= 0.02) return null;
-            return { r, g, b, a, lum: (0.299 * r + 0.587 * g + 0.114 * b) / 255 };
+            const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+            return { r, g, b, a, chroma, lum: (0.299 * r + 0.587 * g + 0.114 * b) / 255 };
         }
     }
     return null;
+}
+
+function getEffectiveBg(el) {
+    let cur = el;
+    while (cur && cur.nodeType === 1) {
+        const bg = parseColor(getComputedStyle(cur).backgroundColor);
+        if (bg && bg.a > 0.25) return bg;
+        cur = cur.parentElement;
+    }
+    return { r: 36, g: 39, b: 44, a: 1, chroma: 8, lum: 0.15 };
+}
+
+function isNeutralSurface(c) {
+    return c && c.chroma < 32;
 }
 
 function rewriteRootCssVars() {
@@ -63,9 +79,8 @@ function rewriteRootCssVars() {
                 if (!prop.startsWith('--') || seen.has(prop)) continue;
                 seen.add(prop);
 
-                const val = rootStyle.getPropertyValue(prop);
-                const c = parseColor(val);
-                if (!c) continue;
+                const c = parseColor(rootStyle.getPropertyValue(prop));
+                if (!c || !isNeutralSurface(c)) continue;
 
                 const lower = prop.toLowerCase();
                 const isTextVar = /text|fg|font|ink|heading|title|label|muted/.test(lower);
@@ -98,29 +113,39 @@ function restoreRootCssVars() {
     savedRootVars.clear();
 }
 
+function hasLightShadow(shadowStr) {
+    if (!shadowStr || shadowStr === 'none') return false;
+    const matches = shadowStr.match(/rgba?\([^)]+\)|#[0-9a-f]{3,8}/gi) || [];
+    return matches.some(m => {
+        const c = parseColor(m);
+        return c && c.lum > 0.45;
+    });
+}
+
 function darkenElement(el) {
     if (!el || el.nodeType !== 1) return;
     const tag = el.tagName;
-    if (tag === 'IMG' || tag === 'VIDEO' || tag === 'SVG' || tag === 'CANVAS' || tag === 'PICTURE') return;
+    if (tag === 'IMG' || tag === 'VIDEO' || tag === 'SVG' || tag === 'CANVAS' || tag === 'PICTURE' || tag === 'IFRAME') return;
 
     const cs = getComputedStyle(el);
     const bg = parseColor(cs.backgroundColor);
     const hasGradient = cs.backgroundImage && cs.backgroundImage.includes('gradient(');
     const isCardLevel = tag === 'ARTICLE' || tag === 'FORM' || tag === 'TABLE' ||
-        cs.borderRadius !== '0px' || (cs.boxShadow && cs.boxShadow !== 'none');
+        (cs.borderRadius !== '0px' && el.offsetHeight >= 48);
 
-    if (hasGradient) {
+    // Only transform neutral (grey/white/black) gradients & backgrounds; preserve brand/status colors
+    if (hasGradient && (!bg || isNeutralSurface(bg))) {
         if (!el.hasAttribute('data-dm-bgimg')) {
             el.setAttribute('data-dm-bgimg', el.style.getPropertyValue('background-image'));
         }
         el.style.setProperty('background-image', 'none', 'important');
-        if (!bg || bg.lum > 0.45 || bg.lum < 0.09) {
+        if (!bg || bg.lum > 0.48 || bg.lum < 0.09) {
             if (!el.hasAttribute('data-dm-bg')) {
                 el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
             }
             el.style.setProperty('background-color', isCardLevel ? '#31363d' : '#2a2e34', 'important');
         }
-    } else if (bg && (bg.lum > 0.5 || bg.lum < 0.09)) {
+    } else if (bg && isNeutralSurface(bg) && (bg.lum > 0.5 || bg.lum < 0.09)) {
         if (!el.hasAttribute('data-dm-bg')) {
             el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
         }
@@ -137,27 +162,37 @@ function darkenElement(el) {
         el.style.setProperty('background-color', shade, 'important');
     }
 
-    if (cs.boxShadow && cs.boxShadow !== 'none') {
-        if (!el.hasAttribute('data-dm-shadow')) {
-            el.setAttribute('data-dm-shadow', el.style.getPropertyValue('box-shadow'));
-        }
-        el.style.setProperty('box-shadow', 'none', 'important');
-    }
-
+    // Content-aware text contrast based on effective background luminance
+    const effBg = getEffectiveBg(el);
     const fg = parseColor(cs.color);
-    if (fg && fg.lum < 0.55) {
-        if (!el.hasAttribute('data-dm-fg')) {
-            el.setAttribute('data-dm-fg', el.style.getPropertyValue('color'));
+    if (fg && isNeutralSurface(fg)) {
+        if (effBg.lum < 0.45 && fg.lum < 0.52) {
+            if (!el.hasAttribute('data-dm-fg')) {
+                el.setAttribute('data-dm-fg', el.style.getPropertyValue('color'));
+            }
+            el.style.setProperty('color', tag === 'A' ? '#ffb000' : '#eceef1', 'important');
+        } else if (effBg.lum >= 0.55 && fg.lum > 0.65) {
+            if (!el.hasAttribute('data-dm-fg')) {
+                el.setAttribute('data-dm-fg', el.style.getPropertyValue('color'));
+            }
+            el.style.setProperty('color', '#111827', 'important');
         }
-        el.style.setProperty('color', tag === 'A' ? '#ffb000' : '#e6e8eb', 'important');
     }
 
     const border = parseColor(cs.borderTopColor);
-    if (border && border.lum > 0.6) {
+    if (border && isNeutralSurface(border) && border.lum > 0.6) {
         if (!el.hasAttribute('data-dm-bd')) {
             el.setAttribute('data-dm-bd', el.style.getPropertyValue('border-color'));
         }
         el.style.setProperty('border-color', '#424852', 'important');
+    }
+
+    // Only strip light/white shadows or harsh inset glows; keep subtle dark elevation
+    if (hasLightShadow(cs.boxShadow) || (cs.boxShadow && cs.boxShadow.includes('inset'))) {
+        if (!el.hasAttribute('data-dm-shadow')) {
+            el.setAttribute('data-dm-shadow', el.style.getPropertyValue('box-shadow'));
+        }
+        el.style.setProperty('box-shadow', 'none', 'important');
     }
 }
 
@@ -239,9 +274,6 @@ function updateBaseStyle(enabled, settings) {
         }
         hr {
             border-color: #424852 !important;
-        }
-        * {
-            box-shadow: none !important;
         }
         *::before, *::after {
             background-image: none !important;
