@@ -912,6 +912,7 @@
     $('guide-detect-status').textContent = '';
     renderGuideThemes();
     showGuideStep(0);
+    $('hero-main').classList.add('hidden');
     $('guide-strip').classList.remove('hidden');
   }
 
@@ -927,6 +928,7 @@
     state.guideSeen = true;
     saveState();
     $('guide-strip').classList.add('hidden');
+    $('hero-main').classList.remove('hidden');
     syncLocationInputs();
     renderClockAndGreeting();
     renderVisibility();
@@ -1198,7 +1200,7 @@
 
     $('open-guide-btn').addEventListener('click', () => {
       if ($('guide-strip').classList.contains('hidden')) openGuide();
-      else $('guide-strip').classList.add('hidden');
+      else finishGuide();
     });
     document.querySelectorAll('.guide-tab').forEach(btn => {
       btn.addEventListener('click', () => showGuideStep(Number(btn.dataset.tab)));

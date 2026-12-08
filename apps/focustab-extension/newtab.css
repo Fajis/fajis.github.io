@@ -783,31 +783,35 @@ body {
   animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Non-modal Floating Quick Setup Strip */
+.bmc-pill {
+  text-decoration: none;
+}
+
+/* Non-modal Borderless Floating Quick Setup */
 .guide-strip {
-  margin-top: 22px;
+  margin-top: 0;
   width: 100%;
   max-width: 720px;
-  background: var(--surface);
-  backdrop-filter: blur(22px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 18px;
-  padding: 14px 16px;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  background: transparent;
+  border: none;
+  padding: 8px 0;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  text-align: left;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
   animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .guide-tabs {
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 8px;
   flex-wrap: wrap;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .guide-tab {
@@ -841,6 +845,7 @@ body {
 .guide-pane {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   flex-wrap: wrap;
 }
