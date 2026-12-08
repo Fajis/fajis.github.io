@@ -169,9 +169,9 @@
       </div>
     </section>
 
-    <!-- Bottom Corner Cards & Controls -->
-    <footer class="bottom-bar anim-in" style="--delay: 0.34s">
-      <div id="zone-bl" class="drop-zone bottom-left" data-zone="bl">
+    <!-- Corner Cards Row (Above Bottom Bar) -->
+    <div class="corner-cards-row anim-in" style="--delay: 0.3s">
+      <div class="cards-group">
         <!-- FX Card -->
         <div class="widget-card widget-item" id="fx-wrap" data-widget="fx">
           <div class="card-inner">
@@ -230,19 +230,9 @@
             </div>
           </div>
         </div>
-
-        <button id="bg-next" class="pill-btn icon-pill" type="button" title="Switch theme">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          <span>Theme</span>
-        </button>
-        <span id="bg-label" class="bg-label">Alpine Aurora</span>
       </div>
 
-      <div id="quote-box" class="quote-box" title="Click for another quote">
-        <span id="quote-text"></span>
-      </div>
-
-      <div id="zone-br" class="drop-zone bottom-right" data-zone="br">
+      <div class="cards-group">
         <!-- Crypto Card -->
         <div class="widget-card widget-item" id="crypto-wrap" data-widget="crypto">
           <div class="card-inner">
@@ -296,6 +286,24 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Bottom Controls Bar -->
+    <footer class="bottom-bar anim-in" style="--delay: 0.34s">
+      <div id="zone-bl" class="drop-zone bottom-left" data-zone="bl">
+        <button id="bg-next" class="pill-btn icon-pill" type="button" title="Switch theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Theme</span>
+        </button>
+        <span id="bg-label" class="bg-label">Alpine Aurora</span>
+      </div>
+
+      <div id="quote-box" class="quote-box" title="Click for another quote">
+        <span id="quote-text"></span>
+      </div>
+
+      <div id="zone-br" class="drop-zone bottom-right" data-zone="br">
 
         <button id="open-guide-btn" class="pill-btn icon-pill" type="button" title="Open Quick Guide">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>

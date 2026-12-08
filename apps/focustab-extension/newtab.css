@@ -906,10 +906,25 @@ body {
   background: rgba(18, 21, 28, 0.42);
 }
 
+.corner-cards-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.cards-group {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .bottom-bar,
 .bottom-left,
 .bottom-right {
-  align-items: flex-end;
+  align-items: center;
 }
 
 /* Corner Widget Cards */
