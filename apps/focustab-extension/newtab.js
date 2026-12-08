@@ -398,8 +398,6 @@
     $('focus-form').classList.toggle('hidden', hasFocus);
     $('focus-active').classList.toggle('hidden', !hasFocus);
     $('focus-text').textContent = state.focusText;
-    $('focus-text').classList.toggle('done', Boolean(state.focusDone));
-    $('focus-check').checked = Boolean(state.focusDone);
   }
 
   function renderLinks() {
@@ -1014,12 +1012,6 @@
       state.focusDone = false;
       state.focusDate = todayKey();
       $('focus-input').value = '';
-      saveState();
-      renderFocus();
-    });
-
-    $('focus-check').addEventListener('change', () => {
-      state.focusDone = $('focus-check').checked;
       saveState();
       renderFocus();
     });
