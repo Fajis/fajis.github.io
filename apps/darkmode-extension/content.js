@@ -350,11 +350,20 @@ function darkenElement(el) {
     const isCardLevel = !isLayout && (tag === 'ARTICLE' || tag === 'FORM' || tag === 'TABLE' ||
         (cs.borderRadius !== '0px' && el.offsetHeight >= 48));
 
+    const fg = parseColor(cs.color);
+    const isHiddenOverlayInput = tag === 'INPUT' && !fg;
     const isOverlayOverMedia = (cs.position === 'absolute' || cs.position === 'fixed') &&
         el.parentElement && Boolean(el.parentElement.querySelector('img, picture, video'));
 
     if (hasImageBg) {
         // Leave elements with real background photos/posters untouched
+    } else if (isHiddenOverlayInput) {
+        if (bg) {
+            if (!el.hasAttribute('data-dm-bg')) {
+                el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
+            }
+            el.style.setProperty('background-color', 'transparent', 'important');
+        }
     } else if (hasGradient) {
         if (!el.hasAttribute('data-dm-bgimg')) {
             el.setAttribute('data-dm-bgimg', el.style.getPropertyValue('background-image'));
@@ -399,7 +408,6 @@ function darkenElement(el) {
         }
     }
 
-    const fg = parseColor(cs.color);
     if (fg) {
         if (!el.hasAttribute('data-dm-fg')) {
             el.setAttribute('data-dm-fg', el.style.getPropertyValue('color'));
@@ -601,10 +609,10 @@ function applySettings(settings) {
                         if (m.target === document.documentElement || m.target === document.body) {
                             rewriteRootCssVars();
                         }
-                        if (m.attributeName === 'style' && (
-                            m.target.hasAttribute('data-dm-bg') ||
-                            m.target.hasAttribute('data-dm-fg')
-                        )) {
+                        if (m.attributeName === 'style' &&
+                            m.target.hasAttribute('data-dm-fg') &&
+                            m.target.style.getPropertyPriority('color') === 'important' &&
+                            (!m.target.hasAttribute('data-dm-bg') || m.target.style.getPropertyPriority('background-color') === 'important')) {
                             continue;
                         }
                         scheduleDarken(m.target);
