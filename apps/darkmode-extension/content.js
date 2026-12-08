@@ -141,12 +141,7 @@ function darkenElement(el) {
         if (!el.hasAttribute('data-dm-shadow')) {
             el.setAttribute('data-dm-shadow', el.style.getPropertyValue('box-shadow'));
         }
-        const isLargeCard = el.offsetHeight >= 80 && el.offsetWidth >= 140;
-        el.style.setProperty(
-            'box-shadow',
-            isLargeCard ? '0 2px 8px rgba(0, 0, 0, 0.22)' : 'none',
-            'important'
-        );
+        el.style.setProperty('box-shadow', 'none', 'important');
     }
 
     const fg = parseColor(cs.color);
@@ -244,6 +239,9 @@ function updateBaseStyle(enabled, settings) {
         }
         hr {
             border-color: #424852 !important;
+        }
+        *::before, *::after {
+            box-shadow: none !important;
         }
         ::-webkit-scrollbar {
             width: 10px;
