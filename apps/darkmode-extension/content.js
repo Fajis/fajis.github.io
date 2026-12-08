@@ -201,9 +201,9 @@ function recolorGradient(bgImage) {
 }
 
 function recolorShadow(shadowStr) {
-    return shadowStr.replace(/rgba?\([^)]+\)|#[0-9a-f]{3,8}/gi, match => {
+    return shadowStr.replace(/color\([^)]+\)|rgba?\([^)]+\)|hsla?\([^)]+\)|oklch\([^)]+\)|#[0-9a-f]{3,8}/gi, match => {
         const c = parseColor(match);
-        if (!c) return 'rgba(0, 0, 0, 0.3)';
+        if (!c) return 'rgba(0, 0, 0, 0.32)';
         if (c.lum > 0.7) return `rgba(255, 255, 255, ${Math.min(0.08, c.a * 0.25).toFixed(2)})`;
         return `rgba(0, 0, 0, ${Math.max(0.25, Math.min(0.45, c.a)).toFixed(2)})`;
     });
