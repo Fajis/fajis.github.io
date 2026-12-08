@@ -741,6 +741,18 @@
     }
   }
 
+  function formatPrayerTime(hhmm) {
+    const clean = String(hhmm || '').split(' ')[0];
+    const [hRaw, mRaw] = clean.split(':').map(Number);
+    if (!Number.isFinite(hRaw) || !Number.isFinite(mRaw)) return '--:--';
+    if (state.use24h) {
+      return `${String(hRaw).padStart(2, '0')}:${String(mRaw).padStart(2, '0')}`;
+    }
+    const suffix = hRaw >= 12 ? 'PM' : 'AM';
+    const h12 = hRaw % 12 || 12;
+    return `${h12}:${String(mRaw).padStart(2, '0')} ${suffix}`;
+  }
+
   function renderPrayerUI() {
     const cache = state.prayerCache;
     syncLocationInputs();
@@ -787,7 +799,7 @@
       const nameSpan = document.createElement('span');
       nameSpan.textContent = k;
       const timeSpan = document.createElement('span');
-      timeSpan.textContent = String(cache.timings[k] || '--:--').split(' ')[0];
+      timeSpan.textContent = formatPrayerTime(cache.timings[k]);
       li.append(nameSpan, timeSpan);
       list.appendChild(li);
     });
@@ -930,6 +942,7 @@
       state.use24h = !state.use24h;
       saveState();
       renderClockAndGreeting();
+      renderPrayerUI();
       renderVisibility();
     });
 
@@ -1090,6 +1103,7 @@
       state.use24h = $('toggle-24h').checked;
       saveState();
       renderClockAndGreeting();
+      renderPrayerUI();
     });
 
     $('dim-range').addEventListener('input', () => {
@@ -1139,6 +1153,7 @@
       state.use24h = $('guide-24h').checked;
       saveState();
       renderClockAndGreeting();
+      renderPrayerUI();
       renderVisibility();
     });
     $('guide-done').addEventListener('click', finishGuide);
