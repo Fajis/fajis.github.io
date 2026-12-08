@@ -370,7 +370,11 @@ function darkenElement(el) {
         el.style.setProperty('color', textShade, 'important');
     }
 
-    const border = parseColor(cs.borderTopColor);
+    const hasBorder = parseFloat(cs.borderTopWidth) > 0 ||
+        parseFloat(cs.borderBottomWidth) > 0 ||
+        parseFloat(cs.borderLeftWidth) > 0 ||
+        parseFloat(cs.borderRightWidth) > 0;
+    const border = hasBorder ? parseColor(cs.borderTopColor) || parseColor(cs.borderBottomColor) : null;
     if (border) {
         if (!el.hasAttribute('data-dm-bd')) {
             el.setAttribute('data-dm-bd', el.style.getPropertyValue('border-color'));
@@ -481,11 +485,6 @@ function updateBaseStyle(enabled, settings) {
         }
         *:focus, *:focus-visible {
             outline-color: #6b7280 !important;
-        }
-        input, textarea, select {
-            background-color: #3c424d !important;
-            color: #f3f4f6 !important;
-            border-color: #525a68 !important;
         }
         input::placeholder, textarea::placeholder {
             color: #9ca3af !important;
