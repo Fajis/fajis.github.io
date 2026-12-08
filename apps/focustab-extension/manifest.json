@@ -14,7 +14,8 @@
     "https://api.bigdatacloud.net/*",
     "https://ipapi.co/*",
     "https://api.open-meteo.com/*",
-    "https://geocoding-api.open-meteo.com/*"
+    "https://geocoding-api.open-meteo.com/*",
+    "https://dummyjson.com/*"
   ],
   "chrome_url_overrides": {
     "newtab": "newtab.html"

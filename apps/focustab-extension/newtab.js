@@ -123,6 +123,7 @@
     dim: 28,
     blur: 0,
     quoteIdx: 0,
+    quoteCache: null,
     focusText: '',
     focusDone: false,
     focusDate: '',
@@ -823,6 +824,41 @@
     renderPrayerUI();
   }
 
+  function renderQuote() {
+    if (state.quoteCache && state.quoteCache.text) {
+      const by = state.quoteCache.author ? ` — ${state.quoteCache.author}` : '';
+      $('quote-text').textContent = `“${state.quoteCache.text}”${by}`;
+    } else {
+      $('quote-text').textContent = `“${QUOTES[state.quoteIdx % QUOTES.length]}”`;
+    }
+  }
+
+  async function fetchQuote(force) {
+    const today = todayKey();
+    if (!force && state.quoteCache && state.quoteCache.date === today && state.quoteCache.text) {
+      renderQuote();
+      return;
+    }
+    try {
+      const res = await fetch('https://dummyjson.com/quotes/random');
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.quote) {
+          state.quoteCache = { date: today, text: data.quote, author: data.author || '' };
+          saveState();
+          renderQuote();
+          return;
+        }
+      }
+    } catch { /* offline fallback */ }
+    if (force) {
+      state.quoteCache = null;
+      state.quoteIdx = (state.quoteIdx + 1) % QUOTES.length;
+      saveState();
+    }
+    renderQuote();
+  }
+
   /* Non-modal Floating Guide Strip */
   function renderGuideThemes() {
     const wrap = $('guide-themes');
@@ -1069,11 +1105,7 @@
       renderVisibility();
     });
 
-    $('quote-box').addEventListener('click', () => {
-      state.quoteIdx = (state.quoteIdx + 1) % QUOTES.length;
-      saveState();
-      $('quote-text').textContent = `“${QUOTES[state.quoteIdx]}”`;
-    });
+    $('quote-box').addEventListener('click', () => fetchQuote(true));
 
     $('prayer-method').value = state.prayerMethod || '4';
     $('prayer-save').addEventListener('click', () => {
@@ -1161,7 +1193,7 @@
     state = await loadState();
     $('greeting-name').textContent = state.name || 'Friend';
     $('search-engine').value = state.searchEngine || DEFAULTS.searchEngine;
-    $('quote-text').textContent = `“${QUOTES[state.quoteIdx % QUOTES.length]}”`;
+    renderQuote();
 
     renderClockAndGreeting();
     renderBackground();
@@ -1185,6 +1217,7 @@
     }
     fetchFxAndGold(false);
     fetchCrypto(false);
+    fetchQuote(false);
 
     setInterval(() => {
       renderClockAndGreeting();
