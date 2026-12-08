@@ -96,9 +96,12 @@ function scheduleDarken(node) {
 function parseColor(str) {
     if (!str) return null;
     const s = str.trim();
-    const rgb = s.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)$/i);
+    const rgb = s.match(/^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)(?:[\s,/]+([\d.]+%?))?\s*\)$/i);
     if (rgb) {
-        const a = rgb[4] !== undefined ? parseFloat(rgb[4]) : 1;
+        let a = 1;
+        if (rgb[4] !== undefined) {
+            a = rgb[4].endsWith('%') ? parseFloat(rgb[4]) / 100 : parseFloat(rgb[4]);
+        }
         if (a <= 0.02) return null;
         const r = Number(rgb[1]), g = Number(rgb[2]), b = Number(rgb[3]);
         return { r, g, b, a, lum: (0.299 * r + 0.587 * g + 0.114 * b) / 255 };
@@ -177,11 +180,13 @@ function restoreRootCssVars() {
 }
 
 function recolorGradient(bgImage) {
-    return bgImage.replace(/rgba?\([^)]+\)|#[0-9a-f]{3,8}/gi, match => {
+    let idx = 0;
+    const palette = ['#22252a', '#2c3037', '#353a44'];
+    return bgImage.replace(/rgba?\([^)]+\)|hsla?\([^)]+\)|oklch\([^)]+\)|oklab\([^)]+\)|#[0-9a-f]{3,8}/gi, match => {
         const c = parseColor(match);
-        if (!c) return match;
-        if (c.a < 0.95) return `rgba(31, 34, 40, ${Math.min(0.94, c.a).toFixed(2)})`;
-        if (c.lum > 0.75) return '#1f2228';
+        if (!c) return palette[idx++ % palette.length];
+        if (c.a < 0.95) return `rgba(38, 42, 50, ${Math.min(0.92, c.a).toFixed(2)})`;
+        if (c.lum > 0.75) return '#22252a';
         if (c.lum > 0.45) return '#2a2e36';
         return '#363b45';
     });
