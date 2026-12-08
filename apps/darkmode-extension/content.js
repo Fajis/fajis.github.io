@@ -1,3 +1,5 @@
+if (!window.__fajisDarkModeInit) {
+window.__fajisDarkModeInit = true;
 const STYLE_ID = 'fajis-smart-dark-mode';
 
 const DEFAULTS = {
@@ -255,3 +257,4 @@ chrome.storage.onChanged.addListener((_changes, area) => {
     if (area !== 'local') return;
     chrome.storage.local.get(DEFAULTS, applySettings);
 });
+}

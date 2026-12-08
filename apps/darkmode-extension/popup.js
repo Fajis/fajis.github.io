@@ -20,6 +20,17 @@ const sepiaVal = document.getElementById('sepiaVal');
 const resetBtn = document.getElementById('resetBtn');
 
 let currentHost = null;
+let currentTabId = null;
+
+async function ensureInjected() {
+    if (!currentTabId) return;
+    try {
+        await chrome.scripting.executeScript({
+            target: { tabId: currentTabId },
+            files: ['content.js']
+        });
+    } catch { /* restricted or already injected */ }
+}
 
 function updateRangeLabels() {
     brightnessVal.textContent = `${brightnessRange.value}%`;
@@ -30,6 +41,7 @@ function updateRangeLabels() {
 async function getActiveHost() {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (!tab?.url) return null;
+    currentTabId = tab.id;
     try {
         const url = new URL(tab.url);
         if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
@@ -70,16 +82,18 @@ async function init() {
         const data = await chrome.storage.local.get({ siteOverrides: {} });
         const overrides = { ...(data.siteOverrides || {}), [currentHost]: siteToggle.checked };
         await chrome.storage.local.set({ siteOverrides: overrides });
+        await ensureInjected();
     });
 
     globalToggle.addEventListener('change', async () => {
-        await chrome.storage.local.set({ globalEnabled: globalToggle.checked });
+        const data = await chrome.storage.local.get({ siteOverrides: {} });
+        const overrides = { ...(data.siteOverrides || {}) };
         if (currentHost) {
-            const data = await chrome.storage.local.get({ siteOverrides: {} });
-            if (!Object.prototype.hasOwnProperty.call(data.siteOverrides || {}, currentHost)) {
-                siteToggle.checked = globalToggle.checked;
-            }
+            delete overrides[currentHost];
+            siteToggle.checked = globalToggle.checked;
         }
+        await chrome.storage.local.set({ globalEnabled: globalToggle.checked, siteOverrides: overrides });
+        await ensureInjected();
     });
 
     const saveSliders = () => {
