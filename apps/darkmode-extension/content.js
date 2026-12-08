@@ -261,24 +261,31 @@ function darkenElement(el) {
             el.style.setProperty('background-color', gShade, 'important');
         }
     } else if (bg) {
-        if (!el.hasAttribute('data-dm-bg')) {
-            el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
-        }
-        let shade;
-        if (bg.a < 0.95) {
-            shade = 'rgba(31, 34, 40, 0.94)';
-        } else if (el === document.body || el === document.documentElement) {
-            shade = '#16181c';
-        } else if (isInteractive) {
-            shade = '#353a44';
-        } else if (isCardLevel) {
-            shade = '#2a2e36';
-        } else if (isLayout) {
-            shade = '#1f2228';
+        if (bg.a < 0.35) {
+            if (!el.hasAttribute('data-dm-bg')) {
+                el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
+            }
+            el.style.setProperty('background-color', `rgba(255, 255, 255, ${Math.min(0.12, bg.a).toFixed(2)})`, 'important');
         } else {
-            shade = bg.lum > 0.7 ? '#23272e' : '#2f343d';
+            if (!el.hasAttribute('data-dm-bg')) {
+                el.setAttribute('data-dm-bg', el.style.getPropertyValue('background-color'));
+            }
+            let shade;
+            if (bg.a < 0.95) {
+                shade = `rgba(31, 34, 40, ${bg.a.toFixed(2)})`;
+            } else if (el === document.body || el === document.documentElement) {
+                shade = '#16181c';
+            } else if (isInteractive) {
+                shade = '#353a44';
+            } else if (isCardLevel) {
+                shade = '#2a2e36';
+            } else if (isLayout) {
+                shade = '#1f2228';
+            } else {
+                shade = bg.lum > 0.7 ? '#23272e' : '#2f343d';
+            }
+            el.style.setProperty('background-color', shade, 'important');
         }
-        el.style.setProperty('background-color', shade, 'important');
     }
 
     const fg = parseColor(cs.color);
