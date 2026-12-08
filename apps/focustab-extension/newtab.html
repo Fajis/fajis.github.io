@@ -114,12 +114,12 @@
 
         <!-- Weather in Center -->
         <div id="weather-wrap" class="popover-anchor weather-wrap anim-in" style="--delay: 0.22s">
-          <button id="weather-btn" class="pill-btn icon-pill weather-pill" type="button" title="Weather">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
-            </svg>
-            <span id="weather-summary">Loading weather...</span>
+          <button id="weather-btn" class="weather-btn" type="button" title="Weather">
+            <span id="weather-icon" class="weather-icon" aria-hidden="true"></span>
+            <span id="weather-summary" class="weather-summary">
+              <span id="weather-temp" class="weather-temp">--°</span>
+              <span id="weather-meta" class="weather-meta">Loading weather...</span>
+            </span>
           </button>
           <div id="weather-popover" class="popover hidden">
             <div class="popover-header">

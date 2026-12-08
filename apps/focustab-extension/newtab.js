@@ -461,11 +461,32 @@
     71: 'Snow', 80: 'Showers', 95: 'Thunderstorm'
   };
 
+  function getWeatherIconSvg(code) {
+    if (code === 0 || code === 1) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" fill="#fbbf24" stroke="#fbbf24"/><g class="w-sun-rays" stroke="#fbbf24"><line x1="12" y1="2" x2="12" y2="4.2"/><line x1="12" y1="19.8" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.49" y2="6.49"/><line x1="17.51" y1="17.51" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4.2" y2="12"/><line x1="19.8" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.49" y2="17.51"/><line x1="17.51" y1="6.49" x2="19.07" y2="4.93"/></g></svg>';
+    }
+    if (code === 2) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="w-sun-peek" stroke="#fbbf24"><circle cx="8.5" cy="9" r="3" fill="#fbbf24"/><line x1="8.5" y1="3" x2="8.5" y2="4.3"/><line x1="4.3" y1="4.8" x2="5.2" y2="5.7"/><line x1="2.5" y1="9" x2="3.8" y2="9"/><line x1="12.7" y1="4.8" x2="11.8" y2="5.7"/></g><path class="w-cloud" d="M17.5 19H9.5a4.5 4.5 0 1 1 .9-8.9A5.5 5.5 0 0 1 20 13.5 3.5 3.5 0 0 1 17.5 19Z" fill="rgba(255,255,255,0.16)"/></svg>';
+    }
+    if (code === 95) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="w-cloud" d="M17.5 15.5H8.5a4.5 4.5 0 1 1 1-8.88A5.5 5.5 0 0 1 20 10a3.5 3.5 0 0 1-2.5 5.5Z" fill="rgba(255,255,255,0.14)"/><polyline class="w-bolt" points="13 15 10.5 19 13.5 19 11.5 22.5" stroke="#fbbf24"/></svg>';
+    }
+    if (code === 51 || code === 61 || code === 63 || code === 65 || code === 80) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="w-cloud" d="M17.5 15.5H8.5a4.5 4.5 0 1 1 1-8.88A5.5 5.5 0 0 1 20 10a3.5 3.5 0 0 1-2.5 5.5Z" fill="rgba(255,255,255,0.14)"/><line class="w-rain-1" x1="9" y1="18" x2="8" y2="20.5" stroke="#93c5fd"/><line class="w-rain-2" x1="13" y1="18" x2="12" y2="20.5" stroke="#93c5fd"/><line class="w-rain-3" x1="17" y1="18" x2="16" y2="20.5" stroke="#93c5fd"/></svg>';
+    }
+    if (code === 71) {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="w-cloud" d="M17.5 15.5H8.5a4.5 4.5 0 1 1 1-8.88A5.5 5.5 0 0 1 20 10a3.5 3.5 0 0 1-2.5 5.5Z" fill="rgba(255,255,255,0.14)"/><circle class="w-rain-1" cx="9" cy="19" r="1" fill="#e0f2fe" stroke="none"/><circle class="w-rain-2" cx="13" cy="20" r="1" fill="#e0f2fe" stroke="none"/><circle class="w-rain-3" cx="17" cy="19" r="1" fill="#e0f2fe" stroke="none"/></svg>';
+    }
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="w-cloud" d="M17.5 18H9a5 5 0 1 1 1.1-9.88A5.5 5.5 0 0 1 20.5 12a3.5 3.5 0 0 1-3 6Z" fill="rgba(255,255,255,0.14)"/></svg>';
+  }
+
   function renderWeather() {
     $('weather-unit').value = state.weatherUnit || 'C';
     const w = state.weatherCache;
     if (!w || w.tempC === undefined) {
-      $('weather-summary').textContent = state.prayerCity ? `${state.prayerCity} · --°` : 'Set city for weather';
+      $('weather-icon').innerHTML = getWeatherIconSvg(3);
+      $('weather-temp').textContent = '--°';
+      $('weather-meta').textContent = state.prayerCity ? state.prayerCity : 'Set city';
       $('weather-detail').textContent = 'Unavailable offline';
       return;
     }
@@ -473,7 +494,9 @@
     const temp = isF ? Math.round((w.tempC * 9) / 5 + 32) : Math.round(w.tempC);
     const unit = isF ? '°F' : '°C';
     const desc = WMO_TEXT[w.code] || 'Clear';
-    $('weather-summary').textContent = `${temp}${unit} · ${desc} · ${w.city}`;
+    $('weather-icon').innerHTML = getWeatherIconSvg(w.code);
+    $('weather-temp').textContent = `${temp}${unit}`;
+    $('weather-meta').textContent = `${desc} · ${w.city}`;
     $('weather-detail').textContent = `${w.city}: ${temp}${unit}, ${desc}`;
   }
 

@@ -1060,11 +1060,112 @@ body {
 }
 
 .weather-wrap {
-  margin-top: 14px;
+  margin-top: 10px;
 }
 
-.weather-pill {
-  background: rgba(18, 21, 28, 0.42);
+.weather-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  padding: 4px 10px;
+  border-radius: 12px;
+  color: var(--fg);
+  cursor: pointer;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.38);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.weather-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+.weather-icon {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.weather-icon svg {
+  width: 26px;
+  height: 26px;
+  overflow: visible;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+}
+
+.weather-summary {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.weather-temp {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+
+.weather-meta {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--fg-muted);
+}
+
+.w-sun-rays {
+  transform-origin: 12px 12px;
+  animation: weatherSpin 20s linear infinite;
+}
+
+.w-sun-peek {
+  transform-origin: 8px 9px;
+  animation: weatherSpin 20s linear infinite;
+}
+
+.w-cloud {
+  animation: weatherFloat 4.2s ease-in-out infinite;
+}
+
+.w-rain-1 {
+  animation: weatherDrop 1.25s ease-in-out infinite;
+}
+
+.w-rain-2 {
+  animation: weatherDrop 1.25s ease-in-out 0.4s infinite;
+}
+
+.w-rain-3 {
+  animation: weatherDrop 1.25s ease-in-out 0.8s infinite;
+}
+
+.w-bolt {
+  animation: weatherFlash 2.6s ease-in-out infinite;
+}
+
+@keyframes weatherSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes weatherFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes weatherDrop {
+  0% { opacity: 0.2; transform: translateY(-1.5px); }
+  50% { opacity: 1; transform: translateY(1.5px); }
+  100% { opacity: 0.2; transform: translateY(3px); }
+}
+
+@keyframes weatherFlash {
+  0%, 70%, 100% { opacity: 0.45; }
+  75%, 85% { opacity: 1; }
 }
 
 .hero-pills-row {
