@@ -133,7 +133,6 @@
       { title: 'GitHub', url: 'https://github.com' },
       { title: 'ChatGPT', url: 'https://chatgpt.com' }
     ],
-    tasks: [],
     prayerCity: '',
     prayerCountry: '',
     prayerMethod: '4',
@@ -148,7 +147,6 @@
     goldCache: null,
     cryptoCoins: ['bitcoin', 'ethereum', 'solana'],
     cryptoCache: null,
-    tasksHideDone: false,
     showWeather: true,
     weatherUnit: 'C',
     weatherCache: null,
@@ -160,7 +158,6 @@
     showFx: true,
     showGold: true,
     showCrypto: true,
-    showTasks: true,
     showQuote: true
   };
 
@@ -425,44 +422,6 @@
     });
   }
 
-  function renderTasks() {
-    const list = $('tasks-list');
-    list.innerHTML = '';
-    const pendingCount = state.tasks.filter(t => !t.done).length;
-    $('tasks-summary').textContent = pendingCount > 0 ? `Tasks (${pendingCount})` : 'Tasks';
-    $('tasks-hide-done').checked = Boolean(state.tasksHideDone);
-
-    state.tasks.forEach((task, idx) => {
-      if (state.tasksHideDone && task.done) return;
-      const li = document.createElement('li');
-      const label = document.createElement('label');
-      const cb = document.createElement('input');
-      cb.type = 'checkbox';
-      cb.checked = Boolean(task.done);
-      cb.addEventListener('change', () => {
-        state.tasks[idx].done = cb.checked;
-        saveState();
-        renderTasks();
-      });
-      const span = document.createElement('span');
-      span.textContent = task.text;
-      if (task.done) span.classList.add('done');
-      label.append(cb, span);
-
-      const del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'icon-btn';
-      del.textContent = '×';
-      del.addEventListener('click', () => {
-        state.tasks.splice(idx, 1);
-        saveState();
-        renderTasks();
-      });
-      li.append(label, del);
-      list.appendChild(li);
-    });
-  }
-
   function renderVisibility() {
     $('search-form').classList.toggle('hidden', !state.showSearch);
     $('links-wrap').classList.toggle('hidden', !state.showLinks);
@@ -473,7 +432,6 @@
     $('fx-wrap').classList.toggle('hidden', !state.showFx);
     $('gold-wrap').classList.toggle('hidden', !state.showGold);
     $('crypto-wrap').classList.toggle('hidden', !state.showCrypto);
-    $('tasks-wrap').classList.toggle('hidden', !state.showTasks);
     $('quote-box').classList.toggle('hidden', !state.showQuote);
 
     document.querySelectorAll('[data-vis]').forEach(cb => {
@@ -1081,26 +1039,6 @@
       });
     });
     $('crypto-refresh').addEventListener('click', () => fetchCrypto(true));
-    $('tasks-hide-done').addEventListener('change', () => {
-      state.tasksHideDone = $('tasks-hide-done').checked;
-      saveState();
-      renderTasks();
-    });
-
-    $('task-form').addEventListener('submit', e => {
-      e.preventDefault();
-      const text = $('task-input').value.trim();
-      if (!text) return;
-      state.tasks.push({ text, done: false });
-      $('task-input').value = '';
-      saveState();
-      renderTasks();
-    });
-    $('tasks-clear-done').addEventListener('click', () => {
-      state.tasks = state.tasks.filter(t => !t.done);
-      saveState();
-      renderTasks();
-    });
 
     $('bg-next').addEventListener('click', () => {
       state.customBgUrl = '';
@@ -1206,7 +1144,6 @@
     renderBackground();
     renderFocus();
     renderLinks();
-    renderTasks();
     renderVisibility();
     renderPrayerUI();
     renderWeather();
