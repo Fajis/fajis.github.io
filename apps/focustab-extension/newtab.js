@@ -376,34 +376,41 @@
     $('date-pill').textContent = hijri ? `${greg} · ${hijri}` : greg;
   }
 
-  async function fetchDailyWallpaper(force) {
+  async function fetchDailyWallpaper(force, randomBatch) {
     const today = todayKey();
-    if (!force && state.wallpaperCache && state.wallpaperCache.date === today && state.wallpaperCache.src === 'picsum2k' && Array.isArray(state.wallpaperCache.photos) && state.wallpaperCache.photos.length) {
+    if (!force && state.wallpaperCache && state.wallpaperCache.date === today && state.wallpaperCache.src === 'wikimedia' && Array.isArray(state.wallpaperCache.photos) && state.wallpaperCache.photos.length) {
       return;
     }
     try {
       const dayNum = Math.floor(Date.now() / 86400000);
-      const page = (dayNum % 15) + 1;
-      const res = await fetch(`https://picsum.photos/v2/list?page=${page}&limit=24`);
+      const prefixCode = randomBatch ? Math.floor(Math.random() * 26) : (dayNum % 26);
+      const prefix = String.fromCharCode(65 + prefixCode);
+      const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Featured_pictures_of_landscapes&gcmtype=file&gcmstartsortkeyprefix=${prefix}&gcmlimit=35&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=2560&format=json&origin=*`;
+      const res = await fetch(apiUrl);
       if (!res.ok) return;
-      const list = await res.json();
-      const photos = (Array.isArray(list) ? list : [])
-        .filter(item => item && item.id && item.width > item.height)
-        .map(item => ({
-          url: `https://picsum.photos/id/${item.id}/2560/1440`,
-          title: item.author ? `Photo · ${item.author}` : 'Daily Wallpaper'
-        }));
+      const json = await res.json();
+      const pages = json && json.query && json.query.pages ? Object.values(json.query.pages) : [];
+      const photos = pages
+        .map(p => {
+          const info = p && p.imageinfo && p.imageinfo[0];
+          if (!info || !info.thumburl) return null;
+          if (!info.width || !info.height || info.width < 1600 || info.width <= info.height * 1.2) return null;
+          if (!/\.(jpe?g|png|webp)(\?|$)/i.test(info.thumburl)) return null;
+          const rawTitle = (info.extmetadata && info.extmetadata.ObjectName && info.extmetadata.ObjectName.value)
+            || (p.title || '').replace(/^File:/i, '').replace(/\.[^.]+$/, '').replace(/_/g, ' ');
+          const cleanTitle = String(rawTitle).replace(/<[^>]*>/g, '').trim().slice(0, 64) || 'Featured Landscape';
+          return { url: info.thumburl, title: cleanTitle };
+        })
+        .filter(Boolean);
       if (photos.length) {
-        const isFirstEver = !state.wallpaperCache || !Array.isArray(state.wallpaperCache.photos) || !state.wallpaperCache.photos.length;
         const preload = new Image();
         preload.onload = () => {
-          state.wallpaperCache = { date: today, src: 'picsum2k', photos };
+          state.wallpaperCache = { date: today, src: 'wikimedia', photos, seen: [0] };
           state.wallpaperIdx = 0;
           saveState();
           if (force) renderBackground();
         };
         preload.src = photos[0].url;
-        if (isFirstEver && force) renderBackground();
       }
     } catch { /* ignore */ }
   }
@@ -1264,14 +1271,22 @@
     $('bg-shuffle').addEventListener('click', async () => {
       const btn = $('bg-shuffle');
       const ring = $('bg-shuffle-ring');
-      const photos = state.wallpaperCache && state.wallpaperCache.photos;
-      if (!Array.isArray(photos) || photos.length <= 1) {
-        fetchDailyWallpaper(true);
+      const cache = state.wallpaperCache;
+      const photos = cache && cache.photos;
+      if (!Array.isArray(photos) || photos.length <= 1 || cache.src !== 'wikimedia') {
+        await fetchDailyWallpaper(true, true);
         return;
       }
       if (btn.classList.contains('is-loading')) return;
-      let next = Math.floor(Math.random() * photos.length);
-      if (next === (state.wallpaperIdx || 0)) next = (next + 1) % photos.length;
+      const seen = Array.isArray(cache.seen) ? cache.seen : [state.wallpaperIdx || 0];
+      let unseen = photos.map((_, i) => i).filter(i => !seen.includes(i));
+      if (!unseen.length) {
+        btn.classList.add('is-loading', 'is-indeterminate');
+        await fetchDailyWallpaper(true, true);
+        btn.classList.remove('is-loading', 'is-indeterminate');
+        return;
+      }
+      const next = unseen[Math.floor(Math.random() * unseen.length)];
       const photo = photos[next];
       const circ = 100.53;
       btn.classList.add('is-loading');
@@ -1282,11 +1297,12 @@
         const img = new Image();
         img.onload = () => {
           state.wallpaperIdx = next;
+          state.wallpaperCache.seen = [...seen, next];
           saveState();
           activeWallpaperUrl = photo.url;
           $('bg-layer').style.backgroundImage = `url("${srcUrl}")`;
           $('bg-art').innerHTML = '';
-          $('bg-label').textContent = photo.title || 'Daily Wallpaper';
+          $('bg-label').textContent = photo.title || 'Featured Landscape';
           setupParticles('none');
           btn.classList.remove('is-loading', 'is-indeterminate');
           if (ring) ring.style.strokeDashoffset = String(circ);

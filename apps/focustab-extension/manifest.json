@@ -16,7 +16,9 @@
     "https://api.open-meteo.com/*",
     "https://geocoding-api.open-meteo.com/*",
     "https://dummyjson.com/*",
-    "https://picsum.photos/*"
+    "https://commons.wikimedia.org/*",
+    "https://thumb.wikimedia.org/*",
+    "https://upload.wikimedia.org/*"
   ],
   "chrome_url_overrides": {
     "newtab": "newtab.html"
