@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "FocusTab — Daily New Tab",
   "version": "1.1.0",
-  "description": "Animated Momentum-style New Tab dashboard with startup guide, scenic backgrounds, Calc, FX, Gold, Crypto, Prayer countdown, Tasks, Focus, and Links.",
+  "description": "Scenic New Tab dashboard with clock, daily goal, weather, prayer times, FX, gold, crypto, and quick links.",
   "permissions": [
     "storage"
   ],
