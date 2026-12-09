@@ -6,105 +6,64 @@
   const THEMES = [
     {
       name: 'Alpine Aurora',
-      bg: 'linear-gradient(180deg, #040b16 0%, #091d32 46%, #0c2b3c 76%, #060e18 100%)',
+      bg: 'linear-gradient(180deg, #07111e 0%, #0d2136 52%, #0a1420 100%)',
       particles: 'stars',
-      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="none">
         <defs>
-          <radialGradient id="au1" cx="32%" cy="22%" r="48%"><stop offset="0%" stop-color="#34d399" stop-opacity="0.42"/><stop offset="55%" stop-color="#10b981" stop-opacity="0.14"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/></radialGradient>
-          <radialGradient id="au2" cx="68%" cy="26%" r="46%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/><stop offset="55%" stop-color="#6366f1" stop-opacity="0.14"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
-          <linearGradient id="auMist" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/><stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.18"/></linearGradient>
+          <radialGradient id="au1" cx="35%" cy="22%" r="48%"><stop offset="0%" stop-color="#34d399" stop-opacity="0.34"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/></radialGradient>
+          <radialGradient id="au2" cx="68%" cy="28%" r="45%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
         </defs>
-        <ellipse class="aurora-blob" cx="440" cy="210" rx="560" ry="220" fill="url(#au1)"/>
-        <ellipse class="aurora-blob" cx="980" cy="240" rx="540" ry="210" fill="url(#au2)" style="animation-delay:-7s"/>
-        <rect x="0" y="420" width="1440" height="240" fill="url(#auMist)"/>
-        <path d="M0 640 L150 530 L290 595 L480 465 L670 570 L860 445 L1060 560 L1250 470 L1440 580 L1440 900 L0 900 Z" fill="#10273b" opacity="0.72"/>
-        <path d="M0 685 L190 565 L370 650 L560 515 L770 635 L980 510 L1180 620 L1340 545 L1440 615 L1440 900 L0 900 Z" fill="#0b1c2c" opacity="0.88"/>
-        <path d="M0 745 L140 660 L300 725 L500 605 L710 710 L920 600 L1140 700 L1320 630 L1440 695 L1440 900 L0 900 Z" fill="#07121d" opacity="0.96"/>
-        <path d="M0 795 Q360 750 720 790 T1440 770 L1440 900 L0 900 Z" fill="#040a11"/>
+        <ellipse class="aurora-blob" cx="500" cy="210" rx="540" ry="210" fill="url(#au1)"/>
+        <ellipse class="aurora-blob" cx="980" cy="250" rx="500" ry="190" fill="url(#au2)" style="animation-delay:-7s"/>
+        <path d="M0 680 L210 520 L420 630 L690 460 L960 600 L1210 490 L1440 610 L1440 900 L0 900 Z" fill="#0d1b2a" opacity="0.72"/>
+        <path d="M0 740 L180 620 L380 710 L620 560 L890 690 L1140 585 L1440 700 L1440 900 L0 900 Z" fill="#08111b" opacity="0.9"/>
       </svg>`
     },
     {
       name: 'Desert Dusk',
-      bg: 'linear-gradient(180deg, #120b20 0%, #341b39 42%, #7c3848 74%, #26121b 100%)',
+      bg: 'linear-gradient(180deg, #1b1224 0%, #3d2138 48%, #1d141c 100%)',
       particles: 'stars',
-      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <radialGradient id="ddSun" cx="50%" cy="62%" r="48%"><stop offset="0%" stop-color="#fbbf24" stop-opacity="0.34"/><stop offset="50%" stop-color="#f97316" stop-opacity="0.14"/><stop offset="100%" stop-color="#f97316" stop-opacity="0"/></radialGradient>
-          <radialGradient id="ddMoon" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fef3c7" stop-opacity="0.32"/><stop offset="100%" stop-color="#fef3c7" stop-opacity="0"/></radialGradient>
-        </defs>
-        <ellipse cx="720" cy="560" rx="680" ry="260" fill="url(#ddSun)"/>
-        <circle cx="1140" cy="185" r="78" fill="url(#ddMoon)"/>
-        <circle cx="1140" cy="185" r="28" fill="#fde68a" opacity="0.88"/>
-        <circle cx="1150" cy="178" r="25" fill="#21122a"/>
-        <path d="M0 595 Q280 545 580 595 T1180 575 T1440 595 L1440 900 L0 900 Z" fill="#4f2332" opacity="0.72"/>
-        <path d="M0 645 Q360 580 720 645 T1440 620 L1440 900 L0 900 Z" fill="#3a1926" opacity="0.86"/>
-        <path d="M0 715 Q390 650 780 720 T1440 695 L1440 900 L0 900 Z" fill="#261019" opacity="0.95"/>
-        <path d="M0 785 Q420 730 880 790 T1440 765 L1440 900 L0 900 Z" fill="#14080e"/>
+      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <circle cx="1140" cy="180" r="34" fill="#fde68a" opacity="0.22"/>
+        <circle cx="1152" cy="172" r="30" fill="#27172d"/>
+        <path d="M0 640 Q360 560 720 635 T1440 610 L1440 900 L0 900 Z" fill="#2a1826" opacity="0.8"/>
+        <path d="M0 720 Q420 645 840 720 T1440 690 L1440 900 L0 900 Z" fill="#170d16" opacity="0.95"/>
       </svg>`
     },
     {
       name: 'Midnight Ocean',
-      bg: 'linear-gradient(180deg, #050f19 0%, #0b2234 48%, #103247 68%, #040d15 100%)',
+      bg: 'linear-gradient(180deg, #07131d 0%, #0f293a 55%, #07141e 100%)',
       particles: 'snow',
-      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <radialGradient id="moGlow" cx="50%" cy="42%" r="42%"><stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.3"/><stop offset="60%" stop-color="#38bdf8" stop-opacity="0.08"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
-          <linearGradient id="moBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.32"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></linearGradient>
-        </defs>
-        <rect width="1440" height="900" fill="url(#moGlow)"/>
-        <circle cx="720" cy="360" r="46" fill="#e0f2fe" opacity="0.16"/>
-        <circle cx="720" cy="360" r="26" fill="#f0f9ff" opacity="0.75"/>
-        <path d="M0 605 L240 580 L430 605 L1440 605 L1440 900 L0 900 Z" fill="#071a26"/>
-        <polygon points="685,605 755,605 830,900 610,900" fill="url(#moBeam)" opacity="0.55"/>
-        <path d="M0 635 Q240 618 480 635 T960 635 T1440 635 L1440 900 L0 900 Z" fill="#09202f" opacity="0.88"/>
-        <path d="M0 695 Q300 676 600 698 T1200 694 T1440 698 L1440 900 L0 900 Z" fill="#061722" opacity="0.94"/>
-        <path d="M0 765 Q340 746 680 768 T1360 764 T1440 768 L1440 900 L0 900 Z" fill="#041018"/>
+      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <radialGradient id="mo1" cx="50%" cy="48%" r="40%"><stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.24"/><stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/></radialGradient>
+        <rect width="1440" height="900" fill="url(#mo1)"/>
+        <path d="M0 640 Q240 615 480 640 T960 640 T1440 640 L1440 900 L0 900 Z" fill="#081c28" opacity="0.82"/>
+        <path d="M0 715 Q300 695 600 718 T1200 715 T1440 718 L1440 900 L0 900 Z" fill="#051119" opacity="0.95"/>
       </svg>`
     },
     {
       name: 'Emerald Valley',
-      bg: 'linear-gradient(180deg, #071412 0%, #0f2c25 46%, #184237 72%, #07110e 100%)',
+      bg: 'linear-gradient(180deg, #0a1916 0%, #14322a 54%, #091310 100%)',
       particles: 'fireflies',
-      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <radialGradient id="evGlow" cx="50%" cy="46%" r="48%"><stop offset="0%" stop-color="#34d399" stop-opacity="0.22"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/></radialGradient>
-          <linearGradient id="evMist" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6ee7b7" stop-opacity="0"/><stop offset="100%" stop-color="#a7f3d0" stop-opacity="0.16"/></linearGradient>
-        </defs>
-        <rect width="1440" height="900" fill="url(#evGlow)"/>
-        <path d="M0 570 Q280 480 620 555 T1260 520 T1440 545 L1440 900 L0 900 Z" fill="#13352c" opacity="0.72"/>
-        <rect x="0" y="470" width="1440" height="190" fill="url(#evMist)"/>
-        <path d="M0 640 Q340 560 720 635 T1440 605 L1440 900 L0 900 Z" fill="#0d2620" opacity="0.86"/>
-        <path d="M0 715 Q410 645 830 718 T1440 690 L1440 900 L0 900 Z" fill="#081a15" opacity="0.95"/>
-        <path d="M0 785 Q380 735 780 785 T1440 765 L1440 900 L0 900 Z" fill="#05110e"/>
+      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <path d="M0 610 Q320 510 680 600 T1440 570 L1440 900 L0 900 Z" fill="#0e241e" opacity="0.75"/>
+        <path d="M0 700 Q410 610 820 695 T1440 670 L1440 900 L0 900 Z" fill="#081713" opacity="0.92"/>
       </svg>`
     },
     {
       name: 'Cosmic Nebula',
-      bg: 'radial-gradient(circle at 26% 24%, #2d1b4e 0%, #14132b 52%, #070810 100%)',
+      bg: 'radial-gradient(circle at 28% 25%, #271b42 0%, #131326 52%, #090a12 100%)',
       particles: 'stars',
-      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <radialGradient id="neb1" cx="66%" cy="34%" r="46%"><stop offset="0%" stop-color="#a78bfa" stop-opacity="0.34"/><stop offset="55%" stop-color="#6366f1" stop-opacity="0.14"/><stop offset="100%" stop-color="#818cf8" stop-opacity="0"/></radialGradient>
-          <radialGradient id="neb2" cx="28%" cy="62%" r="42%"><stop offset="0%" stop-color="#f472b6" stop-opacity="0.22"/><stop offset="100%" stop-color="#ec4899" stop-opacity="0"/></radialGradient>
-          <linearGradient id="nebRim" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#818cf8" stop-opacity="0"/><stop offset="50%" stop-color="#c4b5fd" stop-opacity="0.35"/><stop offset="100%" stop-color="#818cf8" stop-opacity="0"/></linearGradient>
-        </defs>
-        <ellipse class="aurora-blob" cx="940" cy="300" rx="540" ry="260" fill="url(#neb1)"/>
-        <ellipse class="aurora-blob" cx="420" cy="540" rx="480" ry="220" fill="url(#neb2)" style="animation-delay:-9s"/>
-        <path d="M-100 900 Q720 690 1540 900 Z" fill="#070811"/>
-        <path d="M-100 900 Q720 690 1540 900" fill="none" stroke="url(#nebRim)" stroke-width="2"/>
+      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <radialGradient id="neb1" cx="65%" cy="35%" r="45%"><stop offset="0%" stop-color="#818cf8" stop-opacity="0.28"/><stop offset="100%" stop-color="#818cf8" stop-opacity="0"/></radialGradient>
+        <ellipse class="aurora-blob" cx="920" cy="320" rx="520" ry="260" fill="url(#neb1)"/>
       </svg>`
     },
     {
       name: 'Obsidian Minimal',
-      bg: 'radial-gradient(circle at 50% 0%, #262c38 0%, #12151c 56%, #090b0f 100%)',
+      bg: 'radial-gradient(circle at 50% 0%, #272c36 0%, #14171d 60%, #0c0e12 100%)',
       particles: 'none',
-      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <radialGradient id="obsGlow" cx="50%" cy="18%" r="52%"><stop offset="0%" stop-color="#94a3b8" stop-opacity="0.14"/><stop offset="100%" stop-color="#94a3b8" stop-opacity="0"/></radialGradient>
-        </defs>
-        <rect width="1440" height="900" fill="url(#obsGlow)"/>
-        <path d="M0 780 Q720 710 1440 780 L1440 900 L0 900 Z" fill="#080a0e" opacity="0.85"/>
-      </svg>`
+      svg: ''
     }
   ];
 
