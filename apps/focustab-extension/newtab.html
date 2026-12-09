@@ -364,7 +364,11 @@
           </svg>
           <span>Theme</span>
         </button>
-        <button id="bg-shuffle" class="pill-btn icon-pill hidden" type="button" title="Shuffle daily wallpaper" aria-label="Shuffle daily wallpaper">
+        <button id="bg-shuffle" class="pill-btn icon-pill bg-shuffle-btn hidden" type="button" title="Shuffle daily wallpaper" aria-label="Shuffle daily wallpaper">
+          <svg class="shuffle-progress" viewBox="0 0 36 36" aria-hidden="true">
+            <circle class="shuffle-track" cx="18" cy="18" r="16" />
+            <circle id="bg-shuffle-ring" class="shuffle-ring" cx="18" cy="18" r="16" />
+          </svg>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round">
             <polyline points="16 3 21 3 21 8" />

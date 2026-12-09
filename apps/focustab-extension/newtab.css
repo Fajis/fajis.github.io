@@ -1172,6 +1172,53 @@ body {
   right: 0;
 }
 
+.bg-shuffle-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
+.bg-shuffle-btn .shuffle-progress {
+  position: absolute;
+  inset: -1px;
+  width: 36px;
+  height: 36px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.bg-shuffle-btn.is-loading .shuffle-progress {
+  opacity: 1;
+}
+
+.bg-shuffle-btn.is-indeterminate .shuffle-progress {
+  animation: weatherSpin 1s linear infinite;
+}
+
+.shuffle-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-width: 2.2;
+}
+
+.shuffle-ring {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 100.53;
+  stroke-dashoffset: 100.53;
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+.bg-shuffle-btn.is-indeterminate .shuffle-ring {
+  stroke-dashoffset: 72;
+}
+
 .weather-wrap {
   margin-top: 10px;
 }

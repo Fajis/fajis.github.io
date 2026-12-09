@@ -1261,16 +1261,67 @@
       renderBackground();
       renderVisibility();
     });
-    $('bg-shuffle').addEventListener('click', () => {
+    $('bg-shuffle').addEventListener('click', async () => {
+      const btn = $('bg-shuffle');
+      const ring = $('bg-shuffle-ring');
       const photos = state.wallpaperCache && state.wallpaperCache.photos;
-      if (Array.isArray(photos) && photos.length > 1) {
-        let next = Math.floor(Math.random() * photos.length);
-        if (next === (state.wallpaperIdx || 0)) next = (next + 1) % photos.length;
-        state.wallpaperIdx = next;
-        saveState();
-        renderBackground();
-      } else {
+      if (!Array.isArray(photos) || photos.length <= 1) {
         fetchDailyWallpaper(true);
+        return;
+      }
+      if (btn.classList.contains('is-loading')) return;
+      let next = Math.floor(Math.random() * photos.length);
+      if (next === (state.wallpaperIdx || 0)) next = (next + 1) % photos.length;
+      const photo = photos[next];
+      const circ = 100.53;
+      btn.classList.add('is-loading');
+      btn.classList.remove('is-indeterminate');
+      if (ring) ring.style.strokeDashoffset = String(circ);
+
+      const finishSwap = srcUrl => {
+        const img = new Image();
+        img.onload = () => {
+          state.wallpaperIdx = next;
+          saveState();
+          activeWallpaperUrl = photo.url;
+          $('bg-layer').style.backgroundImage = `url("${srcUrl}")`;
+          $('bg-art').innerHTML = '';
+          $('bg-label').textContent = photo.title || 'Daily Wallpaper';
+          setupParticles('none');
+          btn.classList.remove('is-loading', 'is-indeterminate');
+          if (ring) ring.style.strokeDashoffset = String(circ);
+        };
+        img.onerror = () => btn.classList.remove('is-loading', 'is-indeterminate');
+        img.src = srcUrl;
+      };
+
+      try {
+        const res = await fetch(photo.url);
+        const total = Number(res.headers.get('content-length')) || 0;
+        if (!res.ok || !res.body || !res.body.getReader) {
+          btn.classList.add('is-indeterminate');
+          finishSwap(photo.url);
+          return;
+        }
+        if (!total) btn.classList.add('is-indeterminate');
+        const reader = res.body.getReader();
+        const chunks = [];
+        let loaded = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          loaded += value.byteLength;
+          if (total && ring) {
+            const pct = Math.min(1, loaded / total);
+            ring.style.strokeDashoffset = (circ * (1 - pct)).toFixed(2);
+          }
+        }
+        const blob = new Blob(chunks, { type: res.headers.get('content-type') || 'image/jpeg' });
+        finishSwap(URL.createObjectURL(blob));
+      } catch {
+        btn.classList.add('is-indeterminate');
+        finishSwap(photo.url);
       }
     });
 
