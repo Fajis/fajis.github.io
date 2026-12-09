@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — FocusTab</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f141c;
+      --surface: #171e29;
+      --border: rgba(255, 255, 255, 0.12);
+      --fg: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #93c5fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+      padding: 40px 20px;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    .updated { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+    h2 { margin: 24px 0 8px; font-size: 17px; }
+    p, li { color: #d1d5db; font-size: 14.5px; }
+    ul { padding-left: 20px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>FocusTab — Privacy Policy</h1>
+    <p class="updated">Last updated: December 9, 2026</p>
+
+    <p>FocusTab ("the extension") is a customizable Chrome New Tab dashboard. We respect your privacy and collect only the minimum information required for optional dashboard features to work.</p>
+
+    <h2>1. Data Stored Locally on Your Device</h2>
+    <p>Your personal preferences—including your display name, 12h/24h clock preference, daily goal, quick links, background theme, custom background image, widget visibility, and cached API responses—are stored locally in Chrome's <code>chrome.storage.local</code>. This data never leaves your browser.</p>
+
+    <h2>2. Location &amp; External API Requests</h2>
+    <p>To display local weather, daily prayer times, and optional city auto-detection, FocusTab sends only your selected city/country (or optional browser geolocation coordinates when you click <strong>Detect</strong>) to the following public services:</p>
+    <ul>
+      <li><strong>City auto-detection:</strong> <code>api.bigdatacloud.net</code> (reverse geocoding when browser geolocation is granted) and <code>ipapi.co</code> (IP-based city lookup fallback).</li>
+      <li><strong>Weather:</strong> <code>geocoding-api.open-meteo.com</code> and <code>api.open-meteo.com</code>.</li>
+      <li><strong>Prayer times:</strong> <code>api.aladhan.com</code>.</li>
+    </ul>
+    <p>FocusTab also fetches public non-personal data for currency exchange rates (<code>open.er-api.com</code>), gold prices (<code>api.gold-api.com</code>), cryptocurrency prices (<code>api.coingecko.com</code>), and quotes (<code>dummyjson.com</code>).</p>
+
+    <h2>3. No Tracking, Ads, or Data Selling</h2>
+    <p>FocusTab does not include analytics, advertising trackers, or developer-hosted backend servers. We do not sell, rent, or transfer user data to third parties, and we do not use user data for any purpose unrelated to the extension's New Tab dashboard features.</p>
+
+    <h2>4. Data Deletion</h2>
+    <p>You can clear all stored preferences at any time by removing the extension or clearing extension storage in Chrome.</p>
+
+    <h2>5. Contact</h2>
+    <p>If you have questions about this privacy policy, contact <a href="mailto:pmfajis@gmail.com">pmfajis@gmail.com</a> or visit <a href="https://fajis.is-a.dev">fajis.is-a.dev</a>.</p>
+  </main>
+</body>
+</html>
