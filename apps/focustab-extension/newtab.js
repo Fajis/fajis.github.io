@@ -394,11 +394,16 @@
           title: item.author ? `Photo · ${item.author}` : 'Daily Wallpaper'
         }));
       if (photos.length) {
-        const isNewDay = !state.wallpaperCache || state.wallpaperCache.date !== today;
-        state.wallpaperCache = { date: today, src: 'picsum2k', photos };
-        if (isNewDay) state.wallpaperIdx = 0;
-        saveState();
-        renderBackground();
+        const isFirstEver = !state.wallpaperCache || !Array.isArray(state.wallpaperCache.photos) || !state.wallpaperCache.photos.length;
+        const preload = new Image();
+        preload.onload = () => {
+          state.wallpaperCache = { date: today, src: 'picsum2k', photos };
+          state.wallpaperIdx = 0;
+          saveState();
+          if (force) renderBackground();
+        };
+        preload.src = photos[0].url;
+        if (isFirstEver && force) renderBackground();
       }
     } catch { /* ignore */ }
   }
@@ -425,28 +430,29 @@
             art.innerHTML = '';
             setupParticles('none');
           } else {
-            const fallback = THEMES[1] || theme;
             if (!activeWallpaperUrl) {
-              layer.style.backgroundImage = fallback.bg;
-              art.innerHTML = fallback.svg;
-              setupParticles(fallback.particles);
-            }
-            const img = new Image();
-            img.onload = () => {
-              if (THEMES[state.themeIdx % THEMES.length].type !== 'daily' || state.customBgUrl) return;
-              activeWallpaperUrl = photo.url;
               layer.style.backgroundImage = `url("${photo.url}")`;
               art.innerHTML = '';
               setupParticles('none');
-            };
-            img.src = photo.url;
+              activeWallpaperUrl = photo.url;
+            } else {
+              const img = new Image();
+              img.onload = () => {
+                if (THEMES[state.themeIdx % THEMES.length].type !== 'daily' || state.customBgUrl) return;
+                activeWallpaperUrl = photo.url;
+                layer.style.backgroundImage = `url("${photo.url}")`;
+                art.innerHTML = '';
+                setupParticles('none');
+              };
+              img.src = photo.url;
+            }
           }
         } else {
-          const fallback = THEMES[1] || theme;
-          layer.style.backgroundImage = fallback.bg;
-          art.innerHTML = fallback.svg;
+          layer.style.backgroundImage = 'url("default-bg.jpg")';
+          art.innerHTML = '';
           $('bg-label').textContent = 'Daily Wallpaper';
-          setupParticles(fallback.particles);
+          setupParticles('none');
+          activeWallpaperUrl = 'default-bg.jpg';
         }
       } else {
         activeWallpaperUrl = '';
