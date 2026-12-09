@@ -1219,6 +1219,137 @@ body {
   stroke-dashoffset: 72;
 }
 
+.bg-fav-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
+.bg-fav-btn.is-faved svg,
+.quote-fav-btn.is-faved svg {
+  fill: #f43f5e;
+  stroke: #f43f5e;
+}
+
+.quote-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quote-fav-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  opacity: 0;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  flex-shrink: 0;
+}
+
+.quote-fav-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.quote-box:hover .quote-fav-btn,
+.quote-fav-btn.is-faved {
+  opacity: 1;
+}
+
+.fav-popover {
+  width: 320px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.fav-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fg-muted);
+  margin-bottom: 6px;
+}
+
+.fav-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.fav-thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.fav-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fav-thumb-del {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(12, 15, 20, 0.72);
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+
+.fav-thumb:hover .fav-thumb-del {
+  opacity: 1;
+}
+
+.fav-quotes {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fav-quote-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.fav-quote-item:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.fav-empty {
+  font-size: 12px;
+  color: var(--fg-muted);
+  padding: 4px 0;
+}
+
 .weather-wrap {
   margin-top: 10px;
 }

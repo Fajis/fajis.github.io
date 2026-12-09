@@ -128,6 +128,8 @@
     themeIdx: 0,
     wallpaperIdx: 0,
     wallpaperCache: null,
+    favoriteWallpapers: [],
+    favoriteQuotes: [],
     customBgUrl: '',
     dim: 28,
     blur: 0,
@@ -473,6 +475,125 @@
     $('bg-dim').style.background = `rgba(10, 12, 16, ${(Number(state.dim) / 100).toFixed(2)})`;
     const isDaily = !state.customBgUrl && THEMES[state.themeIdx % THEMES.length].type === 'daily';
     if ($('bg-shuffle')) $('bg-shuffle').classList.toggle('hidden', !isDaily);
+    if ($('bg-fav')) {
+      $('bg-fav').classList.toggle('hidden', !isDaily && !state.customBgUrl);
+      syncFavButtons();
+    }
+  }
+
+  function getCurrentWallpaper() {
+    if (state.customBgUrl) {
+      return { url: state.customBgUrl, title: $('bg-label').textContent || 'Custom' };
+    }
+    const theme = THEMES[state.themeIdx % THEMES.length];
+    if (theme.type === 'daily') {
+      const photos = state.wallpaperCache && state.wallpaperCache.photos;
+      if (Array.isArray(photos) && photos.length) {
+        const photo = photos[(state.wallpaperIdx || 0) % photos.length];
+        return { url: photo.url, title: photo.title || 'Featured Landscape' };
+      }
+      return { url: 'default-bg.jpg', title: 'Daily Wallpaper' };
+    }
+    return null;
+  }
+
+  function getCurrentQuote() {
+    if (state.quoteCache && state.quoteCache.text) {
+      return { text: state.quoteCache.text, author: state.quoteCache.author || '' };
+    }
+    const text = QUOTES[(state.quoteIdx || 0) % QUOTES.length];
+    return { text, author: '' };
+  }
+
+  function syncFavButtons() {
+    const wp = getCurrentWallpaper();
+    const favWp = Array.isArray(state.favoriteWallpapers) ? state.favoriteWallpapers : [];
+    if ($('bg-fav')) {
+      const isWpFaved = Boolean(wp && favWp.some(f => f.url === wp.url));
+      $('bg-fav').classList.toggle('is-faved', isWpFaved);
+    }
+    const q = getCurrentQuote();
+    const favQ = Array.isArray(state.favoriteQuotes) ? state.favoriteQuotes : [];
+    if ($('quote-fav')) {
+      const isQFaved = Boolean(q && favQ.some(f => f.text === q.text));
+      $('quote-fav').classList.toggle('is-faved', isQFaved);
+    }
+  }
+
+  function renderFavoritesGallery() {
+    const wpWrap = $('fav-wallpapers');
+    const qList = $('fav-quotes');
+    if (!wpWrap || !qList) return;
+    const favWp = Array.isArray(state.favoriteWallpapers) ? state.favoriteWallpapers : [];
+    const favQ = Array.isArray(state.favoriteQuotes) ? state.favoriteQuotes : [];
+
+    wpWrap.innerHTML = '';
+    if (!favWp.length) {
+      wpWrap.innerHTML = '<div class="fav-empty" style="grid-column:1/-1">Click ♥ on a picture to save it here.</div>';
+    } else {
+      favWp.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'fav-thumb';
+        card.title = item.title || 'Wallpaper';
+        const img = document.createElement('img');
+        img.src = item.url;
+        img.alt = item.title || 'Favorite wallpaper';
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'fav-thumb-del';
+        del.textContent = '×';
+        del.title = 'Remove';
+        del.addEventListener('click', e => {
+          e.stopPropagation();
+          state.favoriteWallpapers.splice(idx, 1);
+          saveState();
+          syncFavButtons();
+          renderFavoritesGallery();
+        });
+        card.addEventListener('click', () => {
+          state.customBgUrl = item.url;
+          saveState();
+          renderBackground();
+          $('bg-label').textContent = item.title || 'Favorite';
+        });
+        card.append(img, del);
+        wpWrap.appendChild(card);
+      });
+    }
+
+    qList.innerHTML = '';
+    if (!favQ.length) {
+      const empty = document.createElement('li');
+      empty.className = 'fav-empty';
+      empty.textContent = 'Click ♥ on a quote to save it here.';
+      qList.appendChild(empty);
+    } else {
+      favQ.forEach((item, idx) => {
+        const li = document.createElement('li');
+        li.className = 'fav-quote-item';
+        const span = document.createElement('span');
+        span.textContent = item.author ? `“${item.text}” — ${item.author}` : `“${item.text}”`;
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'icon-btn';
+        del.textContent = '×';
+        del.title = 'Remove';
+        del.addEventListener('click', e => {
+          e.stopPropagation();
+          state.favoriteQuotes.splice(idx, 1);
+          saveState();
+          syncFavButtons();
+          renderFavoritesGallery();
+        });
+        li.addEventListener('click', () => {
+          state.quoteCache = { date: todayKey(), text: item.text, author: item.author || '' };
+          saveState();
+          renderQuote();
+        });
+        li.append(span, del);
+        qList.appendChild(li);
+      });
+    }
   }
 
   function renderFocus() {
@@ -963,6 +1084,7 @@
     } else {
       $('quote-text').textContent = `“${QUOTES[state.quoteIdx % QUOTES.length]}”`;
     }
+    syncFavButtons();
   }
 
   async function fetchQuote(force) {
@@ -1078,6 +1200,7 @@
     togglePopover('fx-btn', 'fx-popover');
     togglePopover('gold-btn', 'gold-popover');
     togglePopover('crypto-btn', 'crypto-popover');
+    togglePopover('fav-btn', 'fav-popover');
     togglePopover('settings-btn', 'settings-popover');
 
     document.querySelectorAll('.popover .popover-header').forEach(header => {
@@ -1306,6 +1429,7 @@
           setupParticles('none');
           btn.classList.remove('is-loading', 'is-indeterminate');
           if (ring) ring.style.strokeDashoffset = String(circ);
+          syncFavButtons();
         };
         img.onerror = () => btn.classList.remove('is-loading', 'is-indeterminate');
         img.src = srcUrl;
@@ -1339,6 +1463,31 @@
         btn.classList.add('is-indeterminate');
         finishSwap(photo.url);
       }
+    });
+
+    $('bg-fav').addEventListener('click', () => {
+      const wp = getCurrentWallpaper();
+      if (!wp) return;
+      if (!Array.isArray(state.favoriteWallpapers)) state.favoriteWallpapers = [];
+      const idx = state.favoriteWallpapers.findIndex(f => f.url === wp.url);
+      if (idx >= 0) state.favoriteWallpapers.splice(idx, 1);
+      else state.favoriteWallpapers.unshift(wp);
+      saveState();
+      syncFavButtons();
+      renderFavoritesGallery();
+    });
+
+    $('quote-fav').addEventListener('click', e => {
+      e.stopPropagation();
+      const q = getCurrentQuote();
+      if (!q || !q.text) return;
+      if (!Array.isArray(state.favoriteQuotes)) state.favoriteQuotes = [];
+      const idx = state.favoriteQuotes.findIndex(f => f.text === q.text);
+      if (idx >= 0) state.favoriteQuotes.splice(idx, 1);
+      else state.favoriteQuotes.unshift(q);
+      saveState();
+      syncFavButtons();
+      renderFavoritesGallery();
     });
 
     $('quote-box').addEventListener('click', () => fetchQuote(true));
@@ -1440,6 +1589,7 @@
     renderBackground();
     renderFocus();
     renderLinks();
+    renderFavoritesGallery();
     applyPillOrder();
     renderVisibility();
     renderPrayerUI();
