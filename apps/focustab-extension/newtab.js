@@ -5,6 +5,13 @@
 
   const THEMES = [
     {
+      name: 'Daily Wallpaper',
+      type: 'daily',
+      bg: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)',
+      particles: 'none',
+      svg: ''
+    },
+    {
       name: 'Alpine Aurora',
       bg: 'linear-gradient(180deg, #07111e 0%, #0d2136 52%, #0a1420 100%)',
       particles: 'stars',
@@ -119,6 +126,8 @@
     name: 'Friend',
     use24h: true,
     themeIdx: 0,
+    wallpaperIdx: 0,
+    wallpaperCache: null,
     customBgUrl: '',
     dim: 28,
     blur: 0,
@@ -367,6 +376,33 @@
     $('date-pill').textContent = hijri ? `${greg} · ${hijri}` : greg;
   }
 
+  async function fetchDailyWallpaper(force) {
+    const today = todayKey();
+    if (!force && state.wallpaperCache && state.wallpaperCache.date === today && Array.isArray(state.wallpaperCache.photos) && state.wallpaperCache.photos.length) {
+      return;
+    }
+    try {
+      const res = await fetch('https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=8&mkt=en-US');
+      if (!res.ok) return;
+      const json = await res.json();
+      if (json && Array.isArray(json.images) && json.images.length) {
+        const photos = json.images
+          .filter(img => img && img.urlbase)
+          .map(img => ({
+            url: `https://www.bing.com${img.urlbase}_1920x1080.jpg`,
+            title: img.title || 'Daily Wallpaper'
+          }));
+        if (photos.length) {
+          const isNewDay = !state.wallpaperCache || state.wallpaperCache.date !== today;
+          state.wallpaperCache = { date: today, photos };
+          if (isNewDay) state.wallpaperIdx = 0;
+          saveState();
+          renderBackground();
+        }
+      }
+    } catch { /* ignore */ }
+  }
+
   function renderBackground() {
     const layer = $('bg-layer');
     const art = $('bg-art');
@@ -377,10 +413,27 @@
       setupParticles('none');
     } else {
       const theme = THEMES[state.themeIdx % THEMES.length];
-      layer.style.backgroundImage = theme.bg;
-      art.innerHTML = theme.svg;
-      $('bg-label').textContent = theme.name;
-      setupParticles(theme.particles);
+      if (theme.type === 'daily') {
+        const photos = state.wallpaperCache && state.wallpaperCache.photos;
+        if (Array.isArray(photos) && photos.length) {
+          const photo = photos[(state.wallpaperIdx || 0) % photos.length];
+          layer.style.backgroundImage = `url("${photo.url}")`;
+          art.innerHTML = '';
+          $('bg-label').textContent = photo.title || 'Daily Wallpaper';
+          setupParticles('none');
+        } else {
+          const fallback = THEMES[1] || theme;
+          layer.style.backgroundImage = fallback.bg;
+          art.innerHTML = fallback.svg;
+          $('bg-label').textContent = 'Daily Wallpaper';
+          setupParticles(fallback.particles);
+        }
+      } else {
+        layer.style.backgroundImage = theme.bg;
+        art.innerHTML = theme.svg;
+        $('bg-label').textContent = theme.name;
+        setupParticles(theme.particles);
+      }
     }
     layer.style.filter = state.blur > 0 ? `blur(${state.blur}px)` : 'none';
     $('bg-dim').style.background = `rgba(10, 12, 16, ${(Number(state.dim) / 100).toFixed(2)})`;
@@ -913,6 +966,14 @@
       btn.style.background = t.bg;
       btn.textContent = t.name;
       btn.addEventListener('click', () => {
+        if (t.type === 'daily' && state.themeIdx === idx && !state.customBgUrl) {
+          const photos = state.wallpaperCache && state.wallpaperCache.photos;
+          if (Array.isArray(photos) && photos.length > 1) {
+            state.wallpaperIdx = ((state.wallpaperIdx || 0) + 1) % photos.length;
+          } else {
+            fetchDailyWallpaper(true);
+          }
+        }
         state.customBgUrl = '';
         state.themeIdx = idx;
         saveState();
@@ -1288,6 +1349,7 @@
     if (!state.guideSeen) {
       openGuide();
     }
+    fetchDailyWallpaper(false);
     fetchFxAndGold(false);
     fetchCrypto(false);
     fetchQuote(false);

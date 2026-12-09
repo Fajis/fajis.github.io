@@ -15,7 +15,8 @@
     "https://ipapi.co/*",
     "https://api.open-meteo.com/*",
     "https://geocoding-api.open-meteo.com/*",
-    "https://dummyjson.com/*"
+    "https://dummyjson.com/*",
+    "https://www.bing.com/*"
   ],
   "chrome_url_overrides": {
     "newtab": "newtab.html"
