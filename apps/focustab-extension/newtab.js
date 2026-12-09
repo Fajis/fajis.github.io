@@ -382,23 +382,25 @@
       return;
     }
     try {
-      const res = await fetch('https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=8&mkt=en-US');
-      if (!res.ok) return;
-      const json = await res.json();
-      if (json && Array.isArray(json.images) && json.images.length) {
-        const photos = json.images
-          .filter(img => img && img.urlbase)
-          .map(img => ({
-            url: `https://www.bing.com${img.urlbase}_1920x1080.jpg`,
-            title: img.title || 'Daily Wallpaper'
-          }));
-        if (photos.length) {
-          const isNewDay = !state.wallpaperCache || state.wallpaperCache.date !== today;
-          state.wallpaperCache = { date: today, photos };
-          if (isNewDay) state.wallpaperIdx = 0;
-          saveState();
-          renderBackground();
-        }
+      const results = await Promise.all(
+        [0, 1, 2, 3, 4, 5, 6, 7].map(i =>
+          fetch(`https://bing.biturl.top/?resolution=1920&format=json&index=${i}&mkt=en-US`)
+            .then(r => (r.ok ? r.json() : null))
+            .catch(() => null)
+        )
+      );
+      const photos = results
+        .filter(item => item && item.url)
+        .map(item => ({
+          url: item.url,
+          title: (item.copyright || 'Daily Wallpaper').split('(')[0].trim() || 'Daily Wallpaper'
+        }));
+      if (photos.length) {
+        const isNewDay = !state.wallpaperCache || state.wallpaperCache.date !== today;
+        state.wallpaperCache = { date: today, photos };
+        if (isNewDay) state.wallpaperIdx = 0;
+        saveState();
+        renderBackground();
       }
     } catch { /* ignore */ }
   }
@@ -437,6 +439,8 @@
     }
     layer.style.filter = state.blur > 0 ? `blur(${state.blur}px)` : 'none';
     $('bg-dim').style.background = `rgba(10, 12, 16, ${(Number(state.dim) / 100).toFixed(2)})`;
+    const isDaily = !state.customBgUrl && THEMES[state.themeIdx % THEMES.length].type === 'daily';
+    if ($('bg-shuffle')) $('bg-shuffle').classList.toggle('hidden', !isDaily);
   }
 
   function renderFocus() {
@@ -1231,6 +1235,18 @@
       saveState();
       renderBackground();
       renderVisibility();
+    });
+    $('bg-shuffle').addEventListener('click', () => {
+      const photos = state.wallpaperCache && state.wallpaperCache.photos;
+      if (Array.isArray(photos) && photos.length > 1) {
+        let next = Math.floor(Math.random() * photos.length);
+        if (next === (state.wallpaperIdx || 0)) next = (next + 1) % photos.length;
+        state.wallpaperIdx = next;
+        saveState();
+        renderBackground();
+      } else {
+        fetchDailyWallpaper(true);
+      }
     });
 
     $('quote-box').addEventListener('click', () => fetchQuote(true));

@@ -16,7 +16,7 @@
     "https://api.open-meteo.com/*",
     "https://geocoding-api.open-meteo.com/*",
     "https://dummyjson.com/*",
-    "https://www.bing.com/*"
+    "https://bing.biturl.top/*"
   ],
   "chrome_url_overrides": {
     "newtab": "newtab.html"
