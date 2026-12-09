@@ -378,26 +378,24 @@
 
   async function fetchDailyWallpaper(force) {
     const today = todayKey();
-    if (!force && state.wallpaperCache && state.wallpaperCache.date === today && state.wallpaperCache.res === 'UHD' && Array.isArray(state.wallpaperCache.photos) && state.wallpaperCache.photos.length) {
+    if (!force && state.wallpaperCache && state.wallpaperCache.date === today && state.wallpaperCache.src === 'picsum' && Array.isArray(state.wallpaperCache.photos) && state.wallpaperCache.photos.length) {
       return;
     }
     try {
-      const results = await Promise.all(
-        [0, 1, 2, 3, 4, 5, 6, 7].map(i =>
-          fetch(`https://bing.biturl.top/?resolution=UHD&format=json&index=${i}&mkt=en-US`)
-            .then(r => (r.ok ? r.json() : null))
-            .catch(() => null)
-        )
-      );
-      const photos = results
-        .filter(item => item && item.url)
+      const dayNum = Math.floor(Date.now() / 86400000);
+      const page = (dayNum % 15) + 1;
+      const res = await fetch(`https://picsum.photos/v2/list?page=${page}&limit=24`);
+      if (!res.ok) return;
+      const list = await res.json();
+      const photos = (Array.isArray(list) ? list : [])
+        .filter(item => item && item.id && item.width > item.height)
         .map(item => ({
-          url: item.url,
-          title: (item.copyright || 'Daily Wallpaper').split('(')[0].trim() || 'Daily Wallpaper'
+          url: `https://picsum.photos/id/${item.id}/3840/2160`,
+          title: item.author ? `Photo · ${item.author}` : 'Daily Wallpaper'
         }));
       if (photos.length) {
         const isNewDay = !state.wallpaperCache || state.wallpaperCache.date !== today;
-        state.wallpaperCache = { date: today, res: 'UHD', photos };
+        state.wallpaperCache = { date: today, src: 'picsum', photos };
         if (isNewDay) state.wallpaperIdx = 0;
         saveState();
         renderBackground();
