@@ -378,13 +378,13 @@
 
   async function fetchDailyWallpaper(force) {
     const today = todayKey();
-    if (!force && state.wallpaperCache && state.wallpaperCache.date === today && Array.isArray(state.wallpaperCache.photos) && state.wallpaperCache.photos.length) {
+    if (!force && state.wallpaperCache && state.wallpaperCache.date === today && state.wallpaperCache.res === 'UHD' && Array.isArray(state.wallpaperCache.photos) && state.wallpaperCache.photos.length) {
       return;
     }
     try {
       const results = await Promise.all(
         [0, 1, 2, 3, 4, 5, 6, 7].map(i =>
-          fetch(`https://bing.biturl.top/?resolution=1920&format=json&index=${i}&mkt=en-US`)
+          fetch(`https://bing.biturl.top/?resolution=UHD&format=json&index=${i}&mkt=en-US`)
             .then(r => (r.ok ? r.json() : null))
             .catch(() => null)
         )
@@ -397,7 +397,7 @@
         }));
       if (photos.length) {
         const isNewDay = !state.wallpaperCache || state.wallpaperCache.date !== today;
-        state.wallpaperCache = { date: today, photos };
+        state.wallpaperCache = { date: today, res: 'UHD', photos };
         if (isNewDay) state.wallpaperIdx = 0;
         saveState();
         renderBackground();
