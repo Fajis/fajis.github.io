@@ -350,6 +350,33 @@
           </div>
         </div>
       </div>
+
+      <!-- Full-Page Favorites Gallery -->
+      <div id="gallery-view" class="gallery-view hidden" role="region" aria-label="Favorites Gallery">
+        <div class="gallery-header">
+          <div class="guide-hero">
+            <h2 class="guide-title">Favorites Gallery</h2>
+            <p class="guide-subtitle">Your saved wallpapers and quotes.</p>
+          </div>
+          <div class="gallery-actions">
+            <div class="gallery-tabs" role="tablist">
+              <button type="button" class="gallery-tab active" data-gallery-tab="pictures" role="tab" aria-selected="true">Pictures</button>
+              <button type="button" class="gallery-tab" data-gallery-tab="quotes" role="tab" aria-selected="false">Quotes</button>
+            </div>
+            <button type="button" id="gallery-done" class="guide-done-btn">Done</button>
+          </div>
+        </div>
+
+        <div class="gallery-sections">
+          <div id="gallery-pane-pictures" class="guide-section">
+            <div id="fav-wallpapers" class="gallery-grid"></div>
+          </div>
+
+          <div id="gallery-pane-quotes" class="guide-section hidden">
+            <ul id="fav-quotes" class="gallery-quotes"></ul>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Bottom Controls Bar -->
@@ -384,25 +411,14 @@
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
           </svg>
         </button>
-        <div class="popover-anchor">
-          <button id="fav-btn" class="pill-btn icon-pill" type="button" title="Favorites Gallery">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2" />
-              <path d="M12 8.5c-1-1.3-3-1.3-4 0-1 1.2-.8 3 .4 4.1L12 16l3.6-3.4c1.2-1.1 1.4-2.9.4-4.1-1-1.3-3-1.3-4 0Z" />
-            </svg>
-            <span>Gallery</span>
-          </button>
-          <div id="fav-popover" class="popover popover-up fav-popover hidden">
-            <div class="popover-header">
-              <span>Favorites Gallery</span>
-            </div>
-            <div class="fav-section-label">Pictures</div>
-            <div id="fav-wallpapers" class="fav-grid"></div>
-            <div class="fav-section-label" style="margin-top:10px">Quotes</div>
-            <ul id="fav-quotes" class="fav-quotes"></ul>
-          </div>
-        </div>
+        <button id="fav-btn" class="pill-btn icon-pill" type="button" title="Favorites Gallery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M12 8.5c-1-1.3-3-1.3-4 0-1 1.2-.8 3 .4 4.1L12 16l3.6-3.4c1.2-1.1 1.4-2.9.4-4.1-1-1.3-3-1.3-4 0Z" />
+          </svg>
+          <span>Gallery</span>
+        </button>
         <span id="bg-label" class="bg-label">Alpine Aurora</span>
       </div>
 

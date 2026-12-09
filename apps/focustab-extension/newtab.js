@@ -1154,8 +1154,21 @@
     syncLocationInputs();
     $('guide-detect-status').textContent = '';
     renderGuideThemes();
+    if ($('gallery-view')) $('gallery-view').classList.add('hidden');
     $('hero-main').classList.add('hidden');
     $('guide-strip').classList.remove('hidden');
+  }
+
+  function openGallery() {
+    if (!$('guide-strip').classList.contains('hidden')) $('guide-strip').classList.add('hidden');
+    renderFavoritesGallery();
+    $('hero-main').classList.add('hidden');
+    $('gallery-view').classList.remove('hidden');
+  }
+
+  function closeGallery() {
+    $('gallery-view').classList.add('hidden');
+    $('hero-main').classList.remove('hidden');
   }
 
   function finishGuide() {
@@ -1200,7 +1213,6 @@
     togglePopover('fx-btn', 'fx-popover');
     togglePopover('gold-btn', 'gold-popover');
     togglePopover('crypto-btn', 'crypto-popover');
-    togglePopover('fav-btn', 'fav-popover');
     togglePopover('settings-btn', 'settings-popover');
 
     document.querySelectorAll('.popover .popover-header').forEach(header => {
@@ -1558,6 +1570,23 @@
     $('open-guide-btn').addEventListener('click', () => {
       if ($('guide-strip').classList.contains('hidden')) openGuide();
       else finishGuide();
+    });
+    $('fav-btn').addEventListener('click', () => {
+      if ($('gallery-view').classList.contains('hidden')) openGallery();
+      else closeGallery();
+    });
+    $('gallery-done').addEventListener('click', closeGallery);
+    document.querySelectorAll('.gallery-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.galleryTab;
+        document.querySelectorAll('.gallery-tab').forEach(b => {
+          const active = b.dataset.galleryTab === tab;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        $('gallery-pane-pictures').classList.toggle('hidden', tab !== 'pictures');
+        $('gallery-pane-quotes').classList.toggle('hidden', tab !== 'quotes');
+      });
     });
     $('guide-name').addEventListener('input', () => {
       const val = $('guide-name').value.trim() || 'Friend';
