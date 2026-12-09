@@ -378,7 +378,7 @@
 
   async function fetchDailyWallpaper(force) {
     const today = todayKey();
-    if (!force && state.wallpaperCache && state.wallpaperCache.date === today && state.wallpaperCache.src === 'picsum' && Array.isArray(state.wallpaperCache.photos) && state.wallpaperCache.photos.length) {
+    if (!force && state.wallpaperCache && state.wallpaperCache.date === today && state.wallpaperCache.src === 'picsum2k' && Array.isArray(state.wallpaperCache.photos) && state.wallpaperCache.photos.length) {
       return;
     }
     try {
@@ -390,18 +390,20 @@
       const photos = (Array.isArray(list) ? list : [])
         .filter(item => item && item.id && item.width > item.height)
         .map(item => ({
-          url: `https://picsum.photos/id/${item.id}/3840/2160`,
+          url: `https://picsum.photos/id/${item.id}/2560/1440`,
           title: item.author ? `Photo · ${item.author}` : 'Daily Wallpaper'
         }));
       if (photos.length) {
         const isNewDay = !state.wallpaperCache || state.wallpaperCache.date !== today;
-        state.wallpaperCache = { date: today, src: 'picsum', photos };
+        state.wallpaperCache = { date: today, src: 'picsum2k', photos };
         if (isNewDay) state.wallpaperIdx = 0;
         saveState();
         renderBackground();
       }
     } catch { /* ignore */ }
   }
+
+  let activeWallpaperUrl = '';
 
   function renderBackground() {
     const layer = $('bg-layer');
@@ -417,10 +419,28 @@
         const photos = state.wallpaperCache && state.wallpaperCache.photos;
         if (Array.isArray(photos) && photos.length) {
           const photo = photos[(state.wallpaperIdx || 0) % photos.length];
-          layer.style.backgroundImage = `url("${photo.url}")`;
-          art.innerHTML = '';
           $('bg-label').textContent = photo.title || 'Daily Wallpaper';
-          setupParticles('none');
+          if (activeWallpaperUrl === photo.url) {
+            layer.style.backgroundImage = `url("${photo.url}")`;
+            art.innerHTML = '';
+            setupParticles('none');
+          } else {
+            const fallback = THEMES[1] || theme;
+            if (!activeWallpaperUrl) {
+              layer.style.backgroundImage = fallback.bg;
+              art.innerHTML = fallback.svg;
+              setupParticles(fallback.particles);
+            }
+            const img = new Image();
+            img.onload = () => {
+              if (THEMES[state.themeIdx % THEMES.length].type !== 'daily' || state.customBgUrl) return;
+              activeWallpaperUrl = photo.url;
+              layer.style.backgroundImage = `url("${photo.url}")`;
+              art.innerHTML = '';
+              setupParticles('none');
+            };
+            img.src = photo.url;
+          }
         } else {
           const fallback = THEMES[1] || theme;
           layer.style.backgroundImage = fallback.bg;
@@ -429,6 +449,7 @@
           setupParticles(fallback.particles);
         }
       } else {
+        activeWallpaperUrl = '';
         layer.style.backgroundImage = theme.bg;
         art.innerHTML = theme.svg;
         $('bg-label').textContent = theme.name;
