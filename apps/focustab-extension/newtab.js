@@ -205,6 +205,7 @@
     wallpaperIdx: 0,
     wallpaperCache: null,
     wallpaperSeenIds: [],
+    bgTransition: 'wipe',
     favoriteWallpapers: [],
     favoriteQuotes: [],
     customBgUrl: '',
@@ -534,6 +535,13 @@
   let lastBgKey = null;
 
   let bgSnap = null;
+  let lastPointer = null;
+  document.addEventListener('pointerdown', e => { lastPointer = { x: e.clientX, y: e.clientY }; }, true);
+
+  function applyTransitionMode() {
+    document.body.dataset.bgt = state.bgTransition || 'wipe';
+  }
+
 
   function snapBg() {
     bgSnap = { image: $('bg-layer').style.backgroundImage, art: $('bg-art').innerHTML };
@@ -552,11 +560,18 @@
       ghost.className = 'bg-ghost';
       ghost.style.backgroundImage = prev.image;
       ghost.innerHTML = prev.art ? '<div class="bg-ghost-art">' + prev.art + '</div>' : '';
-      document.body.insertBefore(ghost, $('bg-canvas'));
+      // Reveal modes keep the old scene underneath the new one; fade/blur put it on top.
+      const under = ['wipe', 'circle', 'slide'].includes(state.bgTransition || 'wipe');
+      document.body.insertBefore(ghost, under ? layer : $('bg-canvas'));
       ghost.addEventListener('animationend', () => ghost.remove());
-      setTimeout(() => ghost.remove(), 2000);
+      setTimeout(() => ghost.remove(), 2200);
     }
+    applyTransitionMode();
+    const ox = lastPointer ? lastPointer.x : window.innerWidth * 0.5;
+    const oy = lastPointer ? lastPointer.y : window.innerHeight - 40;
     [layer, art].forEach(el => {
+      el.style.setProperty('--tx', ox + 'px');
+      el.style.setProperty('--ty', oy + 'px');
       el.classList.remove('bg-enter');
       void el.offsetWidth;
       el.classList.add('bg-enter');
@@ -809,6 +824,8 @@
       cb.checked = Boolean(state[cb.dataset.vis]);
     });
     $('dim-range').value = state.dim;
+    $('bg-transition').value = state.bgTransition || 'wipe';
+    applyTransitionMode();
     $('blur-range').value = state.blur;
     $('custom-bg-url').value = state.customBgUrl && !state.customBgUrl.startsWith('data:') ? state.customBgUrl : '';
   }
@@ -1672,6 +1689,12 @@
         saveState();
         renderVisibility();
       });
+    });
+
+    $('bg-transition').addEventListener('change', () => {
+      state.bgTransition = $('bg-transition').value;
+      applyTransitionMode();
+      saveState();
     });
 
     $('dim-range').addEventListener('input', () => {

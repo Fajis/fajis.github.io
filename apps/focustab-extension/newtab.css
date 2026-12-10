@@ -1816,3 +1816,92 @@ body {
     animation: none;
   }
 }
+
+/* ---- Selectable wallpaper transitions (body[data-bgt]) ---- */
+/* Reveal-style modes: old scene stays underneath, new one animates over it */
+body[data-bgt="circle"] .bg-ghost,
+body[data-bgt="slide"] .bg-ghost,
+body[data-bgt="wipe"] .bg-ghost {
+  z-index: 0;
+  animation: none;
+}
+
+body[data-bgt="slide"] .bg-ghost {
+  animation: bgSlideOut 1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes bgCircle {
+  from { clip-path: circle(0px at var(--tx, 50%) var(--ty, 100%)); }
+  to { clip-path: circle(150vmax at var(--tx, 50%) var(--ty, 100%)); }
+}
+
+@keyframes bgSlideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes bgSlideOut {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(-28%); opacity: 0.4; }
+}
+
+@keyframes bgWipe {
+  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+
+@keyframes bgBlurIn {
+  from { filter: blur(32px) brightness(1.2); opacity: 0.2; }
+  to { filter: blur(0) brightness(1); opacity: 1; }
+}
+
+@keyframes bgGhostBlur {
+  from { opacity: 1; filter: blur(0); }
+  to { opacity: 0; filter: blur(36px); }
+}
+
+body[data-bgt="circle"] .bg-layer.bg-enter,
+body[data-bgt="circle"] .bg-art.bg-enter {
+  animation: bgCircle 1.2s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+}
+
+body[data-bgt="slide"] .bg-layer.bg-enter,
+body[data-bgt="slide"] .bg-art.bg-enter {
+  animation: bgSlideIn 1s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+}
+
+body[data-bgt="wipe"] .bg-layer.bg-enter,
+body[data-bgt="wipe"] .bg-art.bg-enter {
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: bgWipe 1.4s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+}
+
+body[data-bgt="blur"] .bg-layer.bg-enter,
+body[data-bgt="blur"] .bg-art.bg-enter {
+  animation: bgBlurIn 1.2s ease-out backwards;
+}
+
+body[data-bgt="blur"] .bg-ghost {
+  animation: bgGhostBlur 0.9s ease-in forwards;
+}
+
+/* Reveal and blur modes: no extra zoom on the SVG art */
+body[data-bgt="circle"] .bg-art.bg-enter svg,
+body[data-bgt="slide"] .bg-art.bg-enter svg,
+body[data-bgt="wipe"] .bg-art.bg-enter svg,
+body[data-bgt="blur"] .bg-art.bg-enter svg {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-bgt] .bg-layer.bg-enter,
+  body[data-bgt] .bg-art.bg-enter,
+  body[data-bgt] .bg-ghost {
+    animation: none;
+  }
+}
