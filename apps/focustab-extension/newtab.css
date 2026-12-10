@@ -1698,3 +1698,66 @@ body {
     display: none;
   }
 }
+/* Small/medium windows: keep one row, switch buttons to icon-only */
+@media (max-width: 1400px) {
+  .bottom-bar {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .quote-box {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+    font-size: 13px;
+  }
+
+  .bottom-left,
+  .bottom-right {
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .bottom-bar .icon-pill {
+    padding: 0;
+    width: 36px;
+    justify-content: center;
+  }
+
+  .bottom-bar .icon-pill > span {
+    display: none;
+  }
+
+  .bottom-bar .icon-pill svg:not(.shuffle-progress) {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Hide the wallpaper title beside Gallery on small/medium windows */
+@media (max-width: 1400px) {
+  .bg-label {
+    display: none;
+  }
+}
+
+/* Footer groups never wrap onto a second row */
+.bottom-bar {
+  flex-wrap: nowrap;
+}
+
+.bottom-bar .drop-zone {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+
+.bottom-bar .quote-box {
+  min-width: 0;
+}
+
+.bg-label {
+  white-space: nowrap;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

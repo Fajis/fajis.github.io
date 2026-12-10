@@ -387,7 +387,7 @@
       const dayNum = Math.floor(Date.now() / 86400000);
       const prefixCode = randomBatch ? Math.floor(Math.random() * 26) : (dayNum % 26);
       const prefix = String.fromCharCode(65 + prefixCode);
-      const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Featured_pictures_of_landscapes&gcmtype=file&gcmstartsortkeyprefix=${prefix}&gcmlimit=35&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=2560&format=json&origin=*`;
+      const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Featured_pictures_of_landscapes&gcmtype=file&gcmstartsortkeyprefix=${prefix}&gcmlimit=120&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=3840&format=json&origin=*`;
       const res = await fetch(apiUrl);
       if (!res.ok) return;
       const json = await res.json();
@@ -396,7 +396,7 @@
         .map(p => {
           const info = p && p.imageinfo && p.imageinfo[0];
           if (!info || !info.thumburl) return null;
-          if (!info.width || !info.height || info.width < 1600 || info.width <= info.height * 1.2) return null;
+          if (!info.width || !info.height || info.width < 3000 || info.width <= info.height * 1.2) return null;
           if (!/\.(jpe?g|png|webp)(\?|$)/i.test(info.thumburl)) return null;
           const rawTitle = (info.extmetadata && info.extmetadata.ObjectName && info.extmetadata.ObjectName.value)
             || (p.title || '').replace(/^File:/i, '').replace(/\.[^.]+$/, '').replace(/_/g, ' ');
