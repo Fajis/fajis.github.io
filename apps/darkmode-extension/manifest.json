@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Smart Dark Mode",
+  "name": "Lumora — Smart Dark Mode",
   "version": "1.0.0",
   "description": "Apply a clean dark mode to any website with per-site toggles, brightness, contrast, and warmth controls.",
   "permissions": [
@@ -25,7 +25,7 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Smart Dark Mode",
+    "default_title": "Lumora",
     "default_icon": "icon.png"
   }
 }

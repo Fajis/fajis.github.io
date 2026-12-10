@@ -35,13 +35,13 @@
   icon: /apps/prayer-extension/icon.png
 
 - code: DRK
-  name: Smart Dark Mode
+  name: Lumora — Smart Dark Mode
   summary: Instant dark mode for any website with per-site toggles and brightness, contrast, and warmth sliders
   zip: /downloads/smart-dark-mode-extension.zip
   icon: /apps/darkmode-extension/icon.png
 
 - code: FOC
-  name: FocusTab — Daily New Tab
+  name: Horizon — Daily New Tab
   summary: Interactive New Tab dashboard with clock, Hijri date, weather, daily goal, live quotes, Prayer, FX, Gold, and Crypto
   zip: /downloads/focustab-extension.zip
   icon: /apps/focustab-extension/icon.png

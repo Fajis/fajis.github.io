@@ -2,15 +2,18 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Smart Dark Mode</title>
+    <title>Lumora</title>
     <link rel="stylesheet" href="popup.css">
 </head>
 <body>
     <main class="popup">
         <header class="header">
-            <div>
-                <span class="eyebrow">DISPLAY</span>
-                <h1>Dark Mode</h1>
+            <div class="brand">
+                <img class="brand-logo" src="icon.png" alt="" width="36" height="36">
+                <div>
+                    <h1>Lumora</h1>
+                    <span class="tagline">Smart dark mode</span>
+                </div>
             </div>
             <button type="button" id="resetBtn" class="btn-ghost">Reset</button>
         </header>
@@ -23,7 +26,7 @@
 
         <section id="siteCard" class="switch-card is-primary">
             <div class="switch-info">
-                <span class="eyebrow">THIS WEBSITE <span id="savedBadge" class="saved-badge" hidden>· SAVED</span></span>
+                <span class="eyebrow">This website <span id="savedBadge" class="saved-badge" hidden>· Saved</span></span>
                 <strong id="hostLabel">—</strong>
             </div>
             <label class="switch">
@@ -34,7 +37,7 @@
 
         <section class="switch-card">
             <div class="switch-info">
-                <span class="eyebrow">EVERYWHERE</span>
+                <span class="eyebrow">Everywhere</span>
                 <strong>All websites</strong>
             </div>
             <label class="switch">
@@ -44,6 +47,7 @@
         </section>
 
         <section class="sliders">
+            <span class="section-title">Fine-tune</span>
             <label class="range-field">
                 <div class="range-head">
                     <span>Brightness</span>

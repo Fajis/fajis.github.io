@@ -71,6 +71,7 @@ function onPointerOver(e) {
     target.setAttribute('data-dm-pre-hover-bg', target.style.getPropertyValue('background-color'));
     target.setAttribute('data-dm-pre-hover-bgimg', target.style.getPropertyValue('background-image'));
     target.setAttribute('data-dm-pre-hover-fg', target.style.getPropertyValue('color'));
+    target.setAttribute('data-dm-pre-hover-shadow', target.style.getPropertyValue('box-shadow'));
     target.style.setProperty('background-image', 'none', 'important');
     target.style.setProperty('background-color', '#3e4450', 'important');
     target.style.setProperty('color', '#ffffff', 'important');
@@ -92,6 +93,10 @@ function resetHover(el) {
     else el.style.removeProperty('background-image');
     if (prevFg) el.style.setProperty('color', prevFg, 'important');
     else el.style.removeProperty('color');
+    const prevShadow = el.getAttribute('data-dm-pre-hover-shadow');
+    if (prevShadow) el.style.setProperty('box-shadow', prevShadow, 'important');
+    else el.style.removeProperty('box-shadow');
+    el.removeAttribute('data-dm-pre-hover-shadow');
     el.removeAttribute('data-dm-pre-hover-bg');
     el.removeAttribute('data-dm-pre-hover-bgimg');
     el.removeAttribute('data-dm-pre-hover-fg');
@@ -117,6 +122,41 @@ function onPointerUp() {
     if (!isEnabled || !activeHoverEl) return;
     activeHoverEl.style.setProperty('background-color', '#3e4450', 'important');
     activeHoverEl.style.setProperty('box-shadow', 'none', 'important');
+}
+
+const DM_RESET_MAP = [
+    ['data-dm-bgimg', 'background-image'],
+    ['data-dm-bg', 'background-color'],
+    ['data-dm-fg', 'color'],
+    ['data-dm-tfill', '-webkit-text-fill-color'],
+    ['data-dm-bd', 'border-color'],
+    ['data-dm-shadow', 'box-shadow'],
+    ['data-dm-filter', 'filter']
+];
+
+// When the page flips a class (e.g. the active tab changes) our old inline overrides would mask
+// the page's new styling and leave stale "active" looks behind. Drop them and recolour fresh,
+// with transitions paused so we read the final colours, not mid-animation ones.
+function refreshSubtree(root) {
+    const els = [root, ...Array.from(root.querySelectorAll('*')).slice(0, 300)];
+    const prevTransition = els.map(el => el.style.getPropertyValue('transition'));
+    els.forEach(el => el.style.setProperty('transition', 'none', 'important'));
+    els.forEach(el => {
+        DM_RESET_MAP.forEach(([attr, prop]) => {
+            if (!el.hasAttribute(attr)) return;
+            const prev = el.getAttribute(attr);
+            if (prev) el.style.setProperty(prop, prev);
+            else el.style.removeProperty(prop);
+            el.removeAttribute(attr);
+        });
+    });
+    darkenTree(root);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+        els.forEach((el, i) => {
+            if (prevTransition[i]) el.style.setProperty('transition', prevTransition[i]);
+            else el.style.removeProperty('transition');
+        });
+    }));
 }
 
 function scheduleDarken(node) {
@@ -426,6 +466,16 @@ function darkenElement(el) {
             ? '#f3f4f6'
             : (fg.lum > 0.45 && fg.lum < 0.7 ? '#b8bec8' : '#e2e5ea');
         el.style.setProperty('color', textShade, 'important');
+        // Some pages colour text via -webkit-text-fill-color, which overrides `color`
+        // and leaves the label dim or invisible on the new dark background.
+        const fill = getComputedStyle(el).webkitTextFillColor;
+        const fillC = parseColor(fill);
+        if (fill && fill !== getComputedStyle(el).color && (!fillC || fillC.a < 0.05 || fillC.lum < 0.45)) {
+            if (!el.hasAttribute('data-dm-tfill')) {
+                el.setAttribute('data-dm-tfill', el.style.getPropertyValue('-webkit-text-fill-color'));
+            }
+            el.style.setProperty('-webkit-text-fill-color', textShade, 'important');
+        }
     }
 
     const topW = parseFloat(cs.borderTopWidth) || 0;
@@ -501,6 +551,12 @@ function restoreTree() {
         if (prev) el.style.setProperty('color', prev);
         else el.style.removeProperty('color');
         el.removeAttribute('data-dm-fg');
+    });
+    document.querySelectorAll('[data-dm-tfill]').forEach(el => {
+        const prev = el.getAttribute('data-dm-tfill');
+        if (prev) el.style.setProperty('-webkit-text-fill-color', prev);
+        else el.style.removeProperty('-webkit-text-fill-color');
+        el.removeAttribute('data-dm-tfill');
     });
     document.querySelectorAll('[data-dm-bd]').forEach(el => {
         const prev = el.getAttribute('data-dm-bd');
@@ -614,6 +670,7 @@ function applySettings(settings) {
         if (!observer) {
             observer = new MutationObserver(mutations => {
                 if (!isEnabled) return;
+                const classTargets = new Set();
                 for (const m of mutations) {
                     if (m.type === 'attributes') {
                         if (m.target === document.documentElement || m.target === document.body) {
@@ -625,6 +682,11 @@ function applySettings(settings) {
                             (!m.target.hasAttribute('data-dm-bg') || m.target.style.getPropertyPriority('background-color') === 'important')) {
                             continue;
                         }
+                        if (m.attributeName === 'class' && m.target.nodeType === 1 &&
+                            m.target !== document.documentElement && m.target !== document.body) {
+                            classTargets.add(m.target);
+                            continue;
+                        }
                         scheduleDarken(m.target);
                     } else {
                         for (const node of m.addedNodes) {
@@ -632,6 +694,17 @@ function applySettings(settings) {
                         }
                     }
                 }
+                // Class flips: refresh small subtrees in place; big ones use the normal batched path.
+                classTargets.forEach(t => {
+                    if (!t.isConnected) return;
+                    let skip = false;
+                    for (let p = t.parentElement; p; p = p.parentElement) {
+                        if (classTargets.has(p)) { skip = true; break; }
+                    }
+                    if (skip) return;
+                    if (t.querySelectorAll('*').length <= 300) refreshSubtree(t);
+                    else scheduleDarken(t);
+                });
             });
             observer.observe(document.documentElement, {
                 childList: true,
