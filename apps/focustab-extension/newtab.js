@@ -13,64 +13,140 @@
     },
     {
       name: 'Alpine Aurora',
-      bg: 'linear-gradient(180deg, #07111e 0%, #0d2136 52%, #0a1420 100%)',
+      bg: 'linear-gradient(180deg, #050b18 0%, #0b1f3a 46%, #123a52 72%, #0a1620 100%)',
       particles: 'stars',
-      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
         <defs>
-          <radialGradient id="au1" cx="35%" cy="22%" r="48%"><stop offset="0%" stop-color="#34d399" stop-opacity="0.34"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/></radialGradient>
-          <radialGradient id="au2" cx="68%" cy="28%" r="45%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+          <linearGradient id="au1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity="0"/><stop offset="55%" stop-color="#34d399" stop-opacity="0.38"/><stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/></linearGradient>
+          <linearGradient id="au2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a78bfa" stop-opacity="0"/><stop offset="55%" stop-color="#818cf8" stop-opacity="0.3"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></linearGradient>
+          <linearGradient id="au3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#475569"/></linearGradient>
         </defs>
-        <ellipse class="aurora-blob" cx="500" cy="210" rx="540" ry="210" fill="url(#au1)"/>
-        <ellipse class="aurora-blob" cx="980" cy="250" rx="500" ry="190" fill="url(#au2)" style="animation-delay:-7s"/>
-        <path d="M0 680 L210 520 L420 630 L690 460 L960 600 L1210 490 L1440 610 L1440 900 L0 900 Z" fill="#0d1b2a" opacity="0.72"/>
-        <path d="M0 740 L180 620 L380 710 L620 560 L890 690 L1140 585 L1440 700 L1440 900 L0 900 Z" fill="#08111b" opacity="0.9"/>
+        <path class="aurora-blob" d="M-80 330 C200 120 420 380 700 210 C980 40 1180 300 1520 140 L1520 420 C1180 520 980 280 700 440 C420 600 200 380 -80 560 Z" fill="url(#au1)"/>
+        <path class="aurora-blob" style="animation-delay:-7s" d="M-80 430 C240 250 460 470 760 320 C1040 180 1240 400 1520 280 L1520 520 C1240 600 1040 400 760 540 C460 680 240 500 -80 640 Z" fill="url(#au2)"/>
+        <path d="M0 700 L180 520 L300 610 L520 400 L700 590 L860 470 L1080 620 L1260 500 L1440 640 L1440 900 L0 900 Z" fill="#0f2236"/>
+        <path d="M520 400 L575 462 L548 458 L520 490 L492 456 L470 462 Z M180 520 L222 568 L196 566 L180 585 L160 566 L140 570 Z M1260 500 L1305 552 L1280 550 L1260 575 L1238 550 L1215 556 Z" fill="url(#au3)" opacity="0.8"/>
+        <path d="M0 780 L220 660 L420 740 L650 620 L900 740 L1140 650 L1440 760 L1440 900 L0 900 Z" fill="#081521"/>
       </svg>`
     },
     {
       name: 'Desert Dusk',
-      bg: 'linear-gradient(180deg, #1b1224 0%, #3d2138 48%, #1d141c 100%)',
+      bg: 'linear-gradient(180deg, #1e1b4b 0%, #6d28d9 30%, #db2777 58%, #fb923c 76%, #fbbf24 88%)',
       particles: 'stars',
-      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="none">
-        <circle cx="1140" cy="180" r="34" fill="#fde68a" opacity="0.22"/>
-        <circle cx="1152" cy="172" r="30" fill="#27172d"/>
-        <path d="M0 640 Q360 560 720 635 T1440 610 L1440 900 L0 900 Z" fill="#2a1826" opacity="0.8"/>
-        <path d="M0 720 Q420 645 840 720 T1440 690 L1440 900 L0 900 Z" fill="#170d16" opacity="0.95"/>
+      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <radialGradient id="dd1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fef3c7" stop-opacity="0.85"/><stop offset="45%" stop-color="#fdba74" stop-opacity="0.35"/><stop offset="100%" stop-color="#fb923c" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="1080" cy="700" r="300" fill="url(#dd1)"/>
+        <circle cx="1080" cy="700" r="64" fill="#fff7ed" opacity="0.96"/>
+        <path d="M0 690 Q240 640 480 680 T960 670 T1440 660 L1440 900 L0 900 Z" fill="#9a3412" opacity="0.62"/>
+        <path d="M0 740 Q300 680 620 735 T1240 720 T1440 715 L1440 900 L0 900 Z" fill="#7c2d12" opacity="0.82"/>
+        <path d="M0 800 Q360 745 760 800 T1440 785 L1440 900 L0 900 Z" fill="#431407" opacity="0.94"/>
+        <g fill="#2a0c04" opacity="0.92">
+          <rect x="1130" y="700" width="14" height="110" rx="7"/>
+          <rect x="1104" y="735" width="10" height="44" rx="5"/><rect x="1104" y="770" width="36" height="9" rx="4"/>
+          <rect x="1160" y="720" width="10" height="38" rx="5"/><rect x="1136" y="750" width="32" height="9" rx="4"/>
+        </g>
       </svg>`
     },
     {
       name: 'Midnight Ocean',
-      bg: 'linear-gradient(180deg, #07131d 0%, #0f293a 55%, #07141e 100%)',
-      particles: 'snow',
-      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="none">
-        <radialGradient id="mo1" cx="50%" cy="48%" r="40%"><stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.24"/><stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/></radialGradient>
-        <rect width="1440" height="900" fill="url(#mo1)"/>
-        <path d="M0 640 Q240 615 480 640 T960 640 T1440 640 L1440 900 L0 900 Z" fill="#081c28" opacity="0.82"/>
-        <path d="M0 715 Q300 695 600 718 T1200 715 T1440 718 L1440 900 L0 900 Z" fill="#051119" opacity="0.95"/>
+      bg: 'linear-gradient(180deg, #02070f 0%, #071a30 40%, #0f4666 60%, #04111e 100%)',
+      particles: 'stars',
+      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <radialGradient id="mo1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.65"/><stop offset="45%" stop-color="#7dd3fc" stop-opacity="0.18"/><stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/></radialGradient>
+          <radialGradient id="mo4" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.5"/><stop offset="100%" stop-color="#e0f2fe" stop-opacity="0"/></radialGradient>
+          <linearGradient id="mo2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#14597d"/><stop offset="35%" stop-color="#0a3250"/><stop offset="100%" stop-color="#030d18"/></linearGradient>
+          <linearGradient id="mo3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0c2740"/><stop offset="100%" stop-color="#050f1b"/></linearGradient>
+          <linearGradient id="mo5" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#cfe9fb" stop-opacity="0"/><stop offset="50%" stop-color="#cfe9fb" stop-opacity="0.5"/><stop offset="100%" stop-color="#cfe9fb" stop-opacity="0"/></linearGradient>
+        </defs>
+        <circle cx="1020" cy="270" r="280" fill="url(#mo1)"/>
+        <circle cx="1020" cy="270" r="60" fill="#f4faff"/>
+        <circle cx="1002" cy="256" r="10" fill="#cfe6f6" opacity="0.7"/><circle cx="1040" cy="288" r="14" fill="#cfe6f6" opacity="0.55"/><circle cx="1034" cy="246" r="6" fill="#cfe6f6" opacity="0.6"/>
+        <g class="aurora-blob" fill="url(#mo5)">
+          <ellipse cx="850" cy="250" rx="230" ry="9"/>
+          <ellipse cx="1200" cy="330" rx="260" ry="10" style="opacity:.8"/>
+          <ellipse cx="520" cy="360" rx="300" ry="11" style="opacity:.55"/>
+          <ellipse cx="1060" cy="420" rx="340" ry="12" style="opacity:.45"/>
+        </g>
+        <path d="M0 585 L70 566 L140 578 L230 546 L320 574 L400 590 L400 600 L0 600 Z" fill="#06182a"/>
+        <rect x="0" y="588" width="1440" height="312" fill="url(#mo2)"/>
+        <ellipse cx="1020" cy="594" rx="420" ry="12" fill="url(#mo4)"/>
+        <g class="aurora-blob" fill="#e8f6ff">
+          <rect x="990" y="600" width="60" height="4" rx="2" opacity="0.8"/>
+          <rect x="968" y="614" width="104" height="4" rx="2" opacity="0.62"/>
+          <rect x="948" y="630" width="144" height="5" rx="2.5" opacity="0.5"/>
+          <rect x="930" y="650" width="180" height="5" rx="2.5" opacity="0.38"/>
+          <rect x="912" y="672" width="216" height="6" rx="3" opacity="0.26"/>
+          <rect x="896" y="698" width="248" height="6" rx="3" opacity="0.16"/>
+          <rect x="880" y="728" width="280" height="7" rx="3.5" opacity="0.1"/>
+        </g>
+        <g fill="#04101c">
+          <path d="M610 598 L650 598 L640 606 L620 606 Z"/>
+          <path d="M630 598 L630 560 L654 596 Z"/>
+          <path d="M628 598 L628 570 L614 596 Z"/>
+        </g>
+        <path d="M0 650 Q180 634 360 650 T720 650 T1080 650 T1440 650 L1440 900 L0 900 Z" fill="#0b2c46" opacity="0.5"/>
+        <path d="M0 724 Q240 704 480 726 T960 724 T1440 726 L1440 900 L0 900 Z" fill="url(#mo3)" opacity="0.9"/>
+        <path d="M0 742 Q240 722 480 744 T960 742 T1440 744" fill="none" stroke="#9fd4f5" stroke-opacity="0.25" stroke-width="2"/>
+        <path d="M0 812 Q300 790 600 814 T1200 812 T1440 814 L1440 900 L0 900 Z" fill="#030c16"/>
+        <path d="M0 826 Q300 804 600 828 T1200 826 T1440 828" fill="none" stroke="#9fd4f5" stroke-opacity="0.18" stroke-width="2"/>
       </svg>`
     },
     {
       name: 'Emerald Valley',
-      bg: 'linear-gradient(180deg, #0a1916 0%, #14322a 54%, #091310 100%)',
+      bg: 'linear-gradient(180deg, #0c2230 0%, #1b4f55 34%, #5f9c7a 58%, #cfe3a2 76%, #f5e6a8 88%)',
       particles: 'fireflies',
-      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="none">
-        <path d="M0 610 Q320 510 680 600 T1440 570 L1440 900 L0 900 Z" fill="#0e241e" opacity="0.75"/>
-        <path d="M0 700 Q410 610 820 695 T1440 670 L1440 900 L0 900 Z" fill="#081713" opacity="0.92"/>
+      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <radialGradient id="ev1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fffbe0" stop-opacity="0.95"/><stop offset="40%" stop-color="#fde68a" stop-opacity="0.4"/><stop offset="100%" stop-color="#fde047" stop-opacity="0"/></radialGradient>
+          <linearGradient id="ev2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a9cf9c"/><stop offset="100%" stop-color="#78b090"/></linearGradient>
+          <linearGradient id="ev3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4f9a7a"/><stop offset="100%" stop-color="#2f7a62"/></linearGradient>
+          <linearGradient id="ev4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a7459"/><stop offset="100%" stop-color="#175240"/></linearGradient>
+          <linearGradient id="ev5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#17503f"/><stop offset="100%" stop-color="#0a2f25"/></linearGradient>
+        </defs>
+        <circle cx="430" cy="520" r="340" fill="url(#ev1)"/>
+        <circle cx="430" cy="520" r="52" fill="#fffdf0"/>
+        <path d="M0 600 L120 520 L240 590 L380 500 L520 600 L700 480 L880 590 L1040 510 L1200 600 L1340 530 L1440 580 L1440 900 L0 900 Z" fill="url(#ev2)"/>
+        <path d="M0 650 Q220 570 480 630 T940 600 T1440 630 L1440 900 L0 900 Z" fill="url(#ev3)"/>
+        <ellipse class="aurora-blob" cx="720" cy="660" rx="760" ry="30" fill="#e8f5d0" opacity="0.12"/>
+        <path d="M0 720 Q300 640 640 710 T1240 690 T1440 700 L1440 900 L0 900 Z" fill="url(#ev4)"/>
+        <path d="M0 800 Q360 730 740 795 T1440 775 L1440 900 L0 900 Z" fill="url(#ev5)"/>
+        <g fill="#0a2f25">
+          <path d="M1180 800 L1200 730 L1220 800 Z M1204 800 L1228 716 L1252 800 Z M1240 800 L1258 744 L1276 800 Z"/>
+          <path d="M120 820 L140 760 L160 820 Z M148 820 L170 748 L192 820 Z"/>
+        </g>
       </svg>`
     },
     {
       name: 'Cosmic Nebula',
-      bg: 'radial-gradient(circle at 28% 25%, #271b42 0%, #131326 52%, #090a12 100%)',
+      bg: 'radial-gradient(circle at 30% 25%, #2a1a52 0%, #130f2e 50%, #05050f 100%)',
       particles: 'stars',
-      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="none">
-        <radialGradient id="neb1" cx="65%" cy="35%" r="45%"><stop offset="0%" stop-color="#818cf8" stop-opacity="0.28"/><stop offset="100%" stop-color="#818cf8" stop-opacity="0"/></radialGradient>
-        <ellipse class="aurora-blob" cx="920" cy="320" rx="520" ry="260" fill="url(#neb1)"/>
+      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <radialGradient id="neb1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#c084fc" stop-opacity="0.5"/><stop offset="100%" stop-color="#c084fc" stop-opacity="0"/></radialGradient>
+          <radialGradient id="neb2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.42"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+          <radialGradient id="neb3" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f472b6" stop-opacity="0.38"/><stop offset="100%" stop-color="#f472b6" stop-opacity="0"/></radialGradient>
+          <radialGradient id="pl" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#fde68a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#7c2d12"/></radialGradient>
+        </defs>
+        <ellipse class="aurora-blob" cx="420" cy="300" rx="520" ry="300" fill="url(#neb1)"/>
+        <ellipse class="aurora-blob" style="animation-delay:-6s" cx="1060" cy="380" rx="560" ry="280" fill="url(#neb2)"/>
+        <ellipse class="aurora-blob" style="animation-delay:-11s" cx="760" cy="640" rx="620" ry="240" fill="url(#neb3)"/>
+        <circle cx="1220" cy="190" r="46" fill="url(#pl)"/>
+        <ellipse cx="1220" cy="190" rx="86" ry="14" fill="none" stroke="#fde68a" stroke-opacity="0.55" stroke-width="3" transform="rotate(-18 1220 190)"/>
       </svg>`
     },
     {
       name: 'Obsidian Minimal',
-      bg: 'radial-gradient(circle at 50% 0%, #272c36 0%, #14171d 60%, #0c0e12 100%)',
+      bg: 'radial-gradient(ellipse at 50% 0%, #2d333f 0%, #161a21 58%, #0a0c10 100%)',
       particles: 'none',
-      svg: ''
+      svg: `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="ob1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.07"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+        </defs>
+        <path d="M0 900 L0 520 L720 0 L1060 0 L240 900 Z" fill="url(#ob1)"/>
+        <path d="M520 900 L1440 120 L1440 420 L900 900 Z" fill="url(#ob1)" opacity="0.7"/>
+      </svg>`
     }
   ];
 
@@ -128,6 +204,7 @@
     themeIdx: 0,
     wallpaperIdx: 0,
     wallpaperCache: null,
+    wallpaperSeenIds: [],
     favoriteWallpapers: [],
     favoriteQuotes: [],
     customBgUrl: '',
@@ -378,6 +455,16 @@
     $('date-pill').textContent = hijri ? `${greg} · ${hijri}` : greg;
   }
 
+  const WALLPAPER_CATEGORIES = [
+    'Featured_pictures_of_landscapes',
+    'Featured_pictures_of_mountains',
+    'Featured_pictures_of_lakes',
+    'Featured_pictures_of_forests',
+    'Featured_pictures_of_sunsets',
+    'Featured_pictures_of_beaches',
+    'Featured_pictures_of_waterfalls'
+  ];
+
   async function fetchDailyWallpaper(force, randomBatch) {
     const today = todayKey();
     if (!force && state.wallpaperCache && state.wallpaperCache.date === today && state.wallpaperCache.src === 'wikimedia' && Array.isArray(state.wallpaperCache.photos) && state.wallpaperCache.photos.length) {
@@ -385,30 +472,49 @@
     }
     try {
       const dayNum = Math.floor(Date.now() / 86400000);
-      const prefixCode = randomBatch ? Math.floor(Math.random() * 26) : (dayNum % 26);
-      const prefix = String.fromCharCode(65 + prefixCode);
-      const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:Featured_pictures_of_landscapes&gcmtype=file&gcmstartsortkeyprefix=${prefix}&gcmlimit=120&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=3840&format=json&origin=*`;
-      const res = await fetch(apiUrl);
-      if (!res.ok) return;
-      const json = await res.json();
-      const pages = json && json.query && json.query.pages ? Object.values(json.query.pages) : [];
-      const photos = pages
-        .map(p => {
-          const info = p && p.imageinfo && p.imageinfo[0];
-          if (!info || !info.thumburl) return null;
-          if (!info.width || !info.height || info.width < 3000 || info.width <= info.height * 1.2) return null;
-          if (!/\.(jpe?g|png|webp)(\?|$)/i.test(info.thumburl)) return null;
-          const rawTitle = (info.extmetadata && info.extmetadata.ObjectName && info.extmetadata.ObjectName.value)
-            || (p.title || '').replace(/^File:/i, '').replace(/\.[^.]+$/, '').replace(/_/g, ' ');
-          const cleanTitle = String(rawTitle).replace(/<[^>]*>/g, '').trim().slice(0, 64) || 'Featured Landscape';
-          return { url: info.thumburl, title: cleanTitle };
-        })
-        .filter(Boolean);
+      let seenIds = Array.isArray(state.wallpaperSeenIds) ? state.wallpaperSeenIds : [];
+      let photos = [];
+      for (let attempt = 0; attempt < 4 && !photos.length; attempt++) {
+        const pick = (randomBatch || attempt > 0) ? Math.floor(Math.random() * 1000) : dayNum;
+        const category = WALLPAPER_CATEGORIES[pick % WALLPAPER_CATEGORIES.length];
+        const prefix = String.fromCharCode(65 + ((randomBatch || attempt > 0) ? Math.floor(Math.random() * 26) : (dayNum % 26)));
+        const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=categorymembers&gcmtitle=Category:${category}&gcmtype=file&gcmstartsortkeyprefix=${prefix}&gcmlimit=120&prop=imageinfo&iiprop=url|size|extmetadata&iiurlwidth=3840&format=json&origin=*`;
+        const res = await fetch(apiUrl);
+        if (!res.ok) continue;
+        const json = await res.json();
+        const pages = json && json.query && json.query.pages ? Object.values(json.query.pages) : [];
+        const batch = pages
+          .map(p => {
+            const info = p && p.imageinfo && p.imageinfo[0];
+            if (!info || !info.thumburl || !p.title) return null;
+            if (!info.width || !info.height || info.width < 3000 || info.width <= info.height * 1.2) return null;
+            if (!/\.(jpe?g|png|webp)(\?|$)/i.test(info.thumburl)) return null;
+            const rawTitle = (info.extmetadata && info.extmetadata.ObjectName && info.extmetadata.ObjectName.value)
+              || (p.title || '').replace(/^File:/i, '').replace(/\.[^.]+$/, '').replace(/_/g, ' ');
+            const cleanTitle = String(rawTitle).replace(/<[^>]*>/g, '').trim().slice(0, 64) || 'Featured Landscape';
+            return { id: p.title, url: info.thumburl, title: cleanTitle };
+          })
+          .filter(Boolean);
+        photos = batch.filter(ph => !seenIds.includes(ph.id));
+        // Shuffle so each batch starts with a different photo
+        for (let i = photos.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [photos[i], photos[j]] = [photos[j], photos[i]];
+        }
+      }
+      if (!photos.length && seenIds.length) {
+        // Everything fetched was already shown: start the history over
+        state.wallpaperSeenIds = [];
+        saveState();
+        await fetchDailyWallpaper(true, true);
+        return;
+      }
       if (photos.length) {
         const preload = new Image();
         preload.onload = () => {
           state.wallpaperCache = { date: today, src: 'wikimedia', photos, seen: [0] };
           state.wallpaperIdx = 0;
+          markWallpaperSeen(photos[0]);
           saveState();
           if (force) renderBackground();
         };
@@ -417,7 +523,45 @@
     } catch { /* ignore */ }
   }
 
+  function markWallpaperSeen(photo) {
+    if (!photo || !photo.id) return;
+    const ids = Array.isArray(state.wallpaperSeenIds) ? state.wallpaperSeenIds : [];
+    if (ids.includes(photo.id)) return;
+    state.wallpaperSeenIds = [...ids, photo.id].slice(-800);
+  }
+
   let activeWallpaperUrl = '';
+  let lastBgKey = null;
+
+  let bgSnap = null;
+
+  function snapBg() {
+    bgSnap = { image: $('bg-layer').style.backgroundImage, art: $('bg-art').innerHTML };
+  }
+
+  // Cross-fade: the previous background lingers as a "ghost" and dissolves while
+  // the new one settles in with a slow zoom-out.
+  function playBgEnter() {
+    const prev = bgSnap;
+    snapBg();
+    const layer = $('bg-layer');
+    const art = $('bg-art');
+    if (prev && (prev.image || prev.art) && !(prev.image === bgSnap.image && prev.art === bgSnap.art)
+      && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const ghost = document.createElement('div');
+      ghost.className = 'bg-ghost';
+      ghost.style.backgroundImage = prev.image;
+      ghost.innerHTML = prev.art ? '<div class="bg-ghost-art">' + prev.art + '</div>' : '';
+      document.body.insertBefore(ghost, $('bg-canvas'));
+      ghost.addEventListener('animationend', () => ghost.remove());
+      setTimeout(() => ghost.remove(), 2000);
+    }
+    [layer, art].forEach(el => {
+      el.classList.remove('bg-enter');
+      void el.offsetWidth;
+      el.classList.add('bg-enter');
+    });
+  }
 
   function renderBackground() {
     const layer = $('bg-layer');
@@ -452,6 +596,8 @@
                 layer.style.backgroundImage = `url("${photo.url}")`;
                 art.innerHTML = '';
                 setupParticles('none');
+                lastBgKey = 'i:' + state.themeIdx + ':' + photo.url;
+                playBgEnter();
               };
               img.src = photo.url;
             }
@@ -471,6 +617,10 @@
         setupParticles(theme.particles);
       }
     }
+    const bgKey = state.customBgUrl ? 'c:' + state.customBgUrl : 'i:' + state.themeIdx + ':' + activeWallpaperUrl;
+    if (lastBgKey !== null && lastBgKey !== bgKey) playBgEnter();
+    lastBgKey = bgKey;
+    if (!bgSnap) snapBg();
     layer.style.filter = state.blur > 0 ? `blur(${state.blur}px)` : 'none';
     $('bg-dim').style.background = `rgba(10, 12, 16, ${(Number(state.dim) / 100).toFixed(2)})`;
     const isDaily = !state.customBgUrl && THEMES[state.themeIdx % THEMES.length].type === 'daily';
@@ -1433,12 +1583,15 @@
         img.onload = () => {
           state.wallpaperIdx = next;
           state.wallpaperCache.seen = [...seen, next];
+          markWallpaperSeen(photo);
           saveState();
           activeWallpaperUrl = photo.url;
           $('bg-layer').style.backgroundImage = `url("${srcUrl}")`;
           $('bg-art').innerHTML = '';
           $('bg-label').textContent = photo.title || 'Featured Landscape';
           setupParticles('none');
+          lastBgKey = 'i:' + state.themeIdx + ':' + photo.url;
+          playBgEnter();
           btn.classList.remove('is-loading', 'is-indeterminate');
           if (ring) ring.style.strokeDashoffset = String(circ);
           syncFavButtons();
