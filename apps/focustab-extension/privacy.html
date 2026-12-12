@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy — Horizon</title>
+  <title>Privacy Policy — Horizon — Daily New Tab</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://fajis.is-a.dev/apps/focustab-extension/privacy.html">
   <style>
     :root {
       color-scheme: dark;
@@ -41,31 +43,55 @@
 </head>
 <body>
   <main>
-    <h1>Horizon — Privacy Policy</h1>
-    <p class="updated">Last updated: December 9, 2026</p>
+    <h1>Privacy Policy for Horizon — Daily New Tab</h1>
+    <p class="updated">Chrome extension (formerly published as “FocusTab — Daily New Tab”) · Last updated: December 12, 2026</p>
 
-    <p>Horizon ("the extension") is a customizable Chrome New Tab dashboard. We respect your privacy and collect only the minimum information required for optional dashboard features to work.</p>
+    <p>This is the privacy policy for the <strong>Horizon — Daily New Tab</strong> Chrome extension (“the extension”), published by Fajis PM. The extension replaces Chrome’s New Tab page with a dashboard showing a clock, daily goal, weather, prayer times, currency, gold and crypto prices, quotes and a scenic wallpaper. This policy explains what data the extension handles, where it goes, and what we do not do.</p>
 
-    <h2>1. Data Stored Locally on Your Device</h2>
-    <p>Your personal preferences—including your display name, 12h/24h clock preference, daily goal, quick links, background theme, custom background image, widget visibility, and cached API responses—are stored locally in Chrome's <code>chrome.storage.local</code>. This data never leaves your browser.</p>
-
-    <h2>2. Location &amp; External API Requests</h2>
-    <p>To display local weather, daily prayer times, and optional city auto-detection, Horizon sends only your selected city/country (or optional browser geolocation coordinates when you click <strong>Detect</strong>) to the following public services:</p>
+    <h2>1. Summary</h2>
     <ul>
-      <li><strong>City auto-detection:</strong> <code>api.bigdatacloud.net</code> (reverse geocoding when browser geolocation is granted) and <code>ipapi.co</code> (IP-based city lookup fallback).</li>
-      <li><strong>Weather:</strong> <code>geocoding-api.open-meteo.com</code> and <code>api.open-meteo.com</code>.</li>
-      <li><strong>Prayer times:</strong> <code>api.aladhan.com</code>.</li>
+      <li>The developer does not run any server for this extension and does not receive, collect or store any of your data.</li>
+      <li>Your settings and content stay on your device in Chrome’s extension storage.</li>
+      <li>To show weather, prayer times, prices, quotes and wallpapers, the extension requests public data directly from the third-party services listed below. Those services receive the request details described in section 3 and, like any website, can see your IP address.</li>
+      <li>No analytics, no advertising, no tracking, no sale of data.</li>
     </ul>
-    <p>Horizon also fetches public non-personal data for daily scenic wallpapers (<code>commons.wikimedia.org</code> / <code>wikimedia.org</code>), currency exchange rates (<code>open.er-api.com</code>), gold prices (<code>api.gold-api.com</code>), cryptocurrency prices (<code>api.coingecko.com</code>), and quotes (<code>dummyjson.com</code>).</p>
 
-    <h2>3. No Tracking, Ads, or Data Selling</h2>
-    <p>Horizon does not include analytics, advertising trackers, or developer-hosted backend servers. We do not sell, rent, or transfer user data to third parties, and we do not use user data for any purpose unrelated to the extension's New Tab dashboard features.</p>
+    <h2>2. Data Stored on Your Device</h2>
+    <p>The following is saved in <code>chrome.storage.local</code> on your device only and is never sent to the developer: display name, daily goal, quick links, favorites (saved wallpapers and quotes), chosen theme and appearance settings, selected city and country, widget visibility, an optional custom background image or URL, and cached results from the services below. You can delete all of it at any time by removing the extension or clearing its storage in Chrome.</p>
 
-    <h2>4. Data Deletion</h2>
-    <p>You can clear all stored preferences at any time by removing the extension or clearing extension storage in Chrome.</p>
+    <h2>3. Requests to Third-Party Services</h2>
+    <p>The extension makes these requests straight from your browser to the service. We do not proxy them.</p>
+    <ul>
+      <li><strong>Approximate location (first run and when you press “Detect”):</strong> if no city is set, the extension asks <code>ipapi.co</code> for the city and country matching your IP address, so it can pre-fill weather and prayer times. If you press <strong>Detect</strong> and allow your browser’s location permission, your coordinates are sent to <code>api.bigdatacloud.net</code> to find the city name. You can also type your city manually and never use these features.</li>
+      <li><strong>Weather:</strong> your selected city name (to <code>geocoding-api.open-meteo.com</code>) and that city’s coordinates (to <code>api.open-meteo.com</code>).</li>
+      <li><strong>Prayer times:</strong> your selected city and country (to <code>api.aladhan.com</code>).</li>
+      <li><strong>Wallpapers:</strong> public image requests to Wikimedia Commons (<code>commons.wikimedia.org</code>, <code>upload.wikimedia.org</code>, <code>thumb.wikimedia.org</code>). No personal information is included.</li>
+      <li><strong>Currency, gold and crypto prices, and quotes:</strong> generic public requests to <code>open.er-api.com</code>, <code>api.gold-api.com</code>, <code>api.coingecko.com</code> and <code>dummyjson.com</code>. No personal information is included.</li>
+    </ul>
+    <p>Each of these services has its own privacy policy and handles the requests it receives under those terms. The extension makes requests only to the services above.</p>
 
-    <h2>5. Contact</h2>
-    <p>If you have questions about this privacy policy, contact <a href="mailto:pmfajis@gmail.com">pmfajis@gmail.com</a> or visit <a href="https://fajis.is-a.dev">fajis.is-a.dev</a>.</p>
+    <h2>4. What We Do Not Do</h2>
+    <ul>
+      <li>We do not collect, store, sell, rent or share your personal data.</li>
+      <li>We do not use analytics, advertising or tracking tools, and we do not host a backend for this extension.</li>
+      <li>We do not read your browsing history, the pages you visit, or your bookmarks.</li>
+      <li>We do not use or transfer user data for purposes unrelated to the extension’s single purpose (a New Tab dashboard), or to determine creditworthiness or for lending.</li>
+    </ul>
+
+    <h2>5. Permissions</h2>
+    <p>The extension requests the <code>storage</code> permission to save your settings locally, and host permissions for the services listed in section 3 so it can fetch the dashboard data. Location is only used when you press Detect and grant the browser’s own location prompt.</p>
+
+    <h2>6. Chrome Web Store User Data Policy</h2>
+    <p>The use of information received from Google APIs, if any, will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+
+    <h2>7. Children</h2>
+    <p>The extension is not directed at children under 13 and does not knowingly collect data from anyone.</p>
+
+    <h2>8. Changes to This Policy</h2>
+    <p>If this policy changes, the updated version will be posted at this page with a new “Last updated” date.</p>
+
+    <h2>9. Contact</h2>
+    <p>Questions about this policy: <a href="mailto:pmfajis@gmail.com">pmfajis@gmail.com</a>.</p>
   </main>
 </body>
 </html>
