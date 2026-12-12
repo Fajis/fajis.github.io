@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Lumora — Smart Dark Mode</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://fajis.is-a.dev/apps/darkmode-extension/privacy.html">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f141c;
+      --surface: #171e29;
+      --border: rgba(255, 255, 255, 0.12);
+      --fg: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #93c5fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+      padding: 40px 20px;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    .updated { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+    h2 { margin: 24px 0 8px; font-size: 17px; }
+    p, li { color: #d1d5db; font-size: 14.5px; }
+    ul { padding-left: 20px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy for Lumora — Smart Dark Mode</h1>
+    <p class="updated">Chrome extension · Last updated: December 12, 2026</p>
+
+    <p>This is the privacy policy for the <strong>Lumora — Smart Dark Mode</strong> Chrome extension (“the extension”), published by Fajis PM. The extension applies a dark appearance to websites you visit, with per-site toggles and brightness, contrast and warmth controls.</p>
+
+    <h2>1. Summary</h2>
+    <ul>
+      <li>The extension does not collect, transmit, sell or share any of your data. It makes no network requests of its own.</li>
+      <li>There is no developer server, no account, no analytics, no advertising and no tracking.</li>
+      <li>Everything it remembers stays on your device.</li>
+    </ul>
+
+    <h2>2. How the Extension Works With Web Pages</h2>
+    <p>To change how a page looks, the extension runs a content script on the pages you visit. The script reads the colours and layout styles of the page, locally in your browser, and applies darker colours. It does not read, record or transmit the text, form entries, passwords or any other content of the pages, and it does not keep a history of the sites you visit.</p>
+
+    <h2>3. Data Stored on Your Device</h2>
+    <ul>
+      <li><strong>Settings:</strong> your on/off choices (all sites and per site), the names of the websites you chose a per-site setting for, and your brightness, contrast and warmth values. These are saved in <code>chrome.storage.local</code> on your device only.</li>
+      <li><strong>A small on/off marker:</strong> to avoid a white flash while pages load, the extension saves a one-character flag (<code>__fajis_dm</code>) in each site’s own local storage. It contains no personal information.</li>
+    </ul>
+    <p>You can delete all of this at any time by removing the extension or clearing its storage in Chrome.</p>
+
+    <h2>4. Permissions</h2>
+    <ul>
+      <li><code>storage</code>: save your settings locally.</li>
+      <li>Access to all websites (<code>&lt;all_urls&gt;</code>) and <code>scripting</code>: apply dark mode on any site you choose. Dark mode cannot work on only a fixed list of sites.</li>
+    </ul>
+
+    <h2>5. What We Do Not Do</h2>
+    <ul>
+      <li>We do not collect, store, sell, rent or share your personal data.</li>
+      <li>We do not use or transfer user data for purposes unrelated to the extension’s single purpose (dark mode for websites), or to determine creditworthiness or for lending.</li>
+      <li>We do not load or run remote code.</li>
+    </ul>
+
+    <h2>6. Chrome Web Store User Data Policy</h2>
+    <p>The use of information received from Google APIs, if any, will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+
+    <h2>7. Children</h2>
+    <p>The extension is not directed at children under 13 and does not knowingly collect data from anyone.</p>
+
+    <h2>8. Changes to This Policy</h2>
+    <p>If this policy changes, the updated version will be posted at this page with a new “Last updated” date.</p>
+
+    <h2>9. Contact</h2>
+    <p>Questions about this policy: <a href="mailto:pmfajis@gmail.com">pmfajis@gmail.com</a>.</p>
+  </main>
+</body>
+</html>
