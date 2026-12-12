@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Horizon — Daily New Tab",
-  "version": "1.3.1",
-  "description": "Scenic New Tab dashboard with clock, daily goal, weather, prayer times, FX, gold, crypto, and quick links.",
+  "version": "1.3.2",
+  "description": "Scenic New Tab dashboard: clock, goal, weather, prayer times, FX, gold, crypto, quotes, quick links and daily wallpapers.",
   "permissions": [
     "storage"
   ],
