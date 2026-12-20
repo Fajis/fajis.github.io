@@ -35,6 +35,7 @@
     const GOLD_UNIT_STORAGE_KEY = 'pishukkan_gold_unit';
     const GOLD_KARAT_STORAGE_KEY = 'pishukkan_gold_karat';
     const GOLD_MODE_STORAGE_KEY = 'pishukkan_gold_mode';
+    const GOLD_JEWEL_STORAGE_KEY = 'pishukkan_gold_jewellery';
     const GOLD_SPOT_URL = 'https://api.gold-api.com/price/XAU';
     const KERALA_GOLD_URL = '/assets/data/kerala-gold.json';
     const KERALA_GOLD_FALLBACK_URL = 'https://ponn.in/kerala_gold_rate_today.json';
@@ -456,6 +457,7 @@
         const unitTags = $$('.gold-unit-tag', tool);
         const tabGlobal = $('#goldTabGlobal');
         const tabKerala = $('#goldTabKerala');
+        const jewelBox = $('#goldJewelleryBox');
         const jewelGramsInput = $('#goldJewelGrams');
         const jewelUnitSelect = $('#goldJewelUnit');
         const jewelKaratSelect = $('#goldJewelKarat');
@@ -492,6 +494,16 @@
             $('#goldJewelTaxVal').textContent = fmt(taxVal);
             $('#goldJewelTotal').textContent = fmt(total);
             $('#goldJewelSummary').textContent = qty > 0 ? `${jKarat}K · ${qty} ${jUnit.label} · ${fmt(total)}` : '—';
+
+            storage.set(GOLD_JEWEL_STORAGE_KEY, JSON.stringify({
+                qty: jewelGramsInput.value,
+                unit: jUnitKey,
+                karat: jKarat,
+                making: jewelMakingInput.value,
+                tax: jewelTaxInput.value,
+                extra: jewelExtraInput.value,
+                open: jewelBox ? jewelBox.open : false
+            }));
         }
 
         function setGoldMode(mode) {
@@ -874,6 +886,18 @@
         } else if (karatSelect) {
             karatSelect.value = '22';
         }
+        try {
+            const savedJewel = JSON.parse(storage.get(GOLD_JEWEL_STORAGE_KEY) || 'null');
+            if (savedJewel && jewelGramsInput) {
+                if (savedJewel.qty !== undefined) jewelGramsInput.value = savedJewel.qty;
+                if (jewelUnitSelect && GOLD_UNITS[savedJewel.unit]) jewelUnitSelect.value = savedJewel.unit;
+                if (jewelKaratSelect && ['24', '22', '21', '18'].includes(savedJewel.karat)) jewelKaratSelect.value = savedJewel.karat;
+                if (savedJewel.making !== undefined) jewelMakingInput.value = savedJewel.making;
+                if (savedJewel.tax !== undefined) jewelTaxInput.value = savedJewel.tax;
+                if (savedJewel.extra !== undefined) jewelExtraInput.value = savedJewel.extra;
+                if (jewelBox && savedJewel.open) jewelBox.open = true;
+            }
+        } catch { /* ignore invalid saved state */ }
         setGoldMode(goldMode);
         renderPrices();
 
@@ -893,6 +917,9 @@
             if (el) el.addEventListener('input', renderPrices);
         });
         if (jewelKaratSelect) jewelKaratSelect.addEventListener('change', renderPrices);
+        if (jewelBox) {
+            jewelBox.addEventListener('toggle', () => renderPrices());
+        }
         if (jewelUnitSelect) {
             jewelUnitSelect.addEventListener('change', () => {
                 if (jewelUnitSelect.value === 'pavan' && jewelGramsInput.value === '8') {
