@@ -1809,6 +1809,54 @@ textarea.input {
     text-align: center;
 }
 
+.gold-jewellery-box {
+    margin-top: 32px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-raised);
+}
+
+.gold-jewellery-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.gold-jewellery-head::-webkit-details-marker {
+    display: none;
+}
+
+.gold-jewellery-total {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.gold-jewellery-body {
+    padding: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.gold-jewellery-inputs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.gold-jewellery-grid {
+    margin-top: 20px;
+}
+
+@media (max-width: 720px) {
+    .gold-jewellery-inputs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 .gold-ext-download {
     display: flex;
     align-items: center;

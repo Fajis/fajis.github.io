@@ -456,12 +456,37 @@
         const unitTags = $$('.gold-unit-tag', tool);
         const tabGlobal = $('#goldTabGlobal');
         const tabKerala = $('#goldTabKerala');
+        const jewelGramsInput = $('#goldJewelGrams');
+        const jewelMakingInput = $('#goldJewelMaking');
+        const jewelTaxInput = $('#goldJewelTax');
+        const jewelExtraInput = $('#goldJewelExtra');
         let goldMode = storage.get(GOLD_MODE_STORAGE_KEY) === 'kerala' ? 'kerala' : 'global';
         let lastChartKey = '';
         let lastSpotUsd = null;
         let lastFxRate = null;
         let lastCurrency = 'USD';
         let lastKeralaData = null;
+
+        function renderJewelleryEstimate(perGramMap, karatKey, fmt) {
+            if (!jewelGramsInput) return;
+            const grams = Math.max(parseFloat(jewelGramsInput.value) || 0, 0);
+            const makingPct = Math.max(parseFloat(jewelMakingInput.value) || 0, 0);
+            const taxPct = Math.max(parseFloat(jewelTaxInput.value) || 0, 0);
+            const extra = Math.max(parseFloat(jewelExtraInput.value) || 0, 0);
+            const perGram = perGramMap[karatKey] || 0;
+
+            const base = perGram * grams;
+            const makingVal = base * (makingPct / 100);
+            const taxVal = (base + makingVal + extra) * (taxPct / 100);
+            const total = base + makingVal + extra + taxVal;
+
+            $('#goldJewelKaratTag').textContent = `${karatKey}K`;
+            $('#goldJewelBase').textContent = fmt(base);
+            $('#goldJewelMakingVal').textContent = fmt(makingVal);
+            $('#goldJewelTaxVal').textContent = fmt(taxVal);
+            $('#goldJewelTotal').textContent = fmt(total);
+            $('#goldJewelSummary').textContent = grams > 0 ? `${grams}g · ${fmt(total)}` : '—';
+        }
 
         function setGoldMode(mode) {
             goldMode = mode === 'kerala' ? 'kerala' : 'global';
@@ -520,6 +545,12 @@
                 $('#goldPrice22k').textContent = fmt(price22);
                 $('#goldPrice21k').textContent = fmt(price21);
                 $('#goldPrice18k').textContent = fmt(price18);
+                renderJewelleryEstimate({
+                    '24': price24 / unit.grams,
+                    '22': price22 / unit.grams,
+                    '21': price21 / unit.grams,
+                    '18': price18 / unit.grams
+                }, karatKey, fmt);
                 renderKeralaChart();
                 return;
             }
@@ -539,6 +570,12 @@
             $('#goldPrice22k').textContent = fmt(price22);
             $('#goldPrice21k').textContent = fmt(price21);
             $('#goldPrice18k').textContent = fmt(price18);
+            renderJewelleryEstimate({
+                '24': perGram24,
+                '22': perGram24 * (22 / 24),
+                '21': perGram24 * (21 / 24),
+                '18': perGram24 * (18 / 24)
+            }, karatKey, fmt);
         }
 
         function activeTheme() {
@@ -842,6 +879,9 @@
         initCurrencyPicker($('#goldCurrencySelect'), code => updatePrices(code));
         unitSelect.addEventListener('change', renderPrices);
         if (karatSelect) karatSelect.addEventListener('change', renderPrices);
+        [jewelGramsInput, jewelMakingInput, jewelTaxInput, jewelExtraInput].forEach(el => {
+            if (el) el.addEventListener('input', renderPrices);
+        });
         refreshBtn.addEventListener('click', () => updatePrices(currencyInput.value));
         tool.addEventListener('tool:open', () => updatePrices(currencyInput.value));
 
