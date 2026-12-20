@@ -831,28 +831,40 @@
         async function updatePrices(code) {
             const target = goldMode === 'kerala' ? 'INR' : code.toUpperCase();
             if (goldMode !== 'kerala') storage.set(GOLD_STORAGE_KEY, target);
-            statusEl.textContent = 'Fetching live gold spot & FX rate…';
+            statusEl.textContent = goldMode === 'kerala'
+                ? 'Loading Kerala retail rates…'
+                : 'Fetching live gold spot & FX rate…';
             renderChart(target);
 
             try {
+                if (goldMode === 'kerala') {
+                    const keralaData = await fetch(KERALA_GOLD_URL)
+                        .then(r => (r.ok ? r.json() : null))
+                        .catch(() => null)
+                        .then(data => (data && data.rates ? data : fetch(KERALA_GOLD_FALLBACK_URL).then(r => (r.ok ? r.json() : null)).catch(() => null)));
+
+                    if (keralaData && keralaData.rates) {
+                        lastCurrency = 'INR';
+                        lastKeralaData = keralaData;
+                        renderPrices();
+                        const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                        statusEl.textContent = `Kerala retail (${keralaData.rate_date || 'today'}) · 1 pavan = 8 g · 1 tola = 11.6638 g · Updated ${time}`;
+                        return;
+                    }
+                }
+
                 const spotPromise = fetch(GOLD_SPOT_URL).then(r => {
                     if (!r.ok) throw new Error(`Spot HTTP ${r.status}`);
                     return r.json();
                 });
-                const keralaPromise = goldMode === 'kerala'
-                    ? fetch(KERALA_GOLD_URL)
-                        .then(r => (r.ok ? r.json() : null))
-                        .catch(() => null)
-                        .then(data => (data && data.rates ? data : fetch(KERALA_GOLD_FALLBACK_URL).then(r => (r.ok ? r.json() : null)).catch(() => null)))
-                    : Promise.resolve(null);
-                const [spotData, fxRate, keralaData] = await Promise.all([spotPromise, fetchUsdRate(target), keralaPromise]);
+                const [spotData, fxRate] = await Promise.all([spotPromise, fetchUsdRate(target)]);
                 const spotUsd = parseFloat(spotData.price);
                 if (isNaN(spotUsd)) throw new Error('Invalid spot price');
 
                 lastSpotUsd = spotUsd;
                 lastFxRate = fxRate;
                 lastCurrency = target;
-                lastKeralaData = goldMode === 'kerala' && keralaData && keralaData.rates ? keralaData : null;
+                lastKeralaData = null;
                 renderPrices();
                 renderChart(target);
 
@@ -860,10 +872,7 @@
                 const chartNote = target !== 'USD' && !TV_XAU_CURRENCIES.has(target)
                     ? ` · Chart in XAU/USD (converted to ${target} above)`
                     : '';
-                const sourceNote = lastKeralaData
-                    ? `Kerala retail (${lastKeralaData.rate_date || 'today'}) · `
-                    : '';
-                statusEl.textContent = `${sourceNote}Spot XAU/USD $${spotUsd.toFixed(2)} · 1 troy oz = 31.1035 g · 1 pavan = 8 g · 1 tola = 11.6638 g${chartNote} · Updated ${time}`;
+                statusEl.textContent = `Spot XAU/USD $${spotUsd.toFixed(2)} · 1 troy oz = 31.1035 g · 1 pavan = 8 g · 1 tola = 11.6638 g${chartNote} · Updated ${time}`;
             } catch (error) {
                 console.error('Gold price error:', error);
                 statusEl.textContent = 'Could not load live spot rate right now. Chart remains interactive below.';
