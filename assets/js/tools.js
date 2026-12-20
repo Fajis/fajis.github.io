@@ -1051,6 +1051,7 @@
         const amountInput = $('#remitAmount');
         const spreadInput = $('#remitSpread');
         const feeInput = $('#remitFee');
+        const customRateInput = $('#remitCustomRate');
         const netEl = $('#remitNetReceived');
         const midEl = $('#remitMidRate');
         const effEl = $('#remitEffRate');
@@ -1065,8 +1066,9 @@
             const amount = Math.max(parseFloat(amountInput.value) || 0, 0);
             const spread = Math.min(Math.max(parseFloat(spreadInput.value) || 0, 0), 50);
             const fee = Math.max(parseFloat(feeInput.value) || 0, 0);
+            const customRate = customRateInput ? Math.max(parseFloat(customRateInput.value) || 0, 0) : 0;
 
-            if (midRate === null) {
+            if (midRate === null && !(customRate > 0)) {
                 netEl.textContent = `0.000 ${toCode}`;
                 midEl.textContent = '—';
                 effEl.textContent = '—';
@@ -1074,13 +1076,14 @@
                 return;
             }
 
-            const effRate = midRate * (1 - spread / 100);
+            const effRate = customRate > 0 ? customRate : midRate * (1 - spread / 100);
             const netSend = Math.max(amount - fee, 0);
             const netReceived = netSend * effRate;
-            const totalCost = Math.max(amount * midRate - netReceived, 0);
+            const referenceTotal = midRate !== null ? amount * midRate : netReceived;
+            const totalCost = Math.max(referenceTotal - netReceived, 0);
 
             netEl.textContent = `${formatCurrency(netReceived)} ${toCode}`;
-            midEl.textContent = `1 ${fromCode} = ${midRate.toFixed(4)} ${toCode}`;
+            midEl.textContent = midRate !== null ? `1 ${fromCode} = ${midRate.toFixed(4)} ${toCode}` : '—';
             effEl.textContent = `1 ${fromCode} = ${effRate.toFixed(4)} ${toCode}`;
             costEl.textContent = `${formatCurrency(totalCost)} ${toCode}`;
         }
@@ -1104,8 +1107,8 @@
 
         initCurrencyPicker($('#remitFromSelect'), () => loadRemitRate());
         initCurrencyPicker($('#remitToSelect'), () => loadRemitRate());
-        [amountInput, spreadInput, feeInput].forEach(el => {
-            el.addEventListener('input', renderRemit);
+        [amountInput, spreadInput, feeInput, customRateInput].forEach(el => {
+            if (el) el.addEventListener('input', renderRemit);
         });
         tool.addEventListener('tool:open', loadRemitRate);
     }

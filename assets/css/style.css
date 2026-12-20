@@ -1424,6 +1424,10 @@ textarea.input {
     border-top: 1px solid var(--line);
 }
 
+.result-breakdown--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .result-breakdown>div {
     padding: 16px 16px 0 0;
 }
@@ -2780,7 +2784,8 @@ kbd {
     }
 
     .form-row,
-    .result-breakdown {
+    .result-breakdown,
+    .result-breakdown--3 {
         grid-template-columns: 1fr;
     }
 

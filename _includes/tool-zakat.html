@@ -3,24 +3,24 @@
 <!-- {{ tool.name }} -->
             <div id="{{ tool.id }}" class="tool-view">
                 {% include tool-view-head.html tool=tool %}
-                <div class="calc-grid">
-                    <div class="calc-inputs">
-                        {% include currency-select.html container="zakatCurrencySelect" id="zakatCurrencyName" label="Currency" value="INR" %}
-                        <div class="field-row">
-                            <div class="field">
-                                <label class="field-label" for="zakatGoldGrams">Gold held (grams)</label>
-                                <input type="number" id="zakatGoldGrams" class="input" min="0" step="0.01" value="0">
-                            </div>
-                            <div class="field">
-                                <label class="field-label" for="zakatGoldKarat">Gold karat</label>
-                                <select id="zakatGoldKarat" class="input gold-unit-select">
-                                    <option value="24">24K</option>
-                                    <option value="22" selected>22K</option>
-                                    <option value="21">21K</option>
-                                    <option value="18">18K</option>
-                                </select>
-                            </div>
+                <div class="form">
+                    {% include currency-select.html container="zakatCurrencySelect" id="zakatCurrencyName" label="Currency" value="INR" %}
+                    <div class="form-row">
+                        <div class="field">
+                            <label class="field-label" for="zakatGoldGrams">Gold held (grams)</label>
+                            <input type="number" id="zakatGoldGrams" class="input" min="0" step="0.01" value="0">
                         </div>
+                        <div class="field">
+                            <label class="field-label" for="zakatGoldKarat">Gold karat</label>
+                            <select id="zakatGoldKarat" class="input gold-unit-select">
+                                <option value="24">24K</option>
+                                <option value="22" selected>22K</option>
+                                <option value="21">21K</option>
+                                <option value="18">18K</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
                         <div class="field">
                             <label class="field-label" for="zakatCash">Cash &amp; bank savings</label>
                             <input type="number" id="zakatCash" class="input" min="0" step="any" value="0">
@@ -29,20 +29,20 @@
                             <label class="field-label" for="zakatInvest">Investments &amp; receivables</label>
                             <input type="number" id="zakatInvest" class="input" min="0" step="any" value="0">
                         </div>
-                        <div class="field">
-                            <label class="field-label" for="zakatDebt">Short-term debts / liabilities</label>
-                            <input type="number" id="zakatDebt" class="input" min="0" step="any" value="0">
-                        </div>
                     </div>
+                    <div class="field">
+                        <label class="field-label" for="zakatDebt">Short-term debts / liabilities</label>
+                        <input type="number" id="zakatDebt" class="input" min="0" step="any" value="0">
+                    </div>
+                </div>
 
-                    <div class="result-box">
-                        <span class="result-label" id="zakatStatusLabel">Annual Zakat (2.5%)</span>
-                        <div class="result-value" id="zakatDue">0.000</div>
-                        <div class="result-breakdown">
-                            <div><span class="result-label">Net zakatable wealth</span><span id="zakatNetWealth">0.000</span></div>
-                            <div><span class="result-label">Gold value</span><span id="zakatGoldVal">0.000</span></div>
-                            <div><span class="result-label">Nisab (85 g 24K)</span><span id="zakatNisabVal">Loading…</span></div>
-                        </div>
+                <div class="result-box">
+                    <span class="result-label" id="zakatStatusLabel">Annual Zakat (2.5%)</span>
+                    <div class="result-value" id="zakatDue">0.000</div>
+                    <div class="result-breakdown result-breakdown--3">
+                        <div><span class="result-label">Net zakatable wealth</span><span id="zakatNetWealth">0.000</span></div>
+                        <div><span class="result-label">Gold value</span><span id="zakatGoldVal">0.000</span></div>
+                        <div><span class="result-label">Nisab (85 g 24K)</span><span id="zakatNisabVal">Loading…</span></div>
                     </div>
                 </div>
                 <p class="gold-status" id="zakatSourceNote">Fetching live 24K gold price for Nisab…</p>

@@ -7,46 +7,44 @@
                     <button type="button" class="gold-tab is-active" id="fdTabFixed" role="tab" aria-selected="true" data-fd-mode="fd">Fixed Deposit (FD)</button>
                     <button type="button" class="gold-tab" id="fdTabRecurring" role="tab" aria-selected="false" data-fd-mode="rd">Recurring Deposit (RD)</button>
                 </div>
-                <div class="calc-grid">
-                    <div class="calc-inputs">
+                <div class="form">
+                    <div class="field">
+                        <label class="field-label" for="fdAmount" id="fdAmountLabel">Deposit amount</label>
+                        <input type="number" id="fdAmount" class="input" min="0" step="1000" value="100000">
+                    </div>
+                    <div class="form-row">
                         <div class="field">
-                            <label class="field-label" for="fdAmount" id="fdAmountLabel">Deposit amount</label>
-                            <input type="number" id="fdAmount" class="input" min="0" step="1000" value="100000">
+                            <label class="field-label" for="fdRate">Interest rate (% p.a.)</label>
+                            <input type="number" id="fdRate" class="input" min="0" step="0.1" value="7.0">
                         </div>
-                        <div class="field-row">
-                            <div class="field">
-                                <label class="field-label" for="fdRate">Interest rate (% p.a.)</label>
-                                <input type="number" id="fdRate" class="input" min="0" step="0.1" value="7.0">
-                            </div>
-                            <div class="field">
-                                <label class="field-label" for="fdCompounding">Compounding</label>
-                                <select id="fdCompounding" class="input gold-unit-select">
-                                    <option value="4" selected>Quarterly</option>
-                                    <option value="12">Monthly</option>
-                                    <option value="2">Half-yearly</option>
-                                    <option value="1">Yearly</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="field-row">
-                            <div class="field">
-                                <label class="field-label" for="fdYears">Years</label>
-                                <input type="number" id="fdYears" class="input" min="0" step="1" value="3">
-                            </div>
-                            <div class="field">
-                                <label class="field-label" for="fdMonths">Months</label>
-                                <input type="number" id="fdMonths" class="input" min="0" max="11" step="1" value="0">
-                            </div>
+                        <div class="field">
+                            <label class="field-label" for="fdCompounding">Compounding</label>
+                            <select id="fdCompounding" class="input gold-unit-select">
+                                <option value="4" selected>Quarterly</option>
+                                <option value="12">Monthly</option>
+                                <option value="2">Half-yearly</option>
+                                <option value="1">Yearly</option>
+                            </select>
                         </div>
                     </div>
-
-                    <div class="result-box">
-                        <span class="result-label">Maturity value</span>
-                        <div class="result-value" id="fdMaturity">0.000</div>
-                        <div class="result-breakdown">
-                            <div><span class="result-label">Total deposited</span><span id="fdPrincipal">0.000</span></div>
-                            <div><span class="result-label">Interest earned</span><span id="fdInterest">0.000</span></div>
+                    <div class="form-row">
+                        <div class="field">
+                            <label class="field-label" for="fdYears">Years</label>
+                            <input type="number" id="fdYears" class="input" min="0" step="1" value="3">
                         </div>
+                        <div class="field">
+                            <label class="field-label" for="fdMonths">Months</label>
+                            <input type="number" id="fdMonths" class="input" min="0" max="11" step="1" value="0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-box">
+                    <span class="result-label">Maturity value</span>
+                    <div class="result-value" id="fdMaturity">0.000</div>
+                    <div class="result-breakdown">
+                        <div><span class="result-label">Total deposited</span><span id="fdPrincipal">0.000</span></div>
+                        <div><span class="result-label">Interest earned</span><span id="fdInterest">0.000</span></div>
                     </div>
                 </div>
             </div>
