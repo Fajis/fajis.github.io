@@ -441,6 +441,25 @@
         updateExchangeRate();
     }
 
+    async function fetchUsdRate(target) {
+        if (target === 'USD') return 1;
+        try {
+            const res = await fetch(RATES_URL('usd'));
+            if (res.ok) {
+                const rates = await res.json();
+                const rate = parseFloat(rates[target.toLowerCase()]?.rate);
+                if (!isNaN(rate)) return rate;
+            }
+        } catch (e) { /* fall through to backup FX API */ }
+
+        const fallbackRes = await fetch(FX_FALLBACK_URL);
+        if (!fallbackRes.ok) throw new Error(`FX HTTP ${fallbackRes.status}`);
+        const fallbackData = await fallbackRes.json();
+        const rate = parseFloat(fallbackData.rates?.[target]);
+        if (isNaN(rate)) throw new Error(`Missing rate for ${target}`);
+        return rate;
+    }
+
     // ---------- Gold price tracker ----------
 
     function initGold() {
@@ -809,25 +828,6 @@
             }, 5000);
         }
 
-        async function fetchUsdRate(target) {
-            if (target === 'USD') return 1;
-            try {
-                const res = await fetch(RATES_URL('usd'));
-                if (res.ok) {
-                    const rates = await res.json();
-                    const rate = parseFloat(rates[target.toLowerCase()]?.rate);
-                    if (!isNaN(rate)) return rate;
-                }
-            } catch (e) { /* fall through to backup FX API */ }
-
-            const fallbackRes = await fetch(FX_FALLBACK_URL);
-            if (!fallbackRes.ok) throw new Error(`FX HTTP ${fallbackRes.status}`);
-            const fallbackData = await fallbackRes.json();
-            const rate = parseFloat(fallbackData.rates?.[target]);
-            if (isNaN(rate)) throw new Error(`Missing rate for ${target}`);
-            return rate;
-        }
-
         async function updatePrices(code) {
             const target = goldMode === 'kerala' ? 'INR' : code.toUpperCase();
             if (goldMode !== 'kerala') storage.set(GOLD_STORAGE_KEY, target);
@@ -952,10 +952,242 @@
         }
     }
 
+    // ---------- Zakat calculator ----------
+
+    function initZakat() {
+        const tool = $('#zakatTool');
+        if (!tool) return;
+
+        const currencyInput = $('#zakatCurrencyName');
+        const goldGramsInput = $('#zakatGoldGrams');
+        const goldKaratSelect = $('#zakatGoldKarat');
+        const cashInput = $('#zakatCash');
+        const investInput = $('#zakatInvest');
+        const debtInput = $('#zakatDebt');
+        const statusLabel = $('#zakatStatusLabel');
+        const dueEl = $('#zakatDue');
+        const netWealthEl = $('#zakatNetWealth');
+        const goldValEl = $('#zakatGoldVal');
+        const nisabEl = $('#zakatNisabVal');
+        const noteEl = $('#zakatSourceNote');
+
+        let perGram24 = null;
+        let activeCurrency = 'INR';
+
+        function renderZakat() {
+            const fmt = v => `${formatCurrency(v)} ${activeCurrency}`;
+            const grams = Math.max(parseFloat(goldGramsInput.value) || 0, 0);
+            const karat = Number(goldKaratSelect.value) || 22;
+            const cash = Math.max(parseFloat(cashInput.value) || 0, 0);
+            const invest = Math.max(parseFloat(investInput.value) || 0, 0);
+            const debt = Math.max(parseFloat(debtInput.value) || 0, 0);
+
+            const goldVal = perGram24 !== null ? grams * perGram24 * (karat / 24) : 0;
+            const netWealth = Math.max(goldVal + cash + invest - debt, 0);
+            const nisab = perGram24 !== null ? 85 * perGram24 : null;
+            const eligible = nisab !== null && netWealth >= nisab;
+            const due = eligible ? netWealth * 0.025 : 0;
+
+            goldValEl.textContent = fmt(goldVal);
+            netWealthEl.textContent = fmt(netWealth);
+            nisabEl.textContent = nisab !== null ? fmt(nisab) : 'Unavailable';
+            dueEl.textContent = fmt(due);
+            if (nisab !== null) {
+                statusLabel.textContent = eligible
+                    ? 'Annual Zakat (2.5% · Above Nisab)'
+                    : 'Annual Zakat (2.5% · Below Nisab)';
+            }
+        }
+
+        async function loadZakatGold(code) {
+            const target = (code || 'INR').toUpperCase();
+            activeCurrency = target;
+            noteEl.textContent = `Fetching live 24K gold price in ${target}…`;
+            try {
+                if (target === 'INR') {
+                    const kerala = await fetch(KERALA_GOLD_URL)
+                        .then(r => (r.ok ? r.json() : null))
+                        .catch(() => null);
+                    if (kerala && kerala.rates && kerala.rates.k24) {
+                        perGram24 = Number(kerala.rates.k24.per_gram);
+                        noteEl.textContent = `Nisab based on 85 g 24K Kerala retail (${formatCurrency(perGram24)} INR/g · ${kerala.rate_date || 'today'}).`;
+                        renderZakat();
+                        return;
+                    }
+                }
+                const [spotData, fxRate] = await Promise.all([
+                    fetch(GOLD_SPOT_URL).then(r => {
+                        if (!r.ok) throw new Error(`Spot HTTP ${r.status}`);
+                        return r.json();
+                    }),
+                    fetchUsdRate(target)
+                ]);
+                perGram24 = (parseFloat(spotData.price) * fxRate) / TROY_OUNCE_GRAMS;
+                noteEl.textContent = `Nisab based on 85 g 24K spot (${formatCurrency(perGram24)} ${target}/g).`;
+            } catch (err) {
+                console.error('Zakat gold fetch error:', err);
+                perGram24 = null;
+                noteEl.textContent = 'Could not load live 24K gold rate for Nisab.';
+            }
+            renderZakat();
+        }
+
+        initCurrencyPicker($('#zakatCurrencySelect'), code => loadZakatGold(code));
+        [goldGramsInput, cashInput, investInput, debtInput].forEach(el => {
+            el.addEventListener('input', renderZakat);
+        });
+        goldKaratSelect.addEventListener('change', renderZakat);
+        tool.addEventListener('tool:open', () => loadZakatGold(currencyInput.value));
+    }
+
+    // ---------- Remittance converter ----------
+
+    function initRemit() {
+        const tool = $('#remitTool');
+        if (!tool) return;
+
+        const fromInput = $('#remitFromName');
+        const toInput = $('#remitToName');
+        const amountInput = $('#remitAmount');
+        const spreadInput = $('#remitSpread');
+        const feeInput = $('#remitFee');
+        const netEl = $('#remitNetReceived');
+        const midEl = $('#remitMidRate');
+        const effEl = $('#remitEffRate');
+        const costEl = $('#remitCost');
+        const statusEl = $('#remitStatus');
+
+        let midRate = null;
+        let fromCode = 'BHD';
+        let toCode = 'INR';
+
+        function renderRemit() {
+            const amount = Math.max(parseFloat(amountInput.value) || 0, 0);
+            const spread = Math.min(Math.max(parseFloat(spreadInput.value) || 0, 0), 50);
+            const fee = Math.max(parseFloat(feeInput.value) || 0, 0);
+
+            if (midRate === null) {
+                netEl.textContent = `0.000 ${toCode}`;
+                midEl.textContent = '—';
+                effEl.textContent = '—';
+                costEl.textContent = `0.000 ${toCode}`;
+                return;
+            }
+
+            const effRate = midRate * (1 - spread / 100);
+            const netSend = Math.max(amount - fee, 0);
+            const netReceived = netSend * effRate;
+            const totalCost = Math.max(amount * midRate - netReceived, 0);
+
+            netEl.textContent = `${formatCurrency(netReceived)} ${toCode}`;
+            midEl.textContent = `1 ${fromCode} = ${midRate.toFixed(4)} ${toCode}`;
+            effEl.textContent = `1 ${fromCode} = ${effRate.toFixed(4)} ${toCode}`;
+            costEl.textContent = `${formatCurrency(totalCost)} ${toCode}`;
+        }
+
+        async function loadRemitRate() {
+            fromCode = (fromInput.value || 'BHD').toUpperCase();
+            toCode = (toInput.value || 'INR').toUpperCase();
+            statusEl.textContent = `Fetching ${fromCode} → ${toCode} rate…`;
+            try {
+                const [rFrom, rTo] = await Promise.all([fetchUsdRate(fromCode), fetchUsdRate(toCode)]);
+                midRate = rTo / rFrom;
+                const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                statusEl.textContent = `Live mid-market FX · Updated ${time}`;
+            } catch (err) {
+                console.error('Remit FX error:', err);
+                midRate = null;
+                statusEl.textContent = 'Could not load live exchange rate.';
+            }
+            renderRemit();
+        }
+
+        initCurrencyPicker($('#remitFromSelect'), () => loadRemitRate());
+        initCurrencyPicker($('#remitToSelect'), () => loadRemitRate());
+        [amountInput, spreadInput, feeInput].forEach(el => {
+            el.addEventListener('input', renderRemit);
+        });
+        tool.addEventListener('tool:open', loadRemitRate);
+    }
+
+    // ---------- FD / RD calculator ----------
+
+    function initFd() {
+        const tool = $('#fdTool');
+        if (!tool) return;
+
+        const tabFd = $('#fdTabFixed');
+        const tabRd = $('#fdTabRecurring');
+        const amountLabel = $('#fdAmountLabel');
+        const amountInput = $('#fdAmount');
+        const rateInput = $('#fdRate');
+        const compSelect = $('#fdCompounding');
+        const yearsInput = $('#fdYears');
+        const monthsInput = $('#fdMonths');
+        const maturityEl = $('#fdMaturity');
+        const principalEl = $('#fdPrincipal');
+        const interestEl = $('#fdInterest');
+
+        let mode = 'fd';
+
+        function renderFd() {
+            const amount = Math.max(parseFloat(amountInput.value) || 0, 0);
+            const annualRate = Math.max(parseFloat(rateInput.value) || 0, 0) / 100;
+            const n = Math.max(parseInt(compSelect.value, 10) || 4, 1);
+            const years = Math.max(parseInt(yearsInput.value, 10) || 0, 0);
+            const months = Math.max(parseInt(monthsInput.value, 10) || 0, 0);
+            const totalMonths = years * 12 + months;
+
+            let principal = 0;
+            let maturity = 0;
+
+            if (mode === 'fd') {
+                principal = amount;
+                const t = totalMonths / 12;
+                maturity = amount * Math.pow(1 + annualRate / n, n * t);
+            } else {
+                principal = amount * totalMonths;
+                for (let m = 1; m <= totalMonths; m++) {
+                    const remainingYears = (totalMonths - m + 1) / 12;
+                    maturity += amount * Math.pow(1 + annualRate / n, n * remainingYears);
+                }
+            }
+
+            const interest = Math.max(maturity - principal, 0);
+            maturityEl.textContent = formatCurrency(maturity);
+            principalEl.textContent = formatCurrency(principal);
+            interestEl.textContent = formatCurrency(interest);
+        }
+
+        [tabFd, tabRd].forEach(btn => {
+            btn.addEventListener('click', () => {
+                mode = btn.dataset.fdMode === 'rd' ? 'rd' : 'fd';
+                const isRd = mode === 'rd';
+                tabFd.classList.toggle('is-active', !isRd);
+                tabFd.setAttribute('aria-selected', String(!isRd));
+                tabRd.classList.toggle('is-active', isRd);
+                tabRd.setAttribute('aria-selected', String(isRd));
+                amountLabel.textContent = isRd ? 'Monthly deposit' : 'Deposit amount';
+                if (isRd && amountInput.value === '100000') amountInput.value = '5000';
+                if (!isRd && amountInput.value === '5000') amountInput.value = '100000';
+                renderFd();
+            });
+        });
+
+        [amountInput, rateInput, yearsInput, monthsInput].forEach(el => {
+            el.addEventListener('input', renderFd);
+        });
+        compSelect.addEventListener('change', renderFd);
+        renderFd();
+    }
+
     // ---------- Start ----------
 
     initCalculators();
     initBudget();
     initGold();
+    initZakat();
+    initRemit();
+    initFd();
     initToolNavigation();
 })();

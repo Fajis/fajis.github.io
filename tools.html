@@ -30,6 +30,12 @@ sitemap: false # personal tools, not listed for search engines
             {% include tool-budget.html tool=tool %}
             {%- elsif tool.custom == 'gold' %}
             {% include tool-gold.html tool=tool %}
+            {%- elsif tool.custom == 'zakat' %}
+            {% include tool-zakat.html tool=tool %}
+            {%- elsif tool.custom == 'remit' %}
+            {% include tool-remit.html tool=tool %}
+            {%- elsif tool.custom == 'fd' %}
+            {% include tool-fd.html tool=tool %}
             {%- else %}
             {% include tool-calculator.html tool=tool %}
             {%- endif %}

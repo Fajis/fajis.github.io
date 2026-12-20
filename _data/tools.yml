@@ -92,3 +92,21 @@
   breakdown:
     - { id: goldPrice22k, label: 22K per gram }
     - { id: goldPerOunce, label: Spot per troy oz }
+
+- id: zakatTool
+  code: ZKT
+  name: Zakat Calculator
+  summary: Live 85g gold Nisab check and annual 2.5% Zakat calculation
+  custom: zakat
+
+- id: remitTool
+  code: RMT
+  name: Remittance Converter
+  summary: Live BHD, AED, SAR to INR converter with bank spread and transfer fee
+  custom: remit
+
+- id: fdTool
+  code: FDR
+  name: FD / RD Calculator
+  summary: Fixed and Recurring Deposit maturity with monthly or quarterly compounding
+  custom: fd
