@@ -462,7 +462,7 @@
         const jewelMakingInput = $('#goldJewelMaking');
         const jewelTaxInput = $('#goldJewelTax');
         const jewelExtraInput = $('#goldJewelExtra');
-        let goldMode = storage.get(GOLD_MODE_STORAGE_KEY) === 'kerala' ? 'kerala' : 'global';
+        let goldMode = storage.get(GOLD_MODE_STORAGE_KEY) === 'global' ? 'global' : 'kerala';
         let lastChartKey = '';
         let lastSpotUsd = null;
         let lastFxRate = null;
@@ -865,10 +865,14 @@
         const savedUnit = storage.get(GOLD_UNIT_STORAGE_KEY);
         if (savedUnit && GOLD_UNITS[savedUnit]) {
             unitSelect.value = savedUnit;
+        } else {
+            unitSelect.value = 'pavan';
         }
         const savedKarat = storage.get(GOLD_KARAT_STORAGE_KEY);
         if (karatSelect && savedKarat && ['24', '22', '21', '18'].includes(savedKarat)) {
             karatSelect.value = savedKarat;
+        } else if (karatSelect) {
+            karatSelect.value = '22';
         }
         setGoldMode(goldMode);
         renderPrices();

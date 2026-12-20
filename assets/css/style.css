@@ -1664,6 +1664,10 @@ textarea.input {
     color: var(--fg);
 }
 
+.gold-tab:focus:not(:focus-visible) {
+    outline: none;
+}
+
 .gold-tab.is-active {
     border-color: var(--line-strong);
     background: var(--bg);

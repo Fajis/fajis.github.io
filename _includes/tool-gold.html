@@ -4,8 +4,8 @@
             <div id="{{ tool.id }}" class="tool-view">
                 {% include tool-view-head.html tool=tool %}
                 <div class="gold-tabs" role="tablist" aria-label="Gold price source">
-                    <button type="button" class="gold-tab is-active" id="goldTabGlobal" role="tab" aria-selected="true" data-gold-mode="global">Global Spot</button>
-                    <button type="button" class="gold-tab" id="goldTabKerala" role="tab" aria-selected="false" data-gold-mode="kerala">Kerala Retail (INR)</button>
+                    <button type="button" class="gold-tab is-active" id="goldTabKerala" role="tab" aria-selected="true" data-gold-mode="kerala">Kerala Retail (INR)</button>
+                    <button type="button" class="gold-tab" id="goldTabGlobal" role="tab" aria-selected="false" data-gold-mode="global">Global Spot</button>
                 </div>
                 <div class="gold-controls">
                     {% include currency-select.html container="goldCurrencySelect" id="goldCurrencyName" label="Country or currency" value="USD" %}
@@ -13,7 +13,7 @@
                         <label class="field-label" for="goldUnitSelect">Unit</label>
                         <select id="goldUnitSelect" class="input gold-unit-select">
                             <option value="gram">Gram (1 g)</option>
-                            <option value="pavan">Pavan (8 g)</option>
+                            <option value="pavan" selected>Pavan (8 g)</option>
                             <option value="tola">Tola (11.6638 g)</option>
                             <option value="oz">Troy Ounce (31.1035 g)</option>
                             <option value="kg">Kilogram (1,000 g)</option>
@@ -23,7 +23,7 @@
                         <label class="field-label" for="goldKaratSelect">Karat</label>
                         <select id="goldKaratSelect" class="input gold-unit-select">
                             <option value="24">24K</option>
-                            <option value="22">22K</option>
+                            <option value="22" selected>22K</option>
                             <option value="21">21K</option>
                             <option value="18">18K</option>
                         </select>
