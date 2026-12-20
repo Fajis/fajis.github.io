@@ -515,6 +515,7 @@
                 $('#goldPrice22k').textContent = fmt(price22);
                 $('#goldPrice21k').textContent = fmt(price21);
                 $('#goldPrice18k').textContent = fmt(price18);
+                renderKeralaChart();
                 return;
             }
 
@@ -545,7 +546,161 @@
             return `FX_IDC:XAU${code}`;
         }
 
+        function renderChartFallback(symbol) {
+            const box = document.createElement('div');
+            box.className = 'gold-chart-fallback';
+            const msg = document.createElement('p');
+            msg.textContent = 'Chart widget was blocked by browser privacy settings or failed to load.';
+            const link = document.createElement('a');
+            link.className = 'btn btn--outline';
+            link.href = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(symbol)}`;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.textContent = `Open ${symbol} on TradingView ↗`;
+            box.append(msg, link);
+            chartWrap.replaceChildren(box);
+        }
+
+        function renderKeralaChart() {
+            const unitKey = GOLD_UNITS[unitSelect.value] ? unitSelect.value : 'gram';
+            const unit = GOLD_UNITS[unitKey];
+            const history = (lastKeralaData && Array.isArray(lastKeralaData.history)) ? lastKeralaData.history : [];
+            const chartKey = `kerala:${unitKey}:${history.length}:${lastKeralaData?.rate_date || ''}`;
+            if (lastChartKey === chartKey && chartWrap.childElementCount > 0) return;
+            lastChartKey = chartKey;
+
+            const wrap = document.createElement('div');
+            wrap.className = 'kerala-chart';
+
+            const head = document.createElement('div');
+            head.className = 'kerala-chart-head';
+            const title = document.createElement('span');
+            title.textContent = `Kerala 22K Retail History (per ${unit.label})`;
+            const meta = document.createElement('span');
+            meta.className = 'kerala-chart-meta';
+
+            if (!history.length) {
+                meta.textContent = 'No history yet';
+                head.append(title, meta);
+                wrap.appendChild(head);
+                chartWrap.replaceChildren(wrap);
+                return;
+            }
+
+            const points = history.map(item => {
+                const val = unitKey === 'pavan' && typeof item.k22_pavan === 'number'
+                    ? item.k22_pavan
+                    : (Number(item.k22_gram) || 0) * unit.grams;
+                return { date: item.date, val };
+            });
+
+            const vals = points.map(p => p.val);
+            const minVal = Math.min(...vals);
+            const maxVal = Math.max(...vals);
+            const latest = points[points.length - 1];
+            meta.textContent = `${points.length}d · Latest ₹${formatCurrency(latest.val)}`;
+            head.append(title, meta);
+            wrap.appendChild(head);
+
+            const W = 720;
+            const H = 340;
+            const pad = { top: 24, right: 20, bottom: 36, left: 74 };
+            const innerW = W - pad.left - pad.right;
+            const innerH = H - pad.top - pad.bottom;
+            const span = maxVal - minVal || Math.max(maxVal * 0.02, 1);
+            const yMin = minVal - span * 0.15;
+            const yMax = maxVal + span * 0.15;
+
+            const toX = idx => points.length === 1
+                ? pad.left + innerW / 2
+                : pad.left + (idx / (points.length - 1)) * innerW;
+            const toY = v => pad.top + (1 - (v - yMin) / (yMax - yMin)) * innerH;
+
+            const ns = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(ns, 'svg');
+            svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+            svg.setAttribute('class', 'kerala-chart-svg');
+            svg.setAttribute('role', 'img');
+            svg.setAttribute('aria-label', 'Kerala 22K gold price history chart');
+
+            for (let i = 0; i <= 4; i++) {
+                const ratio = i / 4;
+                const y = pad.top + ratio * innerH;
+                const v = yMax - ratio * (yMax - yMin);
+
+                const line = document.createElementNS(ns, 'line');
+                line.setAttribute('x1', pad.left);
+                line.setAttribute('x2', W - pad.right);
+                line.setAttribute('y1', y);
+                line.setAttribute('y2', y);
+                line.setAttribute('class', 'kerala-grid-line');
+                svg.appendChild(line);
+
+                const label = document.createElementNS(ns, 'text');
+                label.setAttribute('x', pad.left - 8);
+                label.setAttribute('y', y + 4);
+                label.setAttribute('text-anchor', 'end');
+                label.setAttribute('class', 'kerala-axis-label');
+                label.textContent = Math.round(v).toLocaleString('en-IN');
+                svg.appendChild(label);
+            }
+
+            if (points.length > 1) {
+                const coords = points.map((p, i) => `${toX(i).toFixed(1)},${toY(p.val).toFixed(1)}`);
+                const area = document.createElementNS(ns, 'polygon');
+                area.setAttribute(
+                    'points',
+                    `${toX(0).toFixed(1)},${pad.top + innerH} ${coords.join(' ')} ${toX(points.length - 1).toFixed(1)},${pad.top + innerH}`
+                );
+                area.setAttribute('class', 'kerala-area');
+                svg.appendChild(area);
+
+                const path = document.createElementNS(ns, 'polyline');
+                path.setAttribute('points', coords.join(' '));
+                path.setAttribute('class', 'kerala-line');
+                svg.appendChild(path);
+            }
+
+            const labelStep = Math.max(1, Math.ceil(points.length / 6));
+            points.forEach((p, i) => {
+                const cx = toX(i);
+                const cy = toY(p.val);
+                const dot = document.createElementNS(ns, 'circle');
+                dot.setAttribute('cx', cx.toFixed(1));
+                dot.setAttribute('cy', cy.toFixed(1));
+                dot.setAttribute('r', points.length === 1 ? '6' : '3.5');
+                dot.setAttribute('class', 'kerala-dot');
+                const titleEl = document.createElementNS(ns, 'title');
+                titleEl.textContent = `${p.date}: ₹${formatCurrency(p.val)}`;
+                dot.appendChild(titleEl);
+                svg.appendChild(dot);
+
+                if (i % labelStep === 0 || i === points.length - 1) {
+                    const xLabel = document.createElementNS(ns, 'text');
+                    xLabel.setAttribute('x', cx.toFixed(1));
+                    xLabel.setAttribute('y', H - 10);
+                    xLabel.setAttribute('text-anchor', 'middle');
+                    xLabel.setAttribute('class', 'kerala-axis-label');
+                    xLabel.textContent = p.date.slice(5);
+                    svg.appendChild(xLabel);
+                }
+            });
+
+            wrap.appendChild(svg);
+            if (points.length === 1) {
+                const note = document.createElement('p');
+                note.className = 'kerala-chart-note';
+                note.textContent = 'Day 1 recorded — daily snapshots append automatically via GitHub Actions.';
+                wrap.appendChild(note);
+            }
+            chartWrap.replaceChildren(wrap);
+        }
+
         function renderChart(code) {
+            if (goldMode === 'kerala') {
+                renderKeralaChart();
+                return;
+            }
             const theme = activeTheme();
             const symbol = chartSymbolFor(code);
             const chartKey = `${symbol}:${theme}`;
@@ -572,8 +727,15 @@
                 calendar: false,
                 support_host: 'https://www.tradingview.com'
             });
+            script.onerror = () => renderChartFallback(symbol);
             container.append(widget, script);
             chartWrap.replaceChildren(container);
+
+            setTimeout(() => {
+                if (lastChartKey === chartKey && !chartWrap.querySelector('iframe')) {
+                    renderChartFallback(symbol);
+                }
+            }, 5000);
         }
 
         async function fetchUsdRate(target) {
@@ -621,6 +783,7 @@
                 lastCurrency = target;
                 lastKeralaData = goldMode === 'kerala' && keralaData && keralaData.rates ? keralaData : null;
                 renderPrices();
+                renderChart(target);
 
                 const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                 const chartNote = target !== 'USD' && !TV_XAU_CURRENCIES.has(target)

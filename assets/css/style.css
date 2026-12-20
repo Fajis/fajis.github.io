@@ -1730,6 +1730,85 @@ textarea.input {
     height: 100%;
 }
 
+.gold-chart-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    height: 100%;
+    padding: 24px;
+    text-align: center;
+    color: var(--subtle);
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.kerala-chart {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 20px;
+}
+
+.kerala-chart-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+.kerala-chart-meta {
+    color: var(--accent);
+}
+
+.kerala-chart-svg {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+}
+
+.kerala-grid-line {
+    stroke: var(--line);
+    stroke-width: 1;
+}
+
+.kerala-axis-label {
+    fill: var(--subtle);
+    font-family: var(--font-mono);
+    font-size: 11px;
+}
+
+.kerala-area {
+    fill: var(--accent);
+    fill-opacity: 0.12;
+}
+
+.kerala-line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.kerala-dot {
+    fill: var(--accent);
+    stroke: var(--bg-raised);
+    stroke-width: 2;
+}
+
+.kerala-chart-note {
+    margin-top: 8px;
+    color: var(--subtle);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-align: center;
+}
+
 .gold-ext-download {
     display: flex;
     align-items: center;

@@ -15,7 +15,6 @@ OUT_PATH = os.path.join(ROOT, "assets", "data", "kerala-gold.json")
 PONN_URL = "https://ponn.in/kerala_gold_rate_today.json"
 KERALAGOLD_URL = "https://www.keralagold.com/"
 IST = timezone(timedelta(hours=5, minutes=30))
-MAX_HISTORY_DAYS = 90
 
 
 def fetch_text(url: str, timeout: int = 15) -> str:
@@ -101,7 +100,6 @@ def main() -> int:
         "k18_gram": latest["rates"]["k18"]["per_gram"],
     })
     history.sort(key=lambda x: x["date"])
-    history = history[-MAX_HISTORY_DAYS:]
 
     payload = {
         "schema_version": 1,
