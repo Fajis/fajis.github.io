@@ -913,6 +913,20 @@
   }
 
   /* FX & Gold */
+  const CURRENCIES = [
+    'USD', 'EUR', 'GBP', 'BHD', 'SAR', 'AED', 'KWD', 'OMR', 'QAR',
+    'INR', 'PKR', 'BDT', 'LKR', 'EGP', 'JOD', 'TRY', 'JPY', 'CNY',
+    'CHF', 'CAD', 'AUD', 'SGD', 'MYR', 'THB', 'IDR', 'PHP', 'KRW'
+  ];
+
+  function populateCurrencySelects() {
+    ['fx-from', 'fx-to', 'gold-currency'].forEach(id => {
+      const sel = $(id);
+      if (!sel) return;
+      sel.replaceChildren(...CURRENCIES.map(code => new Option(code, code)));
+    });
+  }
+
   function renderFxAndGold() {
     $('fx-from').value = state.fxFrom;
     $('fx-to').value = state.fxTo;
@@ -935,7 +949,10 @@
     $('gold-karat').value = state.goldKarat || '24';
     $('gold-currency').value = state.goldCurrency || 'USD';
 
-    const curRate = (state.fxCache && state.fxCache.rates && state.fxCache.rates[state.goldCurrency]) || 1;
+    const goldCurr = state.goldCurrency || 'USD';
+    const fxRates = state.fxCache && state.fxCache.rates;
+    const hasFx = goldCurr === 'USD' || (fxRates && typeof fxRates[goldCurr] === 'number');
+    const curRate = goldCurr === 'USD' ? 1 : (hasFx ? fxRates[goldCurr] : 0);
     const unitGramsMap = { g: 1, '8g': 8, tola: 11.6638038, '10g': 10, oz: 31.1034768, kg: 1000 };
     const unitLabelMap = { g: 'g', '8g': 'pavan', tola: 'tola', '10g': '10g', oz: 'oz', kg: 'kg' };
     const unitKey = state.goldUnit || 'g';
@@ -943,9 +960,10 @@
     const unitLabel = unitLabelMap[unitKey] || unitKey;
     const karatRatio = (Number(state.goldKarat) || 24) / 24;
 
-    if (state.goldCache && state.goldCache.price) {
+    if (state.goldCache && state.goldCache.price && hasFx) {
       const gPrice = (Number(state.goldCache.price) / 31.1034768) * unitGrams * karatRatio * curRate;
-      $('gold-box').textContent = `${state.goldKarat}K Gold: ${gPrice.toFixed(2)} ${state.goldCurrency}/${unitLabel}`;
+      const digits = gPrice >= 10000 ? 0 : (gPrice >= 100 ? 2 : 3);
+      $('gold-box').textContent = `${state.goldKarat}K Gold: ${gPrice.toFixed(digits)} ${goldCurr}/${unitLabel}`;
       $('gold-summary').textContent = `${state.goldKarat}K Gold`;
     } else {
       $('gold-box').textContent = 'Gold: Unavailable';
@@ -968,7 +986,7 @@
       } catch { /* offline fallback */ }
     }
 
-    if (force || !state.goldCache || now - state.goldCache.ts >= 3600000) {
+    if (force || !state.goldCache || now - state.goldCache.ts >= 60000) {
       try {
         const res = await fetch('https://api.gold-api.com/price/XAU');
         if (res.ok) {
@@ -984,6 +1002,19 @@
   }
 
   /* Crypto */
+  const CRYPTO_COINS = [
+    { id: 'bitcoin', sym: 'BTC' },
+    { id: 'ethereum', sym: 'ETH' },
+    { id: 'binancecoin', sym: 'BNB' },
+    { id: 'solana', sym: 'SOL' },
+    { id: 'ripple', sym: 'XRP' },
+    { id: 'the-open-network', sym: 'TON' },
+    { id: 'cardano', sym: 'ADA' },
+    { id: 'dogecoin', sym: 'DOGE' },
+    { id: 'avalanche-2', sym: 'AVAX' },
+    { id: 'litecoin', sym: 'LTC' }
+  ];
+
   function renderCrypto() {
     const list = $('crypto-list');
     list.innerHTML = '';
@@ -997,8 +1028,8 @@
       $('crypto-summary').textContent = 'Crypto';
       return;
     }
-    const syms = { bitcoin: 'BTC', ethereum: 'ETH', solana: 'SOL', ripple: 'XRP' };
-    const sym = syms[active] || 'BTC';
+    const coinObj = CRYPTO_COINS.find(c => c.id === active) || CRYPTO_COINS[0];
+    const sym = coinObj.sym;
     const info = data[active];
     if (!info) {
       $('crypto-summary').textContent = sym;
@@ -1018,12 +1049,15 @@
 
   async function fetchCrypto(force) {
     const now = Date.now();
-    if (!force && state.cryptoCache && now - state.cryptoCache.ts < 300000) {
+    const active = state.cryptoCoin || 'bitcoin';
+    const hasActive = state.cryptoCache && state.cryptoCache.data && state.cryptoCache.data[active];
+    if (!force && hasActive && state.cryptoCache && now - state.cryptoCache.ts < 300000) {
       renderCrypto();
       return;
     }
     try {
-      const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,ripple&vs_currencies=usd&include_24hr_change=true');
+      const ids = CRYPTO_COINS.map(c => c.id).join(',');
+      const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`);
       if (res.ok) {
         const json = await res.json();
         state.cryptoCache = { ts: now, data: json };
@@ -1557,7 +1591,12 @@
         if (el.checked) {
           state.cryptoCoin = el.dataset.coin;
           saveState();
-          renderCrypto();
+          const hasCached = state.cryptoCache && state.cryptoCache.data && state.cryptoCache.data[state.cryptoCoin];
+          if (hasCached) {
+            renderCrypto();
+          } else {
+            fetchCrypto(true);
+          }
         }
       });
     });
@@ -1785,6 +1824,7 @@
 
   async function init() {
     populateCountrySelects();
+    populateCurrencySelects();
     state = await loadState();
     $('greeting-name').textContent = state.name || 'Friend';
     $('search-engine').value = state.searchEngine || DEFAULTS.searchEngine;
@@ -1817,10 +1857,29 @@
     fetchCrypto(false);
     fetchQuote(false);
 
-    setInterval(() => {
+    let clockTimer = null;
+    function scheduleClockTick() {
+      clearTimeout(clockTimer);
+      const now = new Date();
+      const msToNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds() + 20;
+      clockTimer = setTimeout(() => {
+        renderClockAndGreeting();
+        renderPrayerUI();
+        scheduleClockTick();
+      }, msToNextMinute);
+    }
+
+    function syncClockNow() {
+      if (document.hidden) return;
       renderClockAndGreeting();
       renderPrayerUI();
-    }, 15000);
+      fetchFxAndGold(false);
+      scheduleClockTick();
+    }
+
+    document.addEventListener('visibilitychange', syncClockNow);
+    window.addEventListener('focus', syncClockNow);
+    scheduleClockTick();
   }
 
   init();
