@@ -1,0 +1,31 @@
+name: Update Kerala Gold Rates
+
+on:
+  schedule:
+    - cron: '0 4,10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-gold:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update Kerala gold JSON
+        run: python3 .github/scripts/update_kerala_gold.py
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet assets/data/kerala-gold.json; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/kerala-gold.json
+          git commit -m "chore: update Kerala gold rates"
+          git push

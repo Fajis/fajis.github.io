@@ -234,7 +234,9 @@
     goldUnit: 'g',
     goldKarat: '24',
     goldCurrency: 'USD',
+    goldMode: 'global',
     goldCache: null,
+    keralaGoldCache: null,
     cryptoCoin: 'bitcoin',
     cryptoCache: null,
     showWeather: true,
@@ -945,11 +947,22 @@
       $('fx-summary').textContent = 'FX';
     }
 
+    const isKerala = state.goldMode === 'kerala';
+    const gGlobalBtn = $('gold-mode-global');
+    const gKeralaBtn = $('gold-mode-kerala');
+    if (gGlobalBtn && gKeralaBtn) {
+      gGlobalBtn.classList.toggle('is-active', !isKerala);
+      gGlobalBtn.setAttribute('aria-selected', String(!isKerala));
+      gKeralaBtn.classList.toggle('is-active', isKerala);
+      gKeralaBtn.setAttribute('aria-selected', String(isKerala));
+    }
+
     $('gold-unit').value = state.goldUnit || 'g';
     $('gold-karat').value = state.goldKarat || '24';
-    $('gold-currency').value = state.goldCurrency || 'USD';
+    $('gold-currency').value = isKerala ? 'INR' : (state.goldCurrency || 'USD');
+    $('gold-currency').disabled = isKerala;
 
-    const goldCurr = state.goldCurrency || 'USD';
+    const goldCurr = isKerala ? 'INR' : (state.goldCurrency || 'USD');
     const fxRates = state.fxCache && state.fxCache.rates;
     const hasFx = goldCurr === 'USD' || (fxRates && typeof fxRates[goldCurr] === 'number');
     const curRate = goldCurr === 'USD' ? 1 : (hasFx ? fxRates[goldCurr] : 0);
@@ -958,13 +971,33 @@
     const unitKey = state.goldUnit || 'g';
     const unitGrams = unitGramsMap[unitKey] || 1;
     const unitLabel = unitLabelMap[unitKey] || unitKey;
-    const karatRatio = (Number(state.goldKarat) || 24) / 24;
+    const karatKey = state.goldKarat || '24';
+    const karatRatio = (Number(karatKey) || 24) / 24;
+    const kRates = isKerala && state.keralaGoldCache && state.keralaGoldCache.rates;
+
+    if (kRates) {
+      let gPrice = null;
+      const direct = kRates[`k${karatKey}`];
+      if (direct && typeof direct.per_gram === 'number') {
+        gPrice = unitKey === '8g' && typeof direct.per_pavan === 'number'
+          ? direct.per_pavan
+          : direct.per_gram * unitGrams;
+      } else if (kRates.k24 && typeof kRates.k24.per_gram === 'number') {
+        gPrice = kRates.k24.per_gram * karatRatio * unitGrams;
+      }
+      if (gPrice !== null) {
+        const digits = gPrice >= 10000 ? 0 : (gPrice >= 100 ? 2 : 3);
+        $('gold-box').textContent = `${karatKey}K Gold: ${gPrice.toFixed(digits)} INR/${unitLabel}`;
+        $('gold-summary').textContent = `${karatKey}K Gold (Kerala)`;
+        return;
+      }
+    }
 
     if (state.goldCache && state.goldCache.price && hasFx) {
       const gPrice = (Number(state.goldCache.price) / 31.1034768) * unitGrams * karatRatio * curRate;
       const digits = gPrice >= 10000 ? 0 : (gPrice >= 100 ? 2 : 3);
-      $('gold-box').textContent = `${state.goldKarat}K Gold: ${gPrice.toFixed(digits)} ${goldCurr}/${unitLabel}`;
-      $('gold-summary').textContent = `${state.goldKarat}K Gold`;
+      $('gold-box').textContent = `${karatKey}K Gold: ${gPrice.toFixed(digits)} ${goldCurr}/${unitLabel}`;
+      $('gold-summary').textContent = `${karatKey}K Gold`;
     } else {
       $('gold-box').textContent = 'Gold: Unavailable';
       $('gold-summary').textContent = 'Gold';
@@ -997,6 +1030,26 @@
           }
         }
       } catch { /* offline fallback */ }
+    }
+
+    if (state.goldMode === 'kerala' && (force || !state.keralaGoldCache || now - state.keralaGoldCache.ts >= 300000)) {
+      const keralaSources = [
+        'https://fajis.is-a.dev/assets/data/kerala-gold.json',
+        'https://ponn.in/kerala_gold_rate_today.json'
+      ];
+      for (const url of keralaSources) {
+        try {
+          const res = await fetch(url);
+          if (res.ok) {
+            const json = await res.json();
+            if (json && json.rates) {
+              state.keralaGoldCache = { ts: now, rates: json.rates };
+              saveState();
+              break;
+            }
+          }
+        } catch { /* try next source */ }
+      }
     }
     renderFxAndGold();
   }
@@ -1585,6 +1638,17 @@
       state.goldCurrency = $('gold-currency').value;
       saveState();
       renderFxAndGold();
+    });
+    document.querySelectorAll('[data-gold-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.goldMode = btn.dataset.goldMode === 'kerala' ? 'kerala' : 'global';
+        saveState();
+        if (state.goldMode === 'kerala') {
+          fetchFxAndGold(false);
+        } else {
+          renderFxAndGold();
+        }
+      });
     });
     document.querySelectorAll('[data-coin]').forEach(el => {
       el.addEventListener('change', () => {

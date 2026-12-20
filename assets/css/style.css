@@ -1640,6 +1640,36 @@ textarea.input {
 }
 
 /* Gold price tracker */
+.gold-tabs {
+    display: inline-flex;
+    gap: 6px;
+    padding: 4px;
+    margin-bottom: 24px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-raised);
+}
+
+.gold-tab {
+    padding: 8px 16px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--subtle);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.gold-tab:hover {
+    color: var(--fg);
+}
+
+.gold-tab.is-active {
+    border-color: var(--line-strong);
+    background: var(--bg);
+    color: var(--accent);
+}
+
 .gold-controls {
     display: grid;
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;

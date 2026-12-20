@@ -33,7 +33,10 @@
     const BUDGET_STORAGE_KEY = 'pishukkan_budget';
     const GOLD_STORAGE_KEY = 'pishukkan_gold_currency';
     const GOLD_UNIT_STORAGE_KEY = 'pishukkan_gold_unit';
+    const GOLD_MODE_STORAGE_KEY = 'pishukkan_gold_mode';
     const GOLD_SPOT_URL = 'https://api.gold-api.com/price/XAU';
+    const KERALA_GOLD_URL = '/assets/data/kerala-gold.json';
+    const KERALA_GOLD_FALLBACK_URL = 'https://ponn.in/kerala_gold_rate_today.json';
     const FX_FALLBACK_URL = 'https://open.er-api.com/v6/latest/USD';
     const TV_XAU_CURRENCIES = new Set([
         'USD', 'EUR', 'GBP', 'JPY', 'AUD', 'CAD', 'CHF', 'CNY',
@@ -449,10 +452,36 @@
         const chartWrap = $('#goldChartWrap');
         const primaryLabel = $('#goldPrimaryLabel');
         const unitTags = $$('.gold-unit-tag', tool);
+        const tabGlobal = $('#goldTabGlobal');
+        const tabKerala = $('#goldTabKerala');
+        let goldMode = storage.get(GOLD_MODE_STORAGE_KEY) === 'kerala' ? 'kerala' : 'global';
         let lastChartKey = '';
         let lastSpotUsd = null;
         let lastFxRate = null;
         let lastCurrency = 'USD';
+        let lastKeralaData = null;
+
+        function setGoldMode(mode) {
+            goldMode = mode === 'kerala' ? 'kerala' : 'global';
+            storage.set(GOLD_MODE_STORAGE_KEY, goldMode);
+            if (tabGlobal && tabKerala) {
+                const isKerala = goldMode === 'kerala';
+                tabGlobal.classList.toggle('is-active', !isKerala);
+                tabGlobal.setAttribute('aria-selected', String(!isKerala));
+                tabKerala.classList.toggle('is-active', isKerala);
+                tabKerala.setAttribute('aria-selected', String(isKerala));
+            }
+            if (goldMode === 'kerala') {
+                currencyInput.value = 'INR';
+                currencyInput.disabled = true;
+            } else {
+                currencyInput.disabled = false;
+                const savedCur = storage.get(GOLD_STORAGE_KEY);
+                if (savedCur && CURRENCIES.some(c => c.code === savedCur)) {
+                    currencyInput.value = savedCur;
+                }
+            }
+        }
 
         function renderPrices() {
             const unitKey = GOLD_UNITS[unitSelect.value] ? unitSelect.value : 'gram';
@@ -464,6 +493,31 @@
                 tag.textContent = `per ${unit.label}`;
             });
 
+            const fmt = value => `${formatCurrency(value)} ${lastCurrency}`;
+
+            if (goldMode === 'kerala' && lastKeralaData && lastKeralaData.rates) {
+                const r = lastKeralaData.rates;
+                const priceFor = (entry, fallbackRatio) => {
+                    if (entry && typeof entry.per_gram === 'number') {
+                        return unitKey === 'pavan' && typeof entry.per_pavan === 'number'
+                            ? entry.per_pavan
+                            : entry.per_gram * unit.grams;
+                    }
+                    return r.k24.per_gram * fallbackRatio * unit.grams;
+                };
+                const price24 = priceFor(r.k24, 1);
+                const price22 = priceFor(r.k22, 22 / 24);
+                const price21 = priceFor(r.k21, 21 / 24);
+                const price18 = priceFor(r.k18, 18 / 24);
+
+                $('#goldPrimaryPrice').textContent = fmt(price24);
+                $('#goldPrice24k').textContent = fmt(price24);
+                $('#goldPrice22k').textContent = fmt(price22);
+                $('#goldPrice21k').textContent = fmt(price21);
+                $('#goldPrice18k').textContent = fmt(price18);
+                return;
+            }
+
             if (lastSpotUsd === null || lastFxRate === null) return;
 
             const perOunce = lastSpotUsd * lastFxRate;
@@ -472,7 +526,6 @@
             const price22 = price24 * (22 / 24);
             const price21 = price24 * (21 / 24);
             const price18 = price24 * (18 / 24);
-            const fmt = value => `${formatCurrency(value)} ${lastCurrency}`;
 
             $('#goldPrimaryPrice').textContent = fmt(price24);
             $('#goldPrice24k').textContent = fmt(price24);
@@ -543,8 +596,8 @@
         }
 
         async function updatePrices(code) {
-            const target = code.toUpperCase();
-            storage.set(GOLD_STORAGE_KEY, target);
+            const target = goldMode === 'kerala' ? 'INR' : code.toUpperCase();
+            if (goldMode !== 'kerala') storage.set(GOLD_STORAGE_KEY, target);
             statusEl.textContent = 'Fetching live gold spot & FX rate…';
             renderChart(target);
 
@@ -553,20 +606,30 @@
                     if (!r.ok) throw new Error(`Spot HTTP ${r.status}`);
                     return r.json();
                 });
-                const [spotData, fxRate] = await Promise.all([spotPromise, fetchUsdRate(target)]);
+                const keralaPromise = goldMode === 'kerala'
+                    ? fetch(KERALA_GOLD_URL)
+                        .then(r => (r.ok ? r.json() : null))
+                        .catch(() => null)
+                        .then(data => (data && data.rates ? data : fetch(KERALA_GOLD_FALLBACK_URL).then(r => (r.ok ? r.json() : null)).catch(() => null)))
+                    : Promise.resolve(null);
+                const [spotData, fxRate, keralaData] = await Promise.all([spotPromise, fetchUsdRate(target), keralaPromise]);
                 const spotUsd = parseFloat(spotData.price);
                 if (isNaN(spotUsd)) throw new Error('Invalid spot price');
 
                 lastSpotUsd = spotUsd;
                 lastFxRate = fxRate;
                 lastCurrency = target;
+                lastKeralaData = goldMode === 'kerala' && keralaData && keralaData.rates ? keralaData : null;
                 renderPrices();
 
                 const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                 const chartNote = target !== 'USD' && !TV_XAU_CURRENCIES.has(target)
                     ? ` · Chart in XAU/USD (converted to ${target} above)`
                     : '';
-                statusEl.textContent = `Spot XAU/USD $${spotUsd.toFixed(2)} · 1 troy oz = 31.1035 g · 1 pavan = 8 g · 1 tola = 11.6638 g${chartNote} · Updated ${time}`;
+                const sourceNote = lastKeralaData
+                    ? `Kerala retail (${lastKeralaData.rate_date || 'today'}) · `
+                    : '';
+                statusEl.textContent = `${sourceNote}Spot XAU/USD $${spotUsd.toFixed(2)} · 1 troy oz = 31.1035 g · 1 pavan = 8 g · 1 tola = 11.6638 g${chartNote} · Updated ${time}`;
             } catch (error) {
                 console.error('Gold price error:', error);
                 statusEl.textContent = 'Could not load live spot rate right now. Chart remains interactive below.';
@@ -581,7 +644,17 @@
         if (savedUnit && GOLD_UNITS[savedUnit]) {
             unitSelect.value = savedUnit;
         }
+        setGoldMode(goldMode);
         renderPrices();
+
+        if (tabGlobal && tabKerala) {
+            [tabGlobal, tabKerala].forEach(btn => {
+                btn.addEventListener('click', () => {
+                    setGoldMode(btn.dataset.goldMode);
+                    updatePrices(currencyInput.value);
+                });
+            });
+        }
 
         initCurrencyPicker($('#goldCurrencySelect'), code => updatePrices(code));
         unitSelect.addEventListener('change', renderPrices);

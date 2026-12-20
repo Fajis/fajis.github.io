@@ -3,6 +3,10 @@
 <!-- {{ tool.name }} -->
             <div id="{{ tool.id }}" class="tool-view">
                 {% include tool-view-head.html tool=tool %}
+                <div class="gold-tabs" role="tablist" aria-label="Gold price source">
+                    <button type="button" class="gold-tab is-active" id="goldTabGlobal" role="tab" aria-selected="true" data-gold-mode="global">Global Spot</button>
+                    <button type="button" class="gold-tab" id="goldTabKerala" role="tab" aria-selected="false" data-gold-mode="kerala">Kerala Retail (INR)</button>
+                </div>
                 <div class="gold-controls">
                     {% include currency-select.html container="goldCurrencySelect" id="goldCurrencyName" label="Country or currency" value="USD" %}
                     <div class="field">
