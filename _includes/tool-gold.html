@@ -55,8 +55,25 @@
                     <div class="gold-jewellery-body">
                         <div class="gold-jewellery-inputs">
                             <div class="field">
-                                <label class="field-label" for="goldJewelGrams">Weight (g)</label>
-                                <input type="number" id="goldJewelGrams" class="input" min="0" step="0.01" value="8">
+                                <label class="field-label" for="goldJewelGrams">Weight</label>
+                                <div class="gold-weight-group">
+                                    <input type="number" id="goldJewelGrams" class="input" min="0" step="0.01" value="8">
+                                    <select id="goldJewelUnit" class="input gold-unit-select" aria-label="Weight unit">
+                                        <option value="gram">g</option>
+                                        <option value="pavan">pavan</option>
+                                        <option value="tola">tola</option>
+                                        <option value="oz">oz</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label class="field-label" for="goldJewelKarat">Karat</label>
+                                <select id="goldJewelKarat" class="input gold-unit-select">
+                                    <option value="24">24K</option>
+                                    <option value="22" selected>22K</option>
+                                    <option value="21">21K</option>
+                                    <option value="18">18K</option>
+                                </select>
                             </div>
                             <div class="field">
                                 <label class="field-label" for="goldJewelMaking">Making (%)</label>

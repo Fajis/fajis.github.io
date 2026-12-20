@@ -1843,8 +1843,19 @@ textarea.input {
 
 .gold-jewellery-inputs {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr) repeat(3, minmax(0, 0.9fr));
     gap: 16px;
+}
+
+.gold-weight-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+}
+
+.gold-weight-group select {
+    width: auto;
+    min-width: 76px;
 }
 
 .gold-jewellery-grid {

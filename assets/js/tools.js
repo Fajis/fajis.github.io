@@ -457,6 +457,8 @@
         const tabGlobal = $('#goldTabGlobal');
         const tabKerala = $('#goldTabKerala');
         const jewelGramsInput = $('#goldJewelGrams');
+        const jewelUnitSelect = $('#goldJewelUnit');
+        const jewelKaratSelect = $('#goldJewelKarat');
         const jewelMakingInput = $('#goldJewelMaking');
         const jewelTaxInput = $('#goldJewelTax');
         const jewelExtraInput = $('#goldJewelExtra');
@@ -467,25 +469,29 @@
         let lastCurrency = 'USD';
         let lastKeralaData = null;
 
-        function renderJewelleryEstimate(perGramMap, karatKey, fmt) {
+        function renderJewelleryEstimate(perGramMap, fmt) {
             if (!jewelGramsInput) return;
-            const grams = Math.max(parseFloat(jewelGramsInput.value) || 0, 0);
+            const qty = Math.max(parseFloat(jewelGramsInput.value) || 0, 0);
+            const jUnitKey = jewelUnitSelect && GOLD_UNITS[jewelUnitSelect.value] ? jewelUnitSelect.value : 'gram';
+            const jUnit = GOLD_UNITS[jUnitKey];
+            const jKarat = jewelKaratSelect && ['24', '22', '21', '18'].includes(jewelKaratSelect.value) ? jewelKaratSelect.value : '22';
+            const grams = qty * jUnit.grams;
             const makingPct = Math.max(parseFloat(jewelMakingInput.value) || 0, 0);
             const taxPct = Math.max(parseFloat(jewelTaxInput.value) || 0, 0);
             const extra = Math.max(parseFloat(jewelExtraInput.value) || 0, 0);
-            const perGram = perGramMap[karatKey] || 0;
+            const perGram = perGramMap[jKarat] || 0;
 
             const base = perGram * grams;
             const makingVal = base * (makingPct / 100);
             const taxVal = (base + makingVal + extra) * (taxPct / 100);
             const total = base + makingVal + extra + taxVal;
 
-            $('#goldJewelKaratTag').textContent = `${karatKey}K`;
+            $('#goldJewelKaratTag').textContent = `${jKarat}K`;
             $('#goldJewelBase').textContent = fmt(base);
             $('#goldJewelMakingVal').textContent = fmt(makingVal);
             $('#goldJewelTaxVal').textContent = fmt(taxVal);
             $('#goldJewelTotal').textContent = fmt(total);
-            $('#goldJewelSummary').textContent = grams > 0 ? `${grams}g · ${fmt(total)}` : '—';
+            $('#goldJewelSummary').textContent = qty > 0 ? `${jKarat}K · ${qty} ${jUnit.label} · ${fmt(total)}` : '—';
         }
 
         function setGoldMode(mode) {
@@ -550,7 +556,7 @@
                     '22': price22 / unit.grams,
                     '21': price21 / unit.grams,
                     '18': price18 / unit.grams
-                }, karatKey, fmt);
+                }, fmt);
                 renderKeralaChart();
                 return;
             }
@@ -575,7 +581,7 @@
                 '22': perGram24 * (22 / 24),
                 '21': perGram24 * (21 / 24),
                 '18': perGram24 * (18 / 24)
-            }, karatKey, fmt);
+            }, fmt);
         }
 
         function activeTheme() {
@@ -882,6 +888,17 @@
         [jewelGramsInput, jewelMakingInput, jewelTaxInput, jewelExtraInput].forEach(el => {
             if (el) el.addEventListener('input', renderPrices);
         });
+        if (jewelKaratSelect) jewelKaratSelect.addEventListener('change', renderPrices);
+        if (jewelUnitSelect) {
+            jewelUnitSelect.addEventListener('change', () => {
+                if (jewelUnitSelect.value === 'pavan' && jewelGramsInput.value === '8') {
+                    jewelGramsInput.value = '1';
+                } else if (jewelUnitSelect.value === 'gram' && jewelGramsInput.value === '1') {
+                    jewelGramsInput.value = '8';
+                }
+                renderPrices();
+            });
+        }
         refreshBtn.addEventListener('click', () => updatePrices(currencyInput.value));
         tool.addEventListener('tool:open', () => updatePrices(currencyInput.value));
 
