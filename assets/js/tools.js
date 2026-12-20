@@ -33,6 +33,7 @@
     const BUDGET_STORAGE_KEY = 'pishukkan_budget';
     const GOLD_STORAGE_KEY = 'pishukkan_gold_currency';
     const GOLD_UNIT_STORAGE_KEY = 'pishukkan_gold_unit';
+    const GOLD_KARAT_STORAGE_KEY = 'pishukkan_gold_karat';
     const GOLD_MODE_STORAGE_KEY = 'pishukkan_gold_mode';
     const GOLD_SPOT_URL = 'https://api.gold-api.com/price/XAU';
     const KERALA_GOLD_URL = '/assets/data/kerala-gold.json';
@@ -447,6 +448,7 @@
 
         const currencyInput = $('#goldCurrencyName');
         const unitSelect = $('#goldUnitSelect');
+        const karatSelect = $('#goldKaratSelect');
         const refreshBtn = $('#goldRefreshBtn');
         const statusEl = $('#goldStatus');
         const chartWrap = $('#goldChartWrap');
@@ -486,9 +488,11 @@
         function renderPrices() {
             const unitKey = GOLD_UNITS[unitSelect.value] ? unitSelect.value : 'gram';
             const unit = GOLD_UNITS[unitKey];
+            const karatKey = karatSelect && ['24', '22', '21', '18'].includes(karatSelect.value) ? karatSelect.value : '24';
             storage.set(GOLD_UNIT_STORAGE_KEY, unitKey);
+            storage.set(GOLD_KARAT_STORAGE_KEY, karatKey);
 
-            primaryLabel.textContent = `24K gold per ${unit.label}`;
+            primaryLabel.textContent = `${karatKey}K gold per ${unit.label}`;
             unitTags.forEach(tag => {
                 tag.textContent = `per ${unit.label}`;
             });
@@ -509,8 +513,9 @@
                 const price22 = priceFor(r.k22, 22 / 24);
                 const price21 = priceFor(r.k21, 21 / 24);
                 const price18 = priceFor(r.k18, 18 / 24);
+                const map = { '24': price24, '22': price22, '21': price21, '18': price18 };
 
-                $('#goldPrimaryPrice').textContent = fmt(price24);
+                $('#goldPrimaryPrice').textContent = fmt(map[karatKey]);
                 $('#goldPrice24k').textContent = fmt(price24);
                 $('#goldPrice22k').textContent = fmt(price22);
                 $('#goldPrice21k').textContent = fmt(price21);
@@ -527,8 +532,9 @@
             const price22 = price24 * (22 / 24);
             const price21 = price24 * (21 / 24);
             const price18 = price24 * (18 / 24);
+            const map = { '24': price24, '22': price22, '21': price21, '18': price18 };
 
-            $('#goldPrimaryPrice').textContent = fmt(price24);
+            $('#goldPrimaryPrice').textContent = fmt(map[karatKey]);
             $('#goldPrice24k').textContent = fmt(price24);
             $('#goldPrice22k').textContent = fmt(price22);
             $('#goldPrice21k').textContent = fmt(price21);
@@ -564,8 +570,9 @@
         function renderKeralaChart() {
             const unitKey = GOLD_UNITS[unitSelect.value] ? unitSelect.value : 'gram';
             const unit = GOLD_UNITS[unitKey];
+            const karatKey = karatSelect && ['24', '22', '21', '18'].includes(karatSelect.value) ? karatSelect.value : '24';
             const history = (lastKeralaData && Array.isArray(lastKeralaData.history)) ? lastKeralaData.history : [];
-            const chartKey = `kerala:${unitKey}:${history.length}:${lastKeralaData?.rate_date || ''}`;
+            const chartKey = `kerala:${unitKey}:${karatKey}:${history.length}:${lastKeralaData?.rate_date || ''}`;
             if (lastChartKey === chartKey && chartWrap.childElementCount > 0) return;
             lastChartKey = chartKey;
 
@@ -575,7 +582,7 @@
             const head = document.createElement('div');
             head.className = 'kerala-chart-head';
             const title = document.createElement('span');
-            title.textContent = `Kerala 22K Retail History (per ${unit.label})`;
+            title.textContent = `Kerala ${karatKey}K Retail History (per ${unit.label})`;
             const meta = document.createElement('span');
             meta.className = 'kerala-chart-meta';
 
@@ -588,9 +595,18 @@
             }
 
             const points = history.map(item => {
-                const val = unitKey === 'pavan' && typeof item.k22_pavan === 'number'
-                    ? item.k22_pavan
-                    : (Number(item.k22_gram) || 0) * unit.grams;
+                let val = 0;
+                if (karatKey === '22') {
+                    val = unitKey === 'pavan' && typeof item.k22_pavan === 'number'
+                        ? item.k22_pavan
+                        : (Number(item.k22_gram) || 0) * unit.grams;
+                } else if (karatKey === '24') {
+                    val = (Number(item.k24_gram) || 0) * unit.grams;
+                } else if (karatKey === '18' && typeof item.k18_gram === 'number') {
+                    val = item.k18_gram * unit.grams;
+                } else {
+                    val = (Number(item.k24_gram) || 0) * (Number(karatKey) / 24) * unit.grams;
+                }
                 return { date: item.date, val };
             });
 
@@ -807,6 +823,10 @@
         if (savedUnit && GOLD_UNITS[savedUnit]) {
             unitSelect.value = savedUnit;
         }
+        const savedKarat = storage.get(GOLD_KARAT_STORAGE_KEY);
+        if (karatSelect && savedKarat && ['24', '22', '21', '18'].includes(savedKarat)) {
+            karatSelect.value = savedKarat;
+        }
         setGoldMode(goldMode);
         renderPrices();
 
@@ -821,6 +841,7 @@
 
         initCurrencyPicker($('#goldCurrencySelect'), code => updatePrices(code));
         unitSelect.addEventListener('change', renderPrices);
+        if (karatSelect) karatSelect.addEventListener('change', renderPrices);
         refreshBtn.addEventListener('click', () => updatePrices(currencyInput.value));
         tool.addEventListener('tool:open', () => updatePrices(currencyInput.value));
 
