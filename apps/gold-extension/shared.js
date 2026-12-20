@@ -74,10 +74,50 @@ const DEFAULT_SETTINGS = {
     currency: 'BHD',
     unit: 'pavan',
     alertPurity: '22K',
+    alertDirection: 'below',
     alertEnabled: false,
     targetPrice: 0,
-    alertTriggered: false
+    alertTriggered: false,
+    sellDiscount: 0,
+    holdingsQty: 0,
+    breakEvenPrice: 0
 };
+
+/**
+ * Evaluates whether the tracked gold price satisfies the configured target condition.
+ * @param {number} price
+ * @param {number} target
+ * @param {'below'|'above'} direction
+ * @returns {boolean}
+ */
+function isTargetHit(price, target, direction = 'below') {
+    if (!(target > 0) || isNaN(price)) return false;
+    return direction === 'above' ? price >= target : price <= target;
+}
+
+/**
+ * Computes the estimated net sell price after applying a percentage spread/discount.
+ * @param {number} spotPrice
+ * @param {number} discountPct
+ * @returns {number}
+ */
+function computeNetSellPrice(spotPrice, discountPct = 0) {
+    if (isNaN(spotPrice)) return 0;
+    const clamped = Math.min(Math.max(Number(discountPct) || 0, 0), 99.9);
+    return spotPrice * (1 - clamped / 100);
+}
+
+/**
+ * Computes the raw spot price required to achieve a target net sell price after discount.
+ * @param {number} targetSellPrice
+ * @param {number} discountPct
+ * @returns {number}
+ */
+function computeSpotEquivalent(targetSellPrice, discountPct = 0) {
+    if (!(targetSellPrice > 0)) return 0;
+    const clamped = Math.min(Math.max(Number(discountPct) || 0, 0), 99.9);
+    return clamped > 0 ? targetSellPrice / (1 - clamped / 100) : targetSellPrice;
+}
 
 async function fetchGoldQuote(currencyCode, metalSymbol = 'XAU') {
     const metal = METALS[metalSymbol] ? metalSymbol : 'XAU';

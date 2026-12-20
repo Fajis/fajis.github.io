@@ -42,21 +42,22 @@ async function checkGoldAndNotify() {
         );
 
         await chrome.action.setBadgeText({ text: formatBadgeValue(trackedPrice) });
-        const belowTarget = settings.alertEnabled && settings.targetPrice > 0 && trackedPrice <= settings.targetPrice;
+        const targetHit = settings.alertEnabled && isTargetHit(trackedPrice, settings.targetPrice, settings.alertDirection);
         await chrome.action.setBadgeBackgroundColor({
-            color: belowTarget ? '#16a34a' : '#ffb000'
+            color: targetHit ? '#16a34a' : '#ffb000'
         });
 
         if (settings.alertEnabled && settings.targetPrice > 0) {
-            if (belowTarget && !settings.alertTriggered) {
+            if (targetHit && !settings.alertTriggered) {
                 const unitLabel = (GOLD_UNITS[settings.unit] || GOLD_UNITS.gram).label;
                 const metalName = (METALS[settings.metal] || METALS.XAU).name;
+                const directionLabel = settings.alertDirection === 'above' ? 'above' : 'below';
                 await showNotification(
                     `${metalName} Price Target Reached`,
-                    `${settings.alertPurity} ${unitLabel} is ${formatGoldValue(trackedPrice)} ${quote.currency} (target: ${formatGoldValue(settings.targetPrice)} ${quote.currency}).`
+                    `${settings.alertPurity} ${unitLabel} is ${formatGoldValue(trackedPrice)} ${quote.currency} (${directionLabel} target ${formatGoldValue(settings.targetPrice)} ${quote.currency}).`
                 );
                 await chrome.storage.local.set({ alertTriggered: true });
-            } else if (!belowTarget && settings.alertTriggered) {
+            } else if (!targetHit && settings.alertTriggered) {
                 await chrome.storage.local.set({ alertTriggered: false });
             }
         }

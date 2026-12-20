@@ -8,11 +8,36 @@
 <body>
     <main class="popup">
         <header class="header">
-            <div>
-                <span class="eyebrow">XAU LIVE</span>
-                <h1>Gold Price</h1>
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M7 7h10l2.5 4.5h-15L7 7Z" fill="url(#goldTop)"/>
+                        <path d="M4.5 11.5h15L21 17H3l1.5-5.5Z" fill="url(#goldFront)"/>
+                        <rect x="8.5" y="8.6" width="7" height="1.5" rx="0.75" fill="#925400" opacity="0.75"/>
+                        <defs>
+                            <linearGradient id="goldTop" x1="7" y1="7" x2="17" y2="11.5" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#FFE694"/>
+                                <stop offset="1" stop-color="#FFC233"/>
+                            </linearGradient>
+                            <linearGradient id="goldFront" x1="3" y1="11.5" x2="21" y2="17" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#F59E0B"/>
+                                <stop offset="1" stop-color="#B45309"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div>
+                    <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span>XAU LIVE</span>
+                    <h1>Gold Price</h1>
+                </div>
             </div>
-            <button type="button" id="refreshBtn" class="btn-ghost">Refresh</button>
+            <button type="button" id="refreshBtn" class="btn-ghost" title="Refresh live rates">
+                <svg class="icon-refresh" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                    <polyline points="21 3 21 9 15 9"/>
+                </svg>
+                <span>Refresh</span>
+            </button>
         </header>
 
         <section class="controls">
@@ -25,28 +50,47 @@
                 <select id="unitSelect">
                     <option value="gram">Gram (1 g)</option>
                     <option value="pavan">Pavan (8 g)</option>
-                    <option value="tola">Tola (11.6638 g)</option>
-                    <option value="oz">Troy Ounce (31.1035 g)</option>
-                    <option value="kg">Kilogram (1,000 g)</option>
+                    <option value="tola">Tola (11.66 g)</option>
+                    <option value="oz">Troy Oz (31.1 g)</option>
+                    <option value="kg">Kilogram (1 kg)</option>
                 </select>
             </label>
         </section>
 
         <section class="karat-grid" id="karatGrid" aria-live="polite">
-            <div class="karat-card is-primary">
-                <span class="karat-label"><span class="purity-name">24K</span> <span class="unit-tag">per pavan</span></span>
+            <div class="karat-card is-primary" data-purity="24K">
+                <div class="karat-left">
+                    <div class="karat-meta">
+                        <span class="karat-badge">24K</span>
+                        <span class="karat-desc">Pure <span class="unit-tag">/ pavan</span></span>
+                        <span class="track-dot" title="Alert target karat" aria-hidden="true"></span>
+                    </div>
+                    <span class="sell-est" id="sellEstimate" hidden></span>
+                </div>
                 <strong class="purity-value">—</strong>
             </div>
-            <div class="karat-card">
-                <span class="karat-label"><span class="purity-name">22K</span> <span class="unit-tag">per pavan</span></span>
+            <div class="karat-card" data-purity="22K">
+                <div class="karat-meta">
+                    <span class="karat-badge">22K</span>
+                    <span class="karat-desc"><span class="unit-tag">/ pavan</span></span>
+                    <span class="track-dot" title="Alert target karat" aria-hidden="true"></span>
+                </div>
                 <strong class="purity-value">—</strong>
             </div>
-            <div class="karat-card">
-                <span class="karat-label"><span class="purity-name">21K</span> <span class="unit-tag">per pavan</span></span>
+            <div class="karat-card" data-purity="21K">
+                <div class="karat-meta">
+                    <span class="karat-badge">21K</span>
+                    <span class="karat-desc"><span class="unit-tag">/ pavan</span></span>
+                    <span class="track-dot" title="Alert target karat" aria-hidden="true"></span>
+                </div>
                 <strong class="purity-value">—</strong>
             </div>
-            <div class="karat-card">
-                <span class="karat-label"><span class="purity-name">18K</span> <span class="unit-tag">per pavan</span></span>
+            <div class="karat-card" data-purity="18K">
+                <div class="karat-meta">
+                    <span class="karat-badge">18K</span>
+                    <span class="karat-desc"><span class="unit-tag">/ pavan</span></span>
+                    <span class="track-dot" title="Alert target karat" aria-hidden="true"></span>
+                </div>
                 <strong class="purity-value">—</strong>
             </div>
         </section>
@@ -57,35 +101,101 @@
             <button type="button" id="retryBtn" class="btn-retry">Retry</button>
         </div>
 
-        <section class="alert-box">
-            <div class="alert-head">
-                <label class="toggle">
-                    <input type="checkbox" id="alertEnabled">
-                    <span>Alert when below target</span>
-                </label>
-                <span class="alert-state" id="alertState">Off</span>
+        <details class="accordion-card">
+            <summary class="accordion-head">
+                <span class="accordion-title">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                    <span>Portfolio &amp; Sell</span>
+                </span>
+                <span class="accordion-right">
+                    <span class="portfolio-badge" id="portfolioTabPill" hidden></span>
+                    <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+            </summary>
+            <div class="accordion-body">
+                <div class="portfolio-inputs">
+                    <label class="field">
+                        <span>Sell Disc (%)</span>
+                        <input type="number" id="sellDiscount" step="0.01" min="0" max="99" placeholder="0.00">
+                    </label>
+                    <label class="field">
+                        <span>Holdings (<span id="holdingsUnitLabel">oz</span>)</span>
+                        <input type="number" id="holdingsQty" step="0.01" min="0" placeholder="0.00">
+                    </label>
+                    <label class="field">
+                        <span>Break-even (<span id="breakEvenCurrency">BHD</span>)</span>
+                        <input type="number" id="breakEvenPrice" step="0.001" min="0" placeholder="0.000">
+                    </label>
+                </div>
+                <div class="portfolio-summary" id="portfolioSummary" hidden>
+                    <div class="summary-item">
+                        <span>Est. Payout</span>
+                        <strong id="payoutValue">—</strong>
+                    </div>
+                    <div class="summary-item" id="breakEvenTotalWrap" hidden>
+                        <span>Break-even</span>
+                        <strong id="breakEvenTotal">—</strong>
+                    </div>
+                    <div class="summary-item" id="netPnlWrap" hidden>
+                        <span>Net P/L</span>
+                        <strong id="netPnlValue">—</strong>
+                    </div>
+                </div>
             </div>
-            <div class="alert-inputs">
-                <label class="field">
-                    <span>Karat</span>
-                    <select id="alertPurity">
-                        <option value="24K">24K</option>
-                        <option value="22K">22K</option>
-                        <option value="21K">21K</option>
-                        <option value="18K">18K</option>
-                    </select>
-                </label>
-                <label class="field">
-                    <span>Target (<span id="targetUnitCurrency">pavan · BHD</span>)</span>
-                    <input type="number" id="targetPrice" step="0.001" min="0" placeholder="0.000">
-                </label>
+        </details>
+
+        <details class="accordion-card">
+            <summary class="accordion-head">
+                <span class="accordion-title">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <span>Price Alert</span>
+                </span>
+                <span class="accordion-right">
+                    <span class="alert-state" id="alertState">Off</span>
+                    <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+            </summary>
+            <div class="accordion-body">
+                <div class="alert-head">
+                    <label class="toggle">
+                        <input type="checkbox" id="alertEnabled" class="toggle-input">
+                        <span class="toggle-track" aria-hidden="true"></span>
+                        <span class="toggle-label">Enable background alert</span>
+                    </label>
+                </div>
+                <div class="alert-inputs">
+                    <label class="field">
+                        <span>Karat</span>
+                        <select id="alertPurity">
+                            <option value="24K">24K</option>
+                            <option value="22K">22K</option>
+                            <option value="21K">21K</option>
+                            <option value="18K">18K</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>Condition</span>
+                        <select id="alertDirection">
+                            <option value="below">Below &le;</option>
+                            <option value="above">Above &ge;</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>Target (<span id="targetUnitCurrency">BHD</span>)</span>
+                        <input type="number" id="targetPrice" step="0.001" min="0" placeholder="0.000">
+                    </label>
+                </div>
+                <div class="alert-hint" id="spotEquivHint" hidden>
+                    <span>Spot equiv. for break-even: <strong id="spotEquivValue">—</strong></span>
+                    <button type="button" id="useSpotEquivBtn" class="btn-hint">Use</button>
+                </div>
             </div>
-        </section>
+        </details>
 
         <footer class="footer">
             <span id="statusText">Loading live spot…</span>
             <span class="footer-links">
-                <a href="https://buymeacoffee.com/fajis" target="_blank" rel="noopener">Support ☕</a>
+                <a href="https://buymeacoffee.com/fajis" target="_blank" rel="noopener">Support</a>
                 <a href="https://fajis.is-a.dev/tools#goldTool" target="_blank" rel="noopener">Chart ↗</a>
             </span>
         </footer>
