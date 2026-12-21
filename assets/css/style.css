@@ -1445,6 +1445,18 @@ textarea.input {
 }
 
 /* Budget planner */
+.budget-split {
+    display: block;
+    margin-top: 6px;
+    color: var(--subtle);
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+.budget-split[hidden] {
+    display: none;
+}
+
 .budget-settings {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

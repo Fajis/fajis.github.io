@@ -363,17 +363,54 @@
 
         function calculate() {
             const rate = parseFloat(rateInput.value) || 0;
+            const base = baseCurrency();
+            const foreign = foreignCurrency();
             const sum = rows => rows.reduce((total, row) => total + toBase(row, rate), 0);
-            const income = sum(readRows(lists.income));
-            const expenses = sum(readRows(lists.expenses));
+            const sumByCurrency = (rows, code) => rows.reduce(
+                (total, row) => (row.currency === code ? total + (parseFloat(row.amount) || 0) : total),
+                0
+            );
+
+            const incomeRows = readRows(lists.income);
+            const expenseRows = readRows(lists.expenses);
+            const income = sum(incomeRows);
+            const expenses = sum(expenseRows);
             const savings = income - expenses;
-            const withCode = value => `${formatCurrency(value)} ${baseCurrency()}`;
+            const withCode = value => `${formatCurrency(value)} ${base}`;
 
             $('#totalIncome').textContent = withCode(income);
             $('#totalExpenses').textContent = withCode(expenses);
             const savingsOutput = $('#totalSavings');
             savingsOutput.textContent = withCode(savings);
             savingsOutput.classList.toggle('is-negative', savings < 0);
+
+            const incomeSplitEl = $('#incomeSplit');
+            const expenseSplitEl = $('#expenseSplit');
+            const savingsSecondEl = $('#savingsSecond');
+            const showSplit = base !== foreign;
+
+            if (incomeSplitEl) {
+                incomeSplitEl.hidden = !showSplit;
+                if (showSplit) {
+                    const incBase = sumByCurrency(incomeRows, base);
+                    const incForeign = sumByCurrency(incomeRows, foreign);
+                    incomeSplitEl.textContent = `${formatCurrency(incBase)} ${base} · ${formatCurrency(incForeign)} ${foreign}`;
+                }
+            }
+            if (expenseSplitEl) {
+                expenseSplitEl.hidden = !showSplit;
+                if (showSplit) {
+                    const expBase = sumByCurrency(expenseRows, base);
+                    const expForeign = sumByCurrency(expenseRows, foreign);
+                    expenseSplitEl.textContent = `${formatCurrency(expBase)} ${base} · ${formatCurrency(expForeign)} ${foreign}`;
+                }
+            }
+            if (savingsSecondEl) {
+                savingsSecondEl.hidden = !showSplit;
+                if (showSplit) {
+                    savingsSecondEl.textContent = `≈ ${formatCurrency(savings * rate)} ${foreign}`;
+                }
+            }
             save();
         }
 

@@ -15,5 +15,21 @@
                 </div>
 
 
-                {% include result-box.html result=tool.result breakdown=tool.breakdown %}
+                <div class="result-box">
+                    <span class="result-label">Left over each month</span>
+                    <div class="result-value" id="totalSavings">0.000</div>
+                    <span class="budget-split" id="savingsSecond"></span>
+                    <div class="result-breakdown">
+                        <div>
+                            <span class="result-label">Total income</span>
+                            <span id="totalIncome">0.000</span>
+                            <span class="budget-split" id="incomeSplit"></span>
+                        </div>
+                        <div>
+                            <span class="result-label">Total spending</span>
+                            <span id="totalExpenses">0.000</span>
+                            <span class="budget-split" id="expenseSplit"></span>
+                        </div>
+                    </div>
+                </div>
             </div>
