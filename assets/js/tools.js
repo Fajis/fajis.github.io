@@ -683,10 +683,10 @@
             });
 
             const movingAvg = (idx, windowSize) => {
-                if (idx + 1 < windowSize) return null;
+                const start = Math.max(0, idx - windowSize + 1);
                 let sum = 0;
-                for (let j = idx - windowSize + 1; j <= idx; j++) sum += points[j].val;
-                return sum / windowSize;
+                for (let j = start; j <= idx; j++) sum += points[j].val;
+                return sum / (idx - start + 1);
             };
             points.forEach((p, i) => {
                 p.ma7 = movingAvg(i, 7);
