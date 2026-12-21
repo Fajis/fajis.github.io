@@ -1773,15 +1773,75 @@ textarea.input {
     color: var(--accent);
 }
 
+.kerala-chart-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.kerala-chart-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--subtle);
+}
+
+.kerala-legend-item::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 2px;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+.kerala-legend-item.is-price::before { background: var(--accent); }
+.kerala-legend-item.is-ma7::before { background: #38bdf8; }
+.kerala-legend-item.is-ma30::before { background: #a78bfa; }
+.kerala-legend-item.is-ma180::before { background: #34d399; }
+
+.kerala-ma7 {
+    fill: none;
+    stroke: #38bdf8;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    opacity: 0.85;
+}
+
+.kerala-ma30 {
+    fill: none;
+    stroke: #a78bfa;
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
+    stroke-linejoin: round;
+    opacity: 0.85;
+}
+
+.kerala-ma180 {
+    fill: none;
+    stroke: #34d399;
+    stroke-width: 1.5;
+    stroke-dasharray: 6 3;
+    stroke-linejoin: round;
+    opacity: 0.85;
+}
+
+.kerala-tooltip-row.is-ma7 span { color: #38bdf8; }
+.kerala-tooltip-row.is-ma30 span { color: #a78bfa; }
+.kerala-tooltip-row.is-ma180 span { color: #34d399; }
+
 .kerala-chart-svg {
     width: 100%;
-    flex: 1;
-    min-height: 0;
+    height: 100%;
+    display: block;
 }
 
 .kerala-grid-line {
     stroke: var(--line);
     stroke-width: 1;
+    stroke-dasharray: 2 4;
 }
 
 .kerala-axis-label {
@@ -1792,13 +1852,13 @@ textarea.input {
 
 .kerala-area {
     fill: var(--accent);
-    fill-opacity: 0.12;
+    fill-opacity: 0.08;
 }
 
 .kerala-line {
     fill: none;
     stroke: var(--accent);
-    stroke-width: 2.5;
+    stroke-width: 2;
     stroke-linejoin: round;
     stroke-linecap: round;
 }
@@ -1807,6 +1867,72 @@ textarea.input {
     fill: var(--accent);
     stroke: var(--bg-raised);
     stroke-width: 2;
+}
+
+.kerala-chart-stage {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.kerala-crosshair {
+    stroke: var(--line-strong);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+}
+
+.kerala-dot-active {
+    fill: var(--accent);
+    stroke: var(--fg);
+    stroke-width: 2;
+}
+
+.kerala-tooltip {
+    position: absolute;
+    z-index: 5;
+    min-width: 158px;
+    padding: 10px 12px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    pointer-events: none;
+}
+
+.kerala-tooltip[hidden] {
+    display: none;
+}
+
+.kerala-tooltip-date {
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--line);
+    color: var(--subtle);
+    font-size: 10px;
+}
+
+.kerala-tooltip-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    line-height: 1.55;
+    color: var(--subtle);
+}
+
+.kerala-tooltip-row.is-active {
+    color: var(--accent);
+}
+
+.kerala-tooltip-row strong {
+    font-weight: 600;
+    color: var(--fg);
+}
+
+.kerala-tooltip-row.is-active strong {
+    color: var(--accent);
 }
 
 .gold-jewellery-box {

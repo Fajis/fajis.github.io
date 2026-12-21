@@ -669,32 +669,61 @@
             }
 
             const points = history.map(item => {
-                let val = 0;
-                if (karatKey === '22') {
-                    val = unitKey === 'pavan' && typeof item.k22_pavan === 'number'
-                        ? item.k22_pavan
-                        : (Number(item.k22_gram) || 0) * unit.grams;
-                } else if (karatKey === '24') {
-                    val = (Number(item.k24_gram) || 0) * unit.grams;
-                } else if (karatKey === '18' && typeof item.k18_gram === 'number') {
-                    val = item.k18_gram * unit.grams;
-                } else {
-                    val = (Number(item.k24_gram) || 0) * (Number(karatKey) / 24) * unit.grams;
-                }
-                return { date: item.date, val };
+                const k24g = Number(item.k24_gram) || 0;
+                const k22g = Number(item.k22_gram) || 0;
+                const k18g = typeof item.k18_gram === 'number' ? item.k18_gram : Math.round(k24g * (18 / 24));
+                const k24 = k24g * unit.grams;
+                const k22 = unitKey === 'pavan' && typeof item.k22_pavan === 'number'
+                    ? item.k22_pavan
+                    : k22g * unit.grams;
+                const k21 = k24g * (21 / 24) * unit.grams;
+                const k18 = k18g * unit.grams;
+                const byKarat = { '24': k24, '22': k22, '21': k21, '18': k18 };
+                return { date: item.date, val: byKarat[karatKey] ?? k22, k24, k22, k21, k18 };
+            });
+
+            const movingAvg = (idx, windowSize) => {
+                if (idx + 1 < windowSize) return null;
+                let sum = 0;
+                for (let j = idx - windowSize + 1; j <= idx; j++) sum += points[j].val;
+                return sum / windowSize;
+            };
+            points.forEach((p, i) => {
+                p.ma7 = movingAvg(i, 7);
+                p.ma30 = movingAvg(i, 30);
+                p.ma180 = movingAvg(i, 180);
             });
 
             const vals = points.map(p => p.val);
             const minVal = Math.min(...vals);
             const maxVal = Math.max(...vals);
+            const first = points[0];
             const latest = points[points.length - 1];
-            meta.textContent = `${points.length}d · Latest ₹${formatCurrency(latest.val)}`;
-            head.append(title, meta);
+            const pctChg = first.val > 0 ? ((latest.val - first.val) / first.val) * 100 : 0;
+            const chgSign = pctChg >= 0 ? '+' : '';
+            meta.textContent = `High ₹${Math.round(maxVal).toLocaleString('en-IN')} · Low ₹${Math.round(minVal).toLocaleString('en-IN')} · ${chgSign}${pctChg.toFixed(1)}% (${points.length}d)`;
+            const legend = document.createElement('div');
+            legend.className = 'kerala-chart-legend';
+            const addLegendItem = (label, cls) => {
+                const item = document.createElement('span');
+                item.className = `kerala-legend-item ${cls}`;
+                item.textContent = label;
+                legend.appendChild(item);
+            };
+            addLegendItem(`${karatKey}K`, 'is-price');
+            if (points.length >= 7) addLegendItem('MA7', 'is-ma7');
+            if (points.length >= 30) addLegendItem('MA30', 'is-ma30');
+            if (points.length >= 180) addLegendItem('MA180', 'is-ma180');
+
+            const headRight = document.createElement('div');
+            headRight.className = 'kerala-chart-right';
+            headRight.append(legend, meta);
+            head.append(title, headRight);
             wrap.appendChild(head);
 
-            const W = 720;
-            const H = 340;
-            const pad = { top: 24, right: 20, bottom: 36, left: 74 };
+            const W = 920;
+            const H = 380;
+            const pad = { top: 20, right: 16, bottom: 32, left: 72 };
             const innerW = W - pad.left - pad.right;
             const innerH = H - pad.top - pad.bottom;
             const span = maxVal - minVal || Math.max(maxVal * 0.02, 1);
@@ -749,21 +778,44 @@
                 path.setAttribute('points', coords.join(' '));
                 path.setAttribute('class', 'kerala-line');
                 svg.appendChild(path);
+
+                const drawMaLine = (key, cls) => {
+                    const maCoords = [];
+                    points.forEach((p, i) => {
+                        if (p[key] !== null) maCoords.push(`${toX(i).toFixed(1)},${toY(p[key]).toFixed(1)}`);
+                    });
+                    if (maCoords.length > 1) {
+                        const maLine = document.createElementNS(ns, 'polyline');
+                        maLine.setAttribute('points', maCoords.join(' '));
+                        maLine.setAttribute('class', cls);
+                        svg.appendChild(maLine);
+                    }
+                };
+                drawMaLine('ma180', 'kerala-ma180');
+                drawMaLine('ma30', 'kerala-ma30');
+                drawMaLine('ma7', 'kerala-ma7');
             }
 
-            const labelStep = Math.max(1, Math.ceil(points.length / 6));
+            const crosshair = document.createElementNS(ns, 'line');
+            crosshair.setAttribute('y1', pad.top);
+            crosshair.setAttribute('y2', pad.top + innerH);
+            crosshair.setAttribute('class', 'kerala-crosshair');
+            crosshair.setAttribute('hidden', '');
+            svg.appendChild(crosshair);
+
+            const labelStep = Math.max(1, Math.ceil(points.length / 7));
+            const showAllDots = points.length <= 20;
             points.forEach((p, i) => {
                 const cx = toX(i);
                 const cy = toY(p.val);
-                const dot = document.createElementNS(ns, 'circle');
-                dot.setAttribute('cx', cx.toFixed(1));
-                dot.setAttribute('cy', cy.toFixed(1));
-                dot.setAttribute('r', points.length === 1 ? '6' : '3.5');
-                dot.setAttribute('class', 'kerala-dot');
-                const titleEl = document.createElementNS(ns, 'title');
-                titleEl.textContent = `${p.date}: ₹${formatCurrency(p.val)}`;
-                dot.appendChild(titleEl);
-                svg.appendChild(dot);
+                if (showAllDots || i === points.length - 1) {
+                    const dot = document.createElementNS(ns, 'circle');
+                    dot.setAttribute('cx', cx.toFixed(1));
+                    dot.setAttribute('cy', cy.toFixed(1));
+                    dot.setAttribute('r', points.length === 1 ? '6' : '3');
+                    dot.setAttribute('class', 'kerala-dot');
+                    svg.appendChild(dot);
+                }
 
                 if (i % labelStep === 0 || i === points.length - 1) {
                     const xLabel = document.createElementNS(ns, 'text');
@@ -776,7 +828,103 @@
                 }
             });
 
-            wrap.appendChild(svg);
+            const activeDot = document.createElementNS(ns, 'circle');
+            activeDot.setAttribute('r', '6');
+            activeDot.setAttribute('class', 'kerala-dot-active');
+            activeDot.setAttribute('hidden', '');
+            svg.appendChild(activeDot);
+
+            const stage = document.createElement('div');
+            stage.className = 'kerala-chart-stage';
+
+            const tooltip = document.createElement('div');
+            tooltip.className = 'kerala-tooltip';
+            tooltip.hidden = true;
+
+            const fmtInr = v => `₹${Math.round(v).toLocaleString('en-IN')}`;
+            function showPoint(idx) {
+                const p = points[idx];
+                if (!p) return;
+                const cx = toX(idx);
+                const cy = toY(p.val);
+
+                crosshair.setAttribute('x1', cx.toFixed(1));
+                crosshair.setAttribute('x2', cx.toFixed(1));
+                crosshair.removeAttribute('hidden');
+
+                activeDot.setAttribute('cx', cx.toFixed(1));
+                activeDot.setAttribute('cy', cy.toFixed(1));
+                activeDot.removeAttribute('hidden');
+
+                const tipHead = document.createElement('div');
+                tipHead.className = 'kerala-tooltip-date';
+                tipHead.textContent = `${p.date} · per ${unit.label}`;
+
+                const rows = [
+                    ['24K', p.k24],
+                    ['22K', p.k22],
+                    ['21K', p.k21],
+                    ['18K', p.k18]
+                ].map(([label, val]) => {
+                    const row = document.createElement('div');
+                    row.className = label === `${karatKey}K` ? 'kerala-tooltip-row is-active' : 'kerala-tooltip-row';
+                    const kSpan = document.createElement('span');
+                    kSpan.textContent = label;
+                    const vSpan = document.createElement('strong');
+                    vSpan.textContent = fmtInr(val);
+                    row.append(kSpan, vSpan);
+                    return row;
+                });
+
+                const maRows = [];
+                if (p.ma7 !== null) maRows.push(['MA7', p.ma7, 'is-ma7']);
+                if (p.ma30 !== null) maRows.push(['MA30', p.ma30, 'is-ma30']);
+                if (p.ma180 !== null) maRows.push(['MA180', p.ma180, 'is-ma180']);
+                const extraRows = maRows.map(([label, val, cls]) => {
+                    const row = document.createElement('div');
+                    row.className = `kerala-tooltip-row ${cls}`;
+                    const kSpan = document.createElement('span');
+                    kSpan.textContent = label;
+                    const vSpan = document.createElement('strong');
+                    vSpan.textContent = fmtInr(val);
+                    row.append(kSpan, vSpan);
+                    return row;
+                });
+
+                tooltip.replaceChildren(tipHead, ...rows, ...extraRows);
+                tooltip.hidden = false;
+
+                const pctX = (cx / W) * 100;
+                const pctY = (cy / H) * 100;
+                tooltip.style.left = pctX > 65 ? 'auto' : `calc(${pctX.toFixed(1)}% + 12px)`;
+                tooltip.style.right = pctX > 65 ? `calc(${(100 - pctX).toFixed(1)}% + 12px)` : 'auto';
+                tooltip.style.top = `${Math.min(Math.max(pctY - 12, 6), 62).toFixed(1)}%`;
+            }
+
+            svg.addEventListener('pointermove', e => {
+                const rect = svg.getBoundingClientRect();
+                if (!rect.width) return;
+                const svgX = ((e.clientX - rect.left) / rect.width) * W;
+                let nearest = 0;
+                let bestDist = Infinity;
+                for (let i = 0; i < points.length; i++) {
+                    const dist = Math.abs(toX(i) - svgX);
+                    if (dist < bestDist) {
+                        bestDist = dist;
+                        nearest = i;
+                    }
+                }
+                showPoint(nearest);
+            });
+
+            svg.addEventListener('pointerleave', () => {
+                tooltip.hidden = true;
+                crosshair.setAttribute('hidden', '');
+                activeDot.setAttribute('hidden', '');
+            });
+
+            stage.append(svg, tooltip);
+            wrap.appendChild(stage);
             chartWrap.replaceChildren(wrap);
         }
 
