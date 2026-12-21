@@ -8,35 +8,27 @@
                         {% include currency-select.html container="remitFromSelect" id="remitFromName" label="From" value="BHD" %}
                         {% include currency-select.html container="remitToSelect" id="remitToName" label="To" value="INR" %}
                     </div>
-                    <div class="form-row">
-                        <div class="field">
-                            <label class="field-label" for="remitAmount">Amount to send</label>
-                            <input type="number" id="remitAmount" class="input" min="0" step="any" value="100">
-                        </div>
-                        <div class="field">
-                            <label class="field-label" for="remitCustomRate">Custom bank rate (optional)</label>
-                            <input type="number" id="remitCustomRate" class="input" min="0" step="0.0001" placeholder="Auto (mid-market − spread)">
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="field">
-                            <label class="field-label" for="remitSpread">Bank spread (%)</label>
-                            <input type="number" id="remitSpread" class="input" min="0" max="50" step="0.05" value="0.5">
-                        </div>
-                        <div class="field">
-                            <label class="field-label" for="remitFee">Transfer fee</label>
-                            <input type="number" id="remitFee" class="input" min="0" step="any" value="0">
-                        </div>
+                    <div class="field">
+                        <label class="field-label" for="remitAmount">Amount to send</label>
+                        <input type="number" id="remitAmount" class="input" min="0" step="any" value="400">
                     </div>
                 </div>
 
+                <div class="remit-apps-box">
+                    <div class="remit-apps-head">
+                        <span class="result-label">Compare transfer apps (bank rate &amp; fee)</span>
+                        <button type="button" class="btn btn--outline remit-add-btn" id="remitAddAppBtn">+ Add app</button>
+                    </div>
+                    <div class="remit-apps-list" id="remitAppsList"></div>
+                </div>
+
                 <div class="result-box">
-                    <span class="result-label">Net amount received</span>
+                    <span class="result-label" id="remitBestLabel">Best option</span>
                     <div class="result-value" id="remitNetReceived">0.000</div>
                     <div class="result-breakdown result-breakdown--3">
                         <div><span class="result-label">Mid-market rate</span><span id="remitMidRate">—</span></div>
-                        <div><span class="result-label">Effective rate</span><span id="remitEffRate">—</span></div>
-                        <div><span class="result-label">Fee + spread cost</span><span id="remitCost">0.000</span></div>
+                        <div><span class="result-label">Advantage vs 2nd</span><span id="remitAdvantage">—</span></div>
+                        <div><span class="result-label">Best app fee</span><span id="remitBestFee">0.000</span></div>
                     </div>
                 </div>
                 <p class="gold-status" id="remitStatus">Fetching live exchange rate…</p>

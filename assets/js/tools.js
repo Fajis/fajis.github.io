@@ -1195,46 +1195,190 @@
         const tool = $('#remitTool');
         if (!tool) return;
 
+        const REMIT_APPS_KEY = 'pishukkan_remit_apps';
+        const REMIT_STATE_KEY = 'pishukkan_remit_state';
         const fromInput = $('#remitFromName');
         const toInput = $('#remitToName');
         const amountInput = $('#remitAmount');
-        const spreadInput = $('#remitSpread');
-        const feeInput = $('#remitFee');
-        const customRateInput = $('#remitCustomRate');
+        const appsList = $('#remitAppsList');
+        const addBtn = $('#remitAddAppBtn');
+        const bestLabelEl = $('#remitBestLabel');
         const netEl = $('#remitNetReceived');
         const midEl = $('#remitMidRate');
-        const effEl = $('#remitEffRate');
-        const costEl = $('#remitCost');
+        const advEl = $('#remitAdvantage');
+        const feeEl = $('#remitBestFee');
         const statusEl = $('#remitStatus');
 
         let midRate = null;
         let fromCode = 'BHD';
         let toCode = 'INR';
+        let apps = [
+            { name: '', rate: '', fee: '0' },
+            { name: '', rate: '', fee: '0' }
+        ];
 
-        function renderRemit() {
+        try {
+            const saved = JSON.parse(storage.get(REMIT_APPS_KEY) || 'null');
+            if (Array.isArray(saved) && saved.length > 0) {
+                apps = saved.map(item => ({
+                    name: String(item.name || ''),
+                    rate: item.rate !== undefined ? String(item.rate) : '',
+                    fee: item.fee !== undefined ? String(item.fee) : '0'
+                }));
+            }
+        } catch { /* ignore invalid saved apps */ }
+
+        function saveApps() {
+            storage.set(REMIT_APPS_KEY, JSON.stringify(apps));
+        }
+
+        function saveRemitState() {
+            storage.set(REMIT_STATE_KEY, JSON.stringify({
+                from: fromInput.value,
+                to: toInput.value,
+                amount: amountInput.value
+            }));
+        }
+
+        try {
+            const savedState = JSON.parse(storage.get(REMIT_STATE_KEY) || 'null');
+            if (savedState) {
+                if (savedState.from && CURRENCIES.some(c => c.code === savedState.from)) fromInput.value = savedState.from;
+                if (savedState.to && CURRENCIES.some(c => c.code === savedState.to)) toInput.value = savedState.to;
+                if (savedState.amount !== undefined) amountInput.value = savedState.amount;
+            }
+        } catch { /* ignore invalid saved state */ }
+
+        function computeAppResult(app, amount) {
+            const customRate = Math.max(parseFloat(app.rate) || 0, 0);
+            const fee = Math.max(parseFloat(app.fee) || 0, 0);
+            const effRate = customRate > 0 ? customRate : (midRate || 0);
+            const netSend = Math.max(amount - fee, 0);
+            return { effRate, fee, netReceived: netSend * effRate };
+        }
+
+        function updateSummary() {
             const amount = Math.max(parseFloat(amountInput.value) || 0, 0);
-            const spread = Math.min(Math.max(parseFloat(spreadInput.value) || 0, 0), 50);
-            const fee = Math.max(parseFloat(feeInput.value) || 0, 0);
-            const customRate = customRateInput ? Math.max(parseFloat(customRateInput.value) || 0, 0) : 0;
+            const results = apps.map((app, idx) => ({
+                idx,
+                name: app.name.trim() || `App ${idx + 1}`,
+                ...computeAppResult(app, amount)
+            }));
 
-            if (midRate === null && !(customRate > 0)) {
+            const sorted = [...results].sort((a, b) => b.netReceived - a.netReceived);
+            const best = sorted[0];
+            const second = sorted[1];
+
+            $$('.remit-app-row', appsList).forEach((row, idx) => {
+                const res = results[idx];
+                const isBest = best && res.idx === best.idx && res.netReceived > 0;
+                row.classList.toggle('is-best', Boolean(isBest));
+                const outEl = $('.remit-app-out strong', row);
+                const tagEl = $('.remit-app-out .result-label', row);
+                if (outEl) outEl.textContent = `${formatCurrency(res.netReceived)} ${toCode}`;
+                if (tagEl) tagEl.textContent = isBest ? 'Best net received' : 'Net received';
+            });
+
+            midEl.textContent = midRate !== null ? `1 ${fromCode} = ${midRate.toFixed(4)} ${toCode}` : '—';
+            if (!best || best.netReceived <= 0) {
+                bestLabelEl.textContent = 'Best option';
                 netEl.textContent = `0.000 ${toCode}`;
-                midEl.textContent = '—';
-                effEl.textContent = '—';
-                costEl.textContent = `0.000 ${toCode}`;
+                advEl.textContent = '—';
+                feeEl.textContent = `0.000 ${fromCode}`;
                 return;
             }
 
-            const effRate = customRate > 0 ? customRate : midRate * (1 - spread / 100);
-            const netSend = Math.max(amount - fee, 0);
-            const netReceived = netSend * effRate;
-            const referenceTotal = midRate !== null ? amount * midRate : netReceived;
-            const totalCost = Math.max(referenceTotal - netReceived, 0);
+            bestLabelEl.textContent = `Best: ${best.name}`;
+            netEl.textContent = `${formatCurrency(best.netReceived)} ${toCode}`;
+            advEl.textContent = second ? `+${formatCurrency(best.netReceived - second.netReceived)} ${toCode}` : '—';
+            feeEl.textContent = `${formatCurrency(best.fee)} ${fromCode}`;
+        }
 
-            netEl.textContent = `${formatCurrency(netReceived)} ${toCode}`;
-            midEl.textContent = midRate !== null ? `1 ${fromCode} = ${midRate.toFixed(4)} ${toCode}` : '—';
-            effEl.textContent = `1 ${fromCode} = ${effRate.toFixed(4)} ${toCode}`;
-            costEl.textContent = `${formatCurrency(totalCost)} ${toCode}`;
+        function renderApps() {
+            const rows = apps.map((app, idx) => {
+                const row = document.createElement('div');
+                row.className = 'remit-app-row';
+
+                const makeField = (labelText, type, val, placeholder, step, onInput) => {
+                    const wrap = document.createElement('div');
+                    wrap.className = 'field';
+                    const lbl = document.createElement('label');
+                    lbl.className = 'field-label';
+                    lbl.textContent = labelText;
+                    const inp = document.createElement('input');
+                    inp.type = type;
+                    inp.className = 'input';
+                    inp.value = val;
+                    if (placeholder) inp.placeholder = placeholder;
+                    if (type === 'number') {
+                        inp.min = '0';
+                        inp.step = step;
+                    }
+                    inp.addEventListener('input', () => {
+                        onInput(inp.value);
+                        saveApps();
+                        updateSummary();
+                    });
+                    wrap.append(lbl, inp);
+                    return wrap;
+                };
+
+                const nameField = makeField('App / Bank', 'text', app.name, 'e.g. STC Pay, Beyon Money, TapTap Send', '', v => {
+                    apps[idx].name = v;
+                });
+                const rateField = makeField(`Bank rate (${toCode})`, 'number', app.rate, midRate ? midRate.toFixed(4) : 'Mid-market', '0.0001', v => {
+                    apps[idx].rate = v;
+                });
+                const feeField = makeField(`Fee (${fromCode})`, 'number', app.fee, '0', 'any', v => {
+                    apps[idx].fee = v;
+                });
+
+                const out = document.createElement('div');
+                out.className = 'remit-app-out';
+                const outLabel = document.createElement('span');
+                outLabel.className = 'result-label';
+                outLabel.textContent = 'Net received';
+                const outVal = document.createElement('strong');
+                outVal.textContent = `0.000 ${toCode}`;
+                out.append(outLabel, outVal);
+
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.className = 'remit-remove-btn';
+                removeBtn.setAttribute('aria-label', 'Remove app');
+                removeBtn.title = 'Remove app';
+                removeBtn.disabled = apps.length <= 1;
+                const svgNs = 'http://www.w3.org/2000/svg';
+                const xIcon = document.createElementNS(svgNs, 'svg');
+                xIcon.setAttribute('width', '14');
+                xIcon.setAttribute('height', '14');
+                xIcon.setAttribute('viewBox', '0 0 24 24');
+                xIcon.setAttribute('fill', 'none');
+                xIcon.setAttribute('stroke', 'currentColor');
+                xIcon.setAttribute('stroke-width', '2.2');
+                xIcon.setAttribute('stroke-linecap', 'round');
+                xIcon.setAttribute('aria-hidden', 'true');
+                const l1 = document.createElementNS(svgNs, 'line');
+                l1.setAttribute('x1', '18'); l1.setAttribute('y1', '6');
+                l1.setAttribute('x2', '6'); l1.setAttribute('y2', '18');
+                const l2 = document.createElementNS(svgNs, 'line');
+                l2.setAttribute('x1', '6'); l2.setAttribute('y1', '6');
+                l2.setAttribute('x2', '18'); l2.setAttribute('y2', '18');
+                xIcon.append(l1, l2);
+                removeBtn.appendChild(xIcon);
+                removeBtn.addEventListener('click', () => {
+                    if (apps.length <= 1) return;
+                    apps.splice(idx, 1);
+                    saveApps();
+                    renderApps();
+                });
+
+                row.append(nameField, rateField, feeField, out, removeBtn);
+                return row;
+            });
+
+            appsList.replaceChildren(...rows);
+            updateSummary();
         }
 
         async function loadRemitRate() {
@@ -1251,14 +1395,18 @@
                 midRate = null;
                 statusEl.textContent = 'Could not load live exchange rate.';
             }
-            renderRemit();
+            renderApps();
         }
 
-        initCurrencyPicker($('#remitFromSelect'), () => loadRemitRate());
-        initCurrencyPicker($('#remitToSelect'), () => loadRemitRate());
-        [amountInput, spreadInput, feeInput, customRateInput].forEach(el => {
-            if (el) el.addEventListener('input', renderRemit);
+        initCurrencyPicker($('#remitFromSelect'), () => { saveRemitState(); loadRemitRate(); });
+        initCurrencyPicker($('#remitToSelect'), () => { saveRemitState(); loadRemitRate(); });
+        amountInput.addEventListener('input', () => { saveRemitState(); updateSummary(); });
+        addBtn.addEventListener('click', () => {
+            apps.push({ name: '', rate: '', fee: '0' });
+            saveApps();
+            renderApps();
         });
+        renderApps();
         tool.addEventListener('tool:open', loadRemitRate);
     }
 
