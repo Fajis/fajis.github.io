@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import html as html_lib
 import json
 import os
 import re
@@ -13,6 +14,7 @@ from datetime import datetime, timezone, timedelta
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT_PATH = os.path.join(ROOT, "assets", "data", "kerala-gold.json")
 PONN_URL = "https://ponn.in/kerala_gold_rate_today.json"
+GOODRETURNS_URL = "https://www.goodreturns.in/gold-rates/kerala.html"
 KERALAGOLD_URL = "https://www.keralagold.com/"
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -20,7 +22,12 @@ IST = timezone(timedelta(hours=5, minutes=30))
 def fetch_text(url: str, timeout: int = 15) -> str:
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "Mozilla/5.0 (compatible; KeralaGoldUpdater/1.0)"},
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            )
+        },
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="replace")
@@ -46,6 +53,34 @@ def fetch_from_ponn() -> dict | None:
             }
     except Exception as exc:
         print(f"ponn.in fetch failed: {exc}", file=sys.stderr)
+    return None
+
+
+def fetch_from_goodreturns() -> dict | None:
+    try:
+        raw = html_lib.unescape(fetch_text(GOODRETURNS_URL))
+        k24_m = re.search(r"₹\s*([\d,]+)\s*</strong>\s*per gram for 24 karat", raw, re.I)
+        k22_m = re.search(r"₹\s*([\d,]+)\s*</strong>\s*per gram for 22 karat", raw, re.I)
+        k18_m = re.search(r"₹\s*([\d,]+)\s*</strong>\s*per gram for 18 karat", raw, re.I)
+        if not (k24_m and k22_m and k18_m):
+            return None
+        k24_g = int(k24_m.group(1).replace(",", ""))
+        k22_g = int(k22_m.group(1).replace(",", ""))
+        k18_g = int(k18_m.group(1).replace(",", ""))
+        if k22_g <= 1000 or k24_g <= 1000:
+            return None
+        return {
+            "rate_date": datetime.now(IST).strftime("%Y-%m-%d"),
+            "updated_at": datetime.now(IST).isoformat(timespec="seconds"),
+            "source": "goodreturns.in",
+            "rates": {
+                "k24": {"per_gram": k24_g, "per_pavan": k24_g * 8},
+                "k22": {"per_gram": k22_g, "per_pavan": k22_g * 8},
+                "k18": {"per_gram": k18_g, "per_pavan": k18_g * 8},
+            },
+        }
+    except Exception as exc:
+        print(f"goodreturns.in fetch failed: {exc}", file=sys.stderr)
     return None
 
 
@@ -78,7 +113,7 @@ def fetch_from_keralagold() -> dict | None:
 
 
 def main() -> int:
-    latest = fetch_from_ponn() or fetch_from_keralagold()
+    latest = fetch_from_ponn() or fetch_from_goodreturns() or fetch_from_keralagold()
     if not latest:
         print("All sources failed; keeping existing file.", file=sys.stderr)
         return 1

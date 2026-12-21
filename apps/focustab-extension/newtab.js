@@ -1033,22 +1033,29 @@
     }
 
     if (state.goldMode === 'kerala' && (force || !state.keralaGoldCache || now - state.keralaGoldCache.ts >= 300000)) {
-      const keralaSources = [
-        'https://fajis.is-a.dev/assets/data/kerala-gold.json',
-        'https://ponn.in/kerala_gold_rate_today.json'
-      ];
-      for (const url of keralaSources) {
+      const todayIst = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+      let chosen = null;
+      try {
+        const res = await fetch(`https://fajis.is-a.dev/assets/data/kerala-gold.json?t=${now}`);
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.rates) chosen = json;
+        }
+      } catch { /* try fallback */ }
+
+      if (!chosen || chosen.rate_date !== todayIst) {
         try {
-          const res = await fetch(url);
+          const res = await fetch('https://ponn.in/kerala_gold_rate_today.json');
           if (res.ok) {
             const json = await res.json();
-            if (json && json.rates) {
-              state.keralaGoldCache = { ts: now, rates: json.rates };
-              saveState();
-              break;
-            }
+            if (json && json.rates) chosen = json;
           }
-        } catch { /* try next source */ }
+        } catch { /* keep chosen if any */ }
+      }
+
+      if (chosen && chosen.rates) {
+        state.keralaGoldCache = { ts: now, rates: chosen.rates };
+        saveState();
       }
     }
     renderFxAndGold();

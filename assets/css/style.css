@@ -1809,14 +1809,6 @@ textarea.input {
     stroke-width: 2;
 }
 
-.kerala-chart-note {
-    margin-top: 8px;
-    color: var(--subtle);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    text-align: center;
-}
-
 .gold-jewellery-box {
     margin-top: 32px;
     border: 1px solid var(--line-strong);

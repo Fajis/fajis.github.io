@@ -2,7 +2,7 @@ name: Update Kerala Gold Rates
 
 on:
   schedule:
-    - cron: '0 4,10 * * *'
+    - cron: '30 4,10 * * *'
   workflow_dispatch:
 
 permissions:

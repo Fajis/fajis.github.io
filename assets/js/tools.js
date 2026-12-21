@@ -777,12 +777,6 @@
             });
 
             wrap.appendChild(svg);
-            if (points.length === 1) {
-                const note = document.createElement('p');
-                note.className = 'kerala-chart-note';
-                note.textContent = 'Day 1 recorded — daily snapshots append automatically via GitHub Actions.';
-                wrap.appendChild(note);
-            }
             chartWrap.replaceChildren(wrap);
         }
 
@@ -838,10 +832,17 @@
 
             try {
                 if (goldMode === 'kerala') {
-                    const keralaData = await fetch(KERALA_GOLD_URL)
+                    const todayIst = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+                    const keralaData = await fetch(`${KERALA_GOLD_URL}?t=${Date.now()}`)
                         .then(r => (r.ok ? r.json() : null))
                         .catch(() => null)
-                        .then(data => (data && data.rates ? data : fetch(KERALA_GOLD_FALLBACK_URL).then(r => (r.ok ? r.json() : null)).catch(() => null)));
+                        .then(async local => {
+                            if (local && local.rates && local.rate_date === todayIst) return local;
+                            const live = await fetch(KERALA_GOLD_FALLBACK_URL)
+                                .then(r => (r.ok ? r.json() : null))
+                                .catch(() => null);
+                            return (live && live.rates) ? live : local;
+                        });
 
                     if (keralaData && keralaData.rates) {
                         lastCurrency = 'INR';
