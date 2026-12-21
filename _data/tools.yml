@@ -2,19 +2,46 @@
 # (_includes/tool-calculator.html); `calculate` names the function in
 # assets/js/tools.js. Every calculator also gets Years + Months fields
 # named <tenure>Years and <tenure>Months.
-- id: emiTool
-  code: EMI
-  name: EMI Calculator
-  summary: Find your monthly loan payment
-  calculate: emi
-  fields:
-    - { id: loanAmount, label: Loan amount ($), step: "1000" }
-    - { id: interestRate, label: Interest rate (% per year), step: "0.1" }
-  tenure: loanTenure
-  result: { id: monthlyEMI, label: Monthly payment }
+
+# Live & Personal Finance
+- id: goldTool
+  code: GLD
+  name: Gold Price
+  summary: Live Kerala & global gold charts, rates, and jewellery estimator
+  custom: gold
+  result: { id: goldPrimaryPrice, label: 24K gold per gram }
   breakdown:
-    - { id: totalInterest, label: Total interest }
-    - { id: totalPayment, label: Total you pay }
+    - { id: goldPrice22k, label: 22K per gram }
+    - { id: goldPerOunce, label: Spot per troy oz }
+
+- id: remitTool
+  code: RMT
+  name: Remittance Converter
+  summary: Compare transfer apps by bank rate and fee
+  custom: remit
+
+- id: budgetTool
+  code: BGT
+  name: Budget Planner
+  summary: Track income and spending in two currencies
+  custom: budget
+  result: { id: totalSavings, label: Left over each month }
+  breakdown:
+    - { id: totalIncome, label: Total income }
+    - { id: totalExpenses, label: Total spending }
+
+- id: zakatTool
+  code: ZKT
+  name: Zakat Calculator
+  summary: Live 85g gold Nisab check and annual 2.5% Zakat calculation
+  custom: zakat
+
+# Savings & Investments
+- id: fdTool
+  code: FDR
+  name: FD / RD Calculator
+  summary: Fixed and Recurring Deposit maturity with monthly or quarterly compounding
+  custom: fd
 
 - id: sipTool
   code: SIP
@@ -56,6 +83,21 @@
   tenure: goalTenure
   result: { id: goalSIP, label: Save this much each month }
 
+# Loans
+- id: emiTool
+  code: EMI
+  name: EMI Calculator
+  summary: Find your monthly loan payment
+  calculate: emi
+  fields:
+    - { id: loanAmount, label: Loan amount ($), step: "1000" }
+    - { id: interestRate, label: Interest rate (% per year), step: "0.1" }
+  tenure: loanTenure
+  result: { id: monthlyEMI, label: Monthly payment }
+  breakdown:
+    - { id: totalInterest, label: Total interest }
+    - { id: totalPayment, label: Total you pay }
+
 - id: affordTool
   code: AFF
   name: Affordability
@@ -70,43 +112,3 @@
   breakdown:
     - { id: affordInterest, label: Total interest }
     - { id: affordTotal, label: Total you pay }
-
-# The budget planner has its own markup (_includes/tool-budget.html)
-- id: budgetTool
-  code: BGT
-  name: Budget Planner
-  summary: Track income and spending in two currencies
-  custom: budget
-  result: { id: totalSavings, label: Left over each month }
-  breakdown:
-    - { id: totalIncome, label: Total income }
-    - { id: totalExpenses, label: Total spending }
-
-# The gold price tracker has its own markup (_includes/tool-gold.html)
-- id: goldTool
-  code: GLD
-  name: Gold Price
-  summary: Live gold chart and rates by country, currency, and weight unit
-  custom: gold
-  result: { id: goldPrimaryPrice, label: 24K gold per gram }
-  breakdown:
-    - { id: goldPrice22k, label: 22K per gram }
-    - { id: goldPerOunce, label: Spot per troy oz }
-
-- id: zakatTool
-  code: ZKT
-  name: Zakat Calculator
-  summary: Live 85g gold Nisab check and annual 2.5% Zakat calculation
-  custom: zakat
-
-- id: remitTool
-  code: RMT
-  name: Remittance Converter
-  summary: Live BHD, AED, SAR to INR converter with bank spread and transfer fee
-  custom: remit
-
-- id: fdTool
-  code: FDR
-  name: FD / RD Calculator
-  summary: Fixed and Recurring Deposit maturity with monthly or quarterly compounding
-  custom: fd
