@@ -3130,3 +3130,40 @@ kbd {
         transition: none;
     }
 }
+
+/* Kerala chart period switch */
+.kerala-range {
+    display: inline-flex;
+    gap: 4px;
+    align-self: flex-start;
+    margin-bottom: 10px;
+    padding: 3px;
+    border: 1px solid var(--line, #2a2a2a);
+    border-radius: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+.kerala-range-btn {
+    padding: 4px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--subtle);
+    font: inherit;
+    cursor: pointer;
+}
+
+.kerala-range-btn:hover { color: var(--fg, #ededed); }
+
+.kerala-range-btn.is-active {
+    background: var(--accent);
+    color: #0a0a0a;
+    font-weight: 600;
+}
+
+/* SVG elements ignore the hidden attribute by default: keep the hover marks hidden until used */
+.kerala-crosshair[hidden],
+.kerala-dot-active[hidden] {
+    display: none;
+}

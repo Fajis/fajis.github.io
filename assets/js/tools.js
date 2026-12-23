@@ -35,6 +35,7 @@
     const GOLD_UNIT_STORAGE_KEY = 'pishukkan_gold_unit';
     const GOLD_KARAT_STORAGE_KEY = 'pishukkan_gold_karat';
     const GOLD_MODE_STORAGE_KEY = 'pishukkan_gold_mode';
+    const GOLD_RANGE_STORAGE_KEY = 'pishukkan_gold_range';
     const GOLD_JEWEL_STORAGE_KEY = 'pishukkan_gold_jewellery';
     const GOLD_SPOT_URL = 'https://api.gold-api.com/price/XAU';
     const KERALA_GOLD_URL = '/assets/data/kerala-gold.json';
@@ -526,6 +527,7 @@
         let lastFxRate = null;
         let lastCurrency = 'USD';
         let lastKeralaData = null;
+        let keralaRange = ['daily', 'monthly', 'yearly'].includes(storage.get(GOLD_RANGE_STORAGE_KEY)) ? storage.get(GOLD_RANGE_STORAGE_KEY) : 'daily';
 
         function renderJewelleryEstimate(perGramMap, fmt) {
             if (!jewelGramsInput) return;
@@ -683,7 +685,7 @@
             const unit = GOLD_UNITS[unitKey];
             const karatKey = karatSelect && ['24', '22', '21', '18'].includes(karatSelect.value) ? karatSelect.value : '24';
             const history = (lastKeralaData && Array.isArray(lastKeralaData.history)) ? lastKeralaData.history : [];
-            const chartKey = `kerala:${unitKey}:${karatKey}:${history.length}:${lastKeralaData?.rate_date || ''}`;
+            const chartKey = `kerala:${keralaRange}:${unitKey}:${karatKey}:${history.length}:${lastKeralaData?.rate_date || ''}`;
             if (lastChartKey === chartKey && chartWrap.childElementCount > 0) return;
             lastChartKey = chartKey;
 
@@ -705,7 +707,50 @@
                 return;
             }
 
-            const points = history.map(item => {
+            // Daily shows every entry; monthly/yearly average the entries inside each month/year.
+            const aggregate = rows => {
+                if (keralaRange === 'daily') return rows.map(r => ({ ...r, label: String(r.date).slice(5) }));
+                const len = keralaRange === 'monthly' ? 7 : 4;
+                const groups = new Map();
+                rows.forEach(r => {
+                    const key = String(r.date).slice(0, len);
+                    if (!groups.has(key)) groups.set(key, []);
+                    groups.get(key).push(r);
+                });
+                const avg = (list, field) => {
+                    const vals = list.map(r => Number(r[field])).filter(v => Number.isFinite(v) && v > 0);
+                    return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : undefined;
+                };
+                return Array.from(groups.entries()).sort((x, y) => (x[0] < y[0] ? -1 : 1)).map(([key, list]) => ({
+                    date: key,
+                    label: keralaRange === 'monthly' ? key.slice(2) : key,
+                    k24_gram: avg(list, 'k24_gram'),
+                    k22_gram: avg(list, 'k22_gram'),
+                    k22_pavan: avg(list, 'k22_pavan'),
+                    k18_gram: avg(list, 'k18_gram')
+                }));
+            };
+            const periodSuffix = keralaRange === 'daily' ? 'd' : (keralaRange === 'monthly' ? 'mo' : 'y');
+            const rangeBar = document.createElement('div');
+            rangeBar.className = 'kerala-range';
+            rangeBar.setAttribute('role', 'group');
+            rangeBar.setAttribute('aria-label', 'Chart period');
+            [['daily', 'Daily'], ['monthly', 'Monthly'], ['yearly', 'Yearly']].forEach(([key, text]) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'kerala-range-btn' + (key === keralaRange ? ' is-active' : '');
+                btn.textContent = text;
+                btn.setAttribute('aria-pressed', key === keralaRange ? 'true' : 'false');
+                btn.addEventListener('click', () => {
+                    if (key === keralaRange) return;
+                    keralaRange = key;
+                    storage.set(GOLD_RANGE_STORAGE_KEY, key);
+                    renderKeralaChart();
+                });
+                rangeBar.appendChild(btn);
+            });
+
+            const points = aggregate(history).map(item => {
                 const k24g = Number(item.k24_gram) || 0;
                 const k22g = Number(item.k22_gram) || 0;
                 const k18g = typeof item.k18_gram === 'number' ? item.k18_gram : Math.round(k24g * (18 / 24));
@@ -716,7 +761,7 @@
                 const k21 = k24g * (21 / 24) * unit.grams;
                 const k18 = k18g * unit.grams;
                 const byKarat = { '24': k24, '22': k22, '21': k21, '18': k18 };
-                return { date: item.date, val: byKarat[karatKey] ?? k22, k24, k22, k21, k18 };
+                return { date: item.date, label: item.label, val: byKarat[karatKey] ?? k22, k24, k22, k21, k18 };
             });
 
             const movingAvg = (idx, windowSize) => {
@@ -738,7 +783,7 @@
             const latest = points[points.length - 1];
             const pctChg = first.val > 0 ? ((latest.val - first.val) / first.val) * 100 : 0;
             const chgSign = pctChg >= 0 ? '+' : '';
-            meta.textContent = `High ₹${Math.round(maxVal).toLocaleString('en-IN')} · Low ₹${Math.round(minVal).toLocaleString('en-IN')} · ${chgSign}${pctChg.toFixed(1)}% (${points.length}d)`;
+            meta.textContent = `High ₹${Math.round(maxVal).toLocaleString('en-IN')} · Low ₹${Math.round(minVal).toLocaleString('en-IN')} · ${chgSign}${pctChg.toFixed(1)}% (${points.length}${periodSuffix})`;
             const legend = document.createElement('div');
             legend.className = 'kerala-chart-legend';
             const addLegendItem = (label, cls) => {
@@ -757,6 +802,7 @@
             headRight.append(legend, meta);
             head.append(title, headRight);
             wrap.appendChild(head);
+            wrap.appendChild(rangeBar);
 
             const W = 920;
             const H = 380;
@@ -860,7 +906,7 @@
                     xLabel.setAttribute('y', H - 10);
                     xLabel.setAttribute('text-anchor', 'middle');
                     xLabel.setAttribute('class', 'kerala-axis-label');
-                    xLabel.textContent = p.date.slice(5);
+                    xLabel.textContent = p.label || p.date.slice(5);
                     svg.appendChild(xLabel);
                 }
             });
@@ -895,7 +941,7 @@
 
                 const tipHead = document.createElement('div');
                 tipHead.className = 'kerala-tooltip-date';
-                tipHead.textContent = `${p.date} · per ${unit.label}`;
+                tipHead.textContent = `${p.date}${keralaRange === 'daily' ? '' : ' (avg)'} · per ${unit.label}`;
 
                 const rows = [
                     ['24K', p.k24],
@@ -1026,7 +1072,24 @@
                             const live = await fetch(KERALA_GOLD_FALLBACK_URL)
                                 .then(r => (r.ok ? r.json() : null))
                                 .catch(() => null);
-                            return (live && live.rates) ? live : local;
+                            if (!(live && live.rates)) return local;
+                            // The live feed has no history: keep our saved history and add the live day to it.
+                            const history = Array.isArray(local && local.history) ? local.history.slice() : [];
+                            const liveDate = live.rate_date || todayIst;
+                            const k24 = live.rates.k24 && live.rates.k24.per_gram;
+                            const k22 = live.rates.k22 && live.rates.k22.per_gram;
+                            const k18 = live.rates.k18 && live.rates.k18.per_gram;
+                            if (k24 && k22 && !history.some(h => h.date === liveDate)) {
+                                history.push({
+                                    date: liveDate,
+                                    k24_gram: k24,
+                                    k22_gram: k22,
+                                    k22_pavan: (live.rates.k22 && live.rates.k22.per_pavan) || k22 * 8,
+                                    k18_gram: k18 || Math.round(k24 * 18 / 24)
+                                });
+                                history.sort((x, y) => (x.date < y.date ? -1 : 1));
+                            }
+                            return { ...live, history };
                         });
 
                     if (keralaData && keralaData.rates) {
