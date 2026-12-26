@@ -1,0 +1,26 @@
+Horizon turns your new tab into a calm, useful dashboard: a big clock, a daily goal, and the numbers you actually check, over a beautiful background.
+
+WHAT YOU GET
+• Realtime clock (12/24-hour), greeting with your name, date with Hijri calendar
+• Today's Goal: one focus task, tick it off or clear it
+• Weather for your city (Open-Meteo, no account needed)
+• Prayer times with a live countdown to the next prayer (Aladhan, several calculation methods)
+• Currency converter: 27 currencies (USD, EUR, GBP, AED, SAR, INR, PKR and more)
+• Gold price: Global spot in any supported currency, plus Kerala retail rates in INR (24K/22K/18K, per gram, pavan, tola, oz, kg)
+• Crypto: top 10 coins (BTC, ETH, BNB, SOL, XRP, TON, ADA, DOGE, AVAX, LTC)
+• Quick Links and a search bar with Google, DuckDuckGo, ChatGPT and YouTube
+• Daily inspirational quotes
+
+BEAUTIFUL BACKGROUNDS
+• Daily high-resolution Wikimedia Commons photos: landscapes, mountains, lakes, forests, sunsets, beaches, waterfalls
+• Six animated scenes: Alpine Aurora, Desert Dusk, Midnight Ocean, Emerald Valley, Cosmic Nebula, Obsidian Minimal
+• Choose your transition: soft wipe, circle, slide, blur or fade
+• Upload your own photo, favourite wallpapers, dim and blur controls
+
+YOU'RE IN CONTROL
+• Show or hide any widget, reorder the pills, switch themes in one click
+• Settings are stored locally in your browser
+
+PRIVACY
+No account, no ads, no analytics, no tracking. Your name, goal and links never leave your device. Only anonymous requests go to public data services (weather, prayer times, rates, wallpapers, Kerala gold file hosted on fajis.is-a.dev with ponn.in as fallback) and never include personal data.
+Privacy policy: https://fajis.is-a.dev/apps/focustab-extension/privacy.html
