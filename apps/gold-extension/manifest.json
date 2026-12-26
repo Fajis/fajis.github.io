@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Gold Price Tracker",
   "version": "1.0.0",
-  "description": "Live gold prices by country, currency, unit (gram, pavan, tola, oz, kg), and karat with target price alerts.",
+  "description": "Live gold prices by country and currency, in your choice of unit and karat, with target price alerts.",
   "permissions": [
     "storage",
     "alarms",

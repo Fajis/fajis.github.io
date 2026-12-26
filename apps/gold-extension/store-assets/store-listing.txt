@@ -1,0 +1,39 @@
+NAME
+Gold Price Tracker
+
+SUMMARY (max 132 chars)
+Live gold prices by country and currency, in your choice of unit and karat, with target price alerts.
+
+CATEGORY
+Productivity (or Shopping / Finance if offered)
+
+DESCRIPTION
+Gold Price Tracker shows live gold prices in your own currency and unit, right from the toolbar.
+
+WHAT YOU GET
+• Live spot price converted to your country's currency
+• Switch units with one tap: gram, pavan, tola, troy ounce or kilogram
+• 24K, 22K, 21K and 18K prices at a glance
+• Sell estimate: enter your dealer's discount to see the price you would actually get
+• Portfolio check: enter your holdings and break-even price to see payout and profit or loss
+• Price alerts: pick a karat and a target price and get a notification when gold crosses it
+• Clean dark popup, no sign-up
+
+HOW IT WORKS
+Prices are calculated from the live gold spot price and current exchange rates. Rates refresh while the popup is open, and a background check runs every minute for alerts.
+
+PRIVACY
+No account, no ads, no analytics, no tracking. Your settings, holdings and alert targets stay in your browser. The extension only requests public price data, and never sends personal information.
+Privacy policy: https://fajis.is-a.dev/apps/gold-extension/privacy.html
+
+SINGLE PURPOSE
+Shows live gold prices in the user's chosen currency, unit and karat, and notifies the user when a price target they set is reached.
+
+PERMISSION JUSTIFICATIONS
+storage: Saves the user's currency, unit, karat, sell discount, holdings, break-even and alert settings locally, and caches the latest price for fast loading.
+alarms: Schedules a periodic background check of the gold price so price alerts can fire while the popup is closed.
+notifications: Shows a notification when the gold price reaches the target price the user set.
+Host permissions: Fetches public data only, directly from the browser: the live gold spot price (api.gold-api.com) and USD exchange rates (www.floatrates.com, with open.er-api.com as a fallback). No personal data is sent and no data goes to any developer server.
+
+DATA USAGE FORM
+Tick none of the data categories. Tick all three certifications.
