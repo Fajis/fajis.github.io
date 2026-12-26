@@ -5,15 +5,15 @@ WHAT YOU GET
 • Today's Goal: one focus task, tick it off or clear it
 • Weather for your city (Open-Meteo, no account needed)
 • Prayer times with a live countdown to the next prayer (Aladhan, several calculation methods)
-• Currency converter: 27 currencies (USD, EUR, GBP, AED, SAR, INR, PKR and more)
-• Gold price: Global spot in any supported currency, plus Kerala retail rates in INR (24K/22K/18K, per gram, pavan, tola, oz, kg)
-• Crypto: top 10 coins (BTC, ETH, BNB, SOL, XRP, TON, ADA, DOGE, AVAX, LTC)
-• Quick Links and a search bar with Google, DuckDuckGo, ChatGPT and YouTube
+• Currency converter for 27 major world currencies
+• Gold price: global spot in your currency, plus Kerala retail rates in INR, in your choice of unit and karat
+• Crypto prices for ten popular coins, one click to switch
+• Quick links and a search bar with your choice of search engine
 • Daily inspirational quotes
 
 BEAUTIFUL BACKGROUNDS
-• Daily high-resolution Wikimedia Commons photos: landscapes, mountains, lakes, forests, sunsets, beaches, waterfalls
-• Six animated scenes: Alpine Aurora, Desert Dusk, Midnight Ocean, Emerald Valley, Cosmic Nebula, Obsidian Minimal
+• Daily high-resolution Wikimedia Commons photos of nature and landscapes
+• Six hand-drawn animated scenes, from northern lights to a desert dusk
 • Choose your transition: soft wipe, circle, slide, blur or fade
 • Upload your own photo, favourite wallpapers, dim and blur controls
 
