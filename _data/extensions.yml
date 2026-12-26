@@ -39,6 +39,7 @@
   summary: Instant dark mode for any website with per-site toggles and brightness, contrast, and warmth sliders
   zip: /downloads/smart-dark-mode-extension.zip
   icon: /apps/darkmode-extension/icon.png
+  store: https://chromewebstore.google.com/detail/lumora-%E2%80%94-smart-dark-mode/omikjcljmbbebhhehllcpklllloefjgk
 
 - code: FOC
   name: Horizon — Daily New Tab
