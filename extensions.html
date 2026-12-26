@@ -18,6 +18,9 @@ permalink: /extensions/
                         <span class="index-desc">{{ ext.summary }}</span>
                         <span class="index-go" aria-hidden="true">↓</span>
                     </a>
+                    {%- if ext.store %}
+                    <a class="ext-store" href="{{ ext.store }}" target="_blank" rel="noopener">Also on the Chrome Web Store <span aria-hidden="true">↗</span></a>
+                    {%- endif %}
                 </li>
                 {%- endfor %}
             </ul>

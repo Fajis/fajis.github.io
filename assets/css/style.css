@@ -2124,6 +2124,29 @@ textarea.input {
 }
 
 /* Extensions page */
+.ext-store {
+    display: block;
+    padding: 0 16px 16px 88px;
+    border-bottom: 1px solid var(--line);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.index-list li:has(.ext-store) .ext-row {
+    border-bottom: 0;
+}
+
+.ext-store:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+    .ext-store {
+        padding-left: 16px;
+    }
+}
+
 .ext-icon {
     width: 24px;
     height: 24px;
