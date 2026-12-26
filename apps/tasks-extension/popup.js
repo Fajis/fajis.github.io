@@ -38,7 +38,7 @@ async function saveTasks(tasks) {
     await chrome.storage.local.set({ [STORAGE_KEY]: tasks });
     const pending = tasks.filter(t => !t.done).length;
     await chrome.action.setBadgeText({ text: pending > 0 ? String(pending) : '' });
-    await chrome.action.setBadgeBackgroundColor({ color: '#ffb000' });
+    await chrome.action.setBadgeBackgroundColor({ color: '#4ade80' });
     render(tasks);
 }
 

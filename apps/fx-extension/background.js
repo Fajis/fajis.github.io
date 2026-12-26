@@ -10,7 +10,7 @@ async function checkFxAndNotify() {
 
         await chrome.action.setBadgeText({ text: formatFxBadge(quote.rate) });
         const hit = settings.alertEnabled && settings.targetRate > 0 && quote.rate >= settings.targetRate;
-        await chrome.action.setBadgeBackgroundColor({ color: hit ? '#16a34a' : '#ffb000' });
+        await chrome.action.setBadgeBackgroundColor({ color: hit ? '#16a34a' : '#2dd4bf' });
 
         if (settings.alertEnabled && settings.targetRate > 0) {
             if (hit && !settings.alertTriggered) {

@@ -14,7 +14,7 @@ async function checkCryptoAndNotify() {
                 ? quote.price >= settings.targetPrice
                 : quote.price <= settings.targetPrice
         );
-        await chrome.action.setBadgeBackgroundColor({ color: hit ? '#16a34a' : '#ffb000' });
+        await chrome.action.setBadgeBackgroundColor({ color: hit ? '#16a34a' : '#9b82ff' });
 
         if (settings.alertEnabled && settings.targetPrice > 0) {
             if (hit && !settings.alertTriggered) {

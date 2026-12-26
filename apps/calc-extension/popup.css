@@ -4,7 +4,7 @@
     --fg: #ededed;
     --muted: #949494;
     --line: #242424;
-    --accent: #ffb000;
+    --accent: #78a2ff;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -118,7 +118,7 @@ input:focus { outline: none; border-color: var(--accent); }
 .result-card {
     margin-top: 14px;
     padding: 12px;
-    border: 1px solid rgba(255, 176, 0, 0.45);
+    border: 1px solid rgba(120, 162, 255, 0.45);
     border-radius: 4px;
     background: var(--bg-raised);
 }
@@ -170,7 +170,7 @@ input:focus { outline: none; border-color: var(--accent); }
 .footer a:hover { text-decoration: underline; }
 
 .tab { transition: border-color 0.15s, color 0.15s, background-color 0.15s; }
-.tab.is-active { background: rgba(255, 176, 0, 0.08); }
+.tab.is-active { background: rgba(120, 162, 255, 0.08); }
 
 .calc-empty {
     margin-top: 6px;
@@ -179,3 +179,27 @@ input:focus { outline: none; border-color: var(--accent); }
     animation: popupIn 0.18s ease-out;
 }
 .calc-empty[hidden] { display: none; }
+
+/* Brand: matches extension icon */
+
+.header {
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.header::before {
+    content: "";
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: url("icon.png") center / cover no-repeat;
+}
+
+.header > :last-child {
+    margin-left: auto;
+}
+
+.eyebrow {
+    color: var(--accent);
+}

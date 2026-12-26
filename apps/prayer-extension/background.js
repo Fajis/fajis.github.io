@@ -10,7 +10,7 @@ async function updatePrayerBadge(force = false) {
 
         await chrome.action.setBadgeText({ text: formatCountdownBadge(next.diffMinutes) });
         await chrome.action.setBadgeBackgroundColor({
-            color: next.diffMinutes <= 10 ? '#16a34a' : '#ffb000'
+            color: next.diffMinutes <= 10 ? '#16a34a' : '#ffcd5a'
         });
 
         if (settings.notifyEnabled && next.diffMinutes === 0) {

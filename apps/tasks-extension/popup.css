@@ -5,7 +5,7 @@
     --fg: #ededed;
     --muted: #949494;
     --line: #242424;
-    --accent: #ffb000;
+    --accent: #4ade80;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -93,7 +93,7 @@ h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
 
 .tab.is-active {
     border-color: var(--accent);
-    background: rgba(255, 176, 0, 0.08);
+    background: rgba(74, 222, 128, 0.08);
     color: var(--accent);
 }
 
@@ -111,12 +111,11 @@ h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
     background: var(--bg-raised);
     color: var(--fg);
     font-size: 13px;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    transition: border-color 0.15s;
 }
 .task-form input:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgba(255, 176, 0, 0.18);
 }
 
 .btn-add {
@@ -274,7 +273,7 @@ h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
 
 .task-edit:hover {
     color: var(--accent);
-    background: rgba(255, 176, 0, 0.12);
+    background: rgba(74, 222, 128, 0.12);
 }
 
 .task-edit-input {
@@ -292,8 +291,8 @@ h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
 }
 
 .task-del:hover {
-    color: #ef4444;
-    background: rgba(239, 68, 68, 0.12);
+    color: var(--accent);
+    background: rgba(74, 222, 128, 0.12);
 }
 
 .empty {
@@ -311,7 +310,7 @@ h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
 .empty-icon {
     color: var(--accent);
     opacity: 0.9;
-    filter: drop-shadow(0 0 8px rgba(255, 176, 0, 0.25));
+
     animation: softPulse 3s ease-in-out infinite;
 }
 
@@ -331,8 +330,8 @@ h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
 }
 
 @keyframes softPulse {
-    0%, 100% { opacity: 0.72; filter: drop-shadow(0 0 4px rgba(255, 176, 0, 0.15)); }
-    50% { opacity: 1; filter: drop-shadow(0 0 12px rgba(255, 176, 0, 0.35)); }
+    0%, 100% { opacity: 0.72; }
+    50% { opacity: 1; }
 }
 
 .footer {
@@ -348,3 +347,27 @@ h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
 }
 .footer a { color: var(--accent); text-decoration: none; }
 .footer a:hover { text-decoration: underline; }
+
+/* Brand: matches extension icon */
+
+.header {
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.header::before {
+    content: "";
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: url("icon.png") center / cover no-repeat;
+}
+
+.header > :last-child {
+    margin-left: auto;
+}
+
+.eyebrow {
+    color: var(--accent);
+}

@@ -4,8 +4,8 @@
     --fg: #ededed;
     --muted: #949494;
     --line: #242424;
-    --accent: #ffb000;
-    --ok: #22c55e;
+    --accent: #2dd4bf;
+    --ok: var(--accent);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -96,7 +96,7 @@ select:focus, input:focus { outline: none; border-color: var(--accent); }
 .rate-card {
     margin-top: 14px;
     padding: 12px;
-    border: 1px solid rgba(255, 176, 0, 0.45);
+    border: 1px solid rgba(45, 212, 191, 0.45);
     border-radius: 4px;
     background: var(--bg-raised);
 }
@@ -172,10 +172,10 @@ select:focus, input:focus { outline: none; border-color: var(--accent); }
     gap: 8px;
     margin-top: 10px;
     padding: 8px 10px;
-    border: 1px solid rgba(239, 68, 68, 0.4);
+    border: 1px solid rgba(45, 212, 191, 0.4);
     border-radius: 6px;
-    background: rgba(239, 68, 68, 0.08);
-    color: #fca5a5;
+    background: rgba(45, 212, 191, 0.08);
+    color: var(--accent);
     font-size: 11px;
     animation: popupIn 0.18s ease-out;
 }
@@ -183,13 +183,37 @@ select:focus, input:focus { outline: none; border-color: var(--accent); }
 .error-banner span { flex: 1; }
 .btn-retry {
     padding: 3px 8px;
-    border: 1px solid rgba(239, 68, 68, 0.5);
+    border: 1px solid rgba(45, 212, 191, 0.5);
     border-radius: 4px;
     background: transparent;
-    color: #fca5a5;
+    color: var(--accent);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 10px;
     cursor: pointer;
 }
-.btn-retry:hover { background: rgba(239, 68, 68, 0.18); }
+.btn-retry:hover { background: rgba(45, 212, 191, 0.18); }
 .footer a:hover { text-decoration: underline; }
+
+/* Brand: matches extension icon */
+
+.header {
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.header::before {
+    content: "";
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: url("icon.png") center / cover no-repeat;
+}
+
+.header > :last-child {
+    margin-left: auto;
+}
+
+.eyebrow {
+    color: var(--accent);
+}

@@ -4,7 +4,7 @@
     --fg: #ededed;
     --muted: #949494;
     --line: #242424;
-    --accent: #ffb000;
+    --accent: #ffcd5a;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -178,3 +178,50 @@ input:focus, select:focus { outline: none; border-color: var(--accent); }
 .footer a { color: var(--accent); text-decoration: none; white-space: nowrap; }
 .footer a:hover { text-decoration: underline; }
 .status-text { color: var(--muted); }
+
+/* Brand: matches extension icon */
+
+.header {
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.header::before {
+    content: "";
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: url("icon.png") center / cover no-repeat;
+}
+
+.header > :last-child {
+    margin-left: auto;
+}
+
+.eyebrow {
+    color: var(--accent);
+}
+
+.header::before {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+}
+
+.header {
+    gap: 8px;
+}
+
+.header-actions {
+    gap: 4px;
+}
+
+.header-actions .btn-ghost {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.eyebrow {
+    white-space: nowrap;
+}
