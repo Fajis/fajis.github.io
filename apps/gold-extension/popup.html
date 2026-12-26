@@ -10,21 +10,7 @@
         <header class="header">
             <div class="brand">
                 <div class="brand-mark" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                        <path d="M7 7h10l2.5 4.5h-15L7 7Z" fill="url(#goldTop)"/>
-                        <path d="M4.5 11.5h15L21 17H3l1.5-5.5Z" fill="url(#goldFront)"/>
-                        <rect x="8.5" y="8.6" width="7" height="1.5" rx="0.75" fill="#925400" opacity="0.75"/>
-                        <defs>
-                            <linearGradient id="goldTop" x1="7" y1="7" x2="17" y2="11.5" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#FFE694"/>
-                                <stop offset="1" stop-color="#FFC233"/>
-                            </linearGradient>
-                            <linearGradient id="goldFront" x1="3" y1="11.5" x2="21" y2="17" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#F59E0B"/>
-                                <stop offset="1" stop-color="#B45309"/>
-                            </linearGradient>
-                        </defs>
-                    </svg>
+                    <img src="icon.png" alt="" width="34" height="34">
                 </div>
                 <div>
                     <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span>XAU LIVE</span>
@@ -40,58 +26,48 @@
             </button>
         </header>
 
+        <div class="unit-tabs" id="unitTabs" role="group" aria-label="Unit">
+            <button type="button" data-unit="gram">Gram</button>
+            <button type="button" data-unit="pavan">Pavan</button>
+            <button type="button" data-unit="tola">Tola</button>
+            <button type="button" data-unit="oz">Oz</button>
+            <button type="button" data-unit="kg">Kg</button>
+        </div>
+
         <section class="controls">
             <label class="field">
                 <span>Country / Currency</span>
                 <select id="currencySelect"></select>
             </label>
-            <label class="field">
-                <span>Unit</span>
-                <select id="unitSelect">
-                    <option value="gram">Gram (1 g)</option>
-                    <option value="pavan">Pavan (8 g)</option>
-                    <option value="tola">Tola (11.66 g)</option>
-                    <option value="oz">Troy Oz (31.1 g)</option>
-                    <option value="kg">Kilogram (1 kg)</option>
-                </select>
-            </label>
+            <select id="unitSelect" hidden aria-hidden="true" tabindex="-1">
+                <option value="gram">Gram (1 g)</option>
+                <option value="pavan">Pavan (8 g)</option>
+                <option value="tola">Tola (11.66 g)</option>
+                <option value="oz">Troy Oz (31.1 g)</option>
+                <option value="kg">Kilogram (1 kg)</option>
+            </select>
         </section>
 
         <section class="karat-grid" id="karatGrid" aria-live="polite">
             <div class="karat-card is-primary" data-purity="24K">
-                <div class="karat-left">
-                    <div class="karat-meta">
-                        <span class="karat-badge">24K</span>
-                        <span class="karat-desc">Pure <span class="unit-tag">/ pavan</span></span>
-                        <span class="track-dot" title="Alert target karat" aria-hidden="true"></span>
-                    </div>
-                    <span class="sell-est" id="sellEstimate" hidden></span>
-                </div>
-                <strong class="purity-value">—</strong>
+                <span class="karat-badge">24K · Pure<span class="track-dot" title="Alert target karat" aria-hidden="true"></span></span>
+                <strong class="purity-value" data-fit="hero">—</strong>
+                <span class="purity-caption" id="heroCaption">per pavan</span>
+                <span class="sell-est" id="sellEstimate" hidden></span>
             </div>
-            <div class="karat-card" data-purity="22K">
-                <div class="karat-meta">
-                    <span class="karat-badge">22K</span>
-                    <span class="karat-desc"><span class="unit-tag">/ pavan</span></span>
-                    <span class="track-dot" title="Alert target karat" aria-hidden="true"></span>
+            <div class="karat-row">
+                <div class="karat-card" data-purity="22K">
+                    <span class="karat-badge">22K<span class="track-dot" title="Alert target karat" aria-hidden="true"></span></span>
+                    <strong class="purity-value">—</strong>
                 </div>
-                <strong class="purity-value">—</strong>
-            </div>
-            <div class="karat-card" data-purity="21K">
-                <div class="karat-meta">
-                    <span class="karat-badge">21K</span>
-                    <span class="karat-desc"><span class="unit-tag">/ pavan</span></span>
-                    <span class="track-dot" title="Alert target karat" aria-hidden="true"></span>
+                <div class="karat-card" data-purity="21K">
+                    <span class="karat-badge">21K<span class="track-dot" title="Alert target karat" aria-hidden="true"></span></span>
+                    <strong class="purity-value">—</strong>
                 </div>
-                <strong class="purity-value">—</strong>
-            </div>
-            <div class="karat-card" data-purity="18K">
-                <div class="karat-meta">
-                    <span class="karat-badge">18K</span>
-                    <span class="karat-desc"><span class="unit-tag">/ pavan</span></span>
-                    <span class="track-dot" title="Alert target karat" aria-hidden="true"></span>
+                <div class="karat-card" data-purity="18K">
+                    <span class="karat-badge">18K<span class="track-dot" title="Alert target karat" aria-hidden="true"></span></span>
+                    <strong class="purity-value">—</strong>
                 </div>
-                <strong class="purity-value">—</strong>
             </div>
         </section>
 

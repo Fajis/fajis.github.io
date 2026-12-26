@@ -27,6 +27,8 @@ const refreshBtn = document.getElementById('refreshBtn');
 const errorBanner = document.getElementById('errorBanner');
 const errorText = document.getElementById('errorText');
 const retryBtn = document.getElementById('retryBtn');
+const heroCaption = document.getElementById('heroCaption');
+const unitTabs = document.querySelectorAll('#unitTabs button');
 
 let currentQuote = null;
 let isFetching = false;
@@ -34,18 +36,19 @@ let checkDebounce = null;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function fitCardText(el) {
+    const sizes = el.dataset.fit === 'hero' ? ['22px', '19px', '16px'] : ['12px', '11px', '10px'];
     el.style.fontSize = '';
-    if (el.scrollWidth <= el.clientWidth) return;
-    el.style.fontSize = '12.5px';
-    if (el.scrollWidth <= el.clientWidth) return;
-    el.style.fontSize = '11px';
+    for (const size of sizes) {
+        if (el.scrollWidth <= el.clientWidth) return;
+        el.style.fontSize = size;
+    }
 }
 
 function animateNumber(el, target, formatFn, duration = 360) {
     if (!el || isNaN(target)) return;
     if (el._rafId) cancelAnimationFrame(el._rafId);
     const startVal = typeof el._numVal === 'number' ? el._numVal : target;
-    if (reduceMotion || startVal === target) {
+    if (true) {
         el._numVal = target;
         el.textContent = formatFn(target);
         fitCardText(el);
@@ -79,8 +82,11 @@ function populateCurrencies() {
 
 function updateUnitLabels() {
     const unitLabel = (GOLD_UNITS[unitSelect.value] || GOLD_UNITS.gram).label;
-    document.querySelectorAll('.unit-tag').forEach(el => {
-        el.textContent = `/ ${unitLabel}`;
+    heroCaption.textContent = `${currencySelect.value} per ${unitLabel}`;
+    unitTabs.forEach(btn => {
+        const active = btn.dataset.unit === unitSelect.value;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
     });
     targetUnitCurrency.textContent = currencySelect.value;
     holdingsUnitLabel.textContent = unitLabel;
@@ -97,7 +103,7 @@ function renderQuote(quote) {
     purities.forEach((p, idx) => {
         const value = computeGoldPrice(quote.spotUsd, quote.fxRate, unitSelect.value, p.label, 'XAU');
         if (valueEls[idx]) {
-            animateNumber(valueEls[idx], value, v => `${formatGoldValue(v)} ${quote.currency}`);
+            animateNumber(valueEls[idx], value, v => formatGoldValue(v));
         }
     });
 
@@ -249,6 +255,13 @@ async function init() {
         renderQuote(localData.lastQuote);
     }
 
+    unitTabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (unitSelect.value === btn.dataset.unit) return;
+            unitSelect.value = btn.dataset.unit;
+            unitSelect.dispatchEvent(new Event('change'));
+        });
+    });
     currencySelect.addEventListener('change', () => saveSettings(true));
     [unitSelect, alertPurity, alertDirection, alertEnabled].forEach(el => {
         el.addEventListener('change', () => {

@@ -44,7 +44,7 @@ async function checkGoldAndNotify() {
         await chrome.action.setBadgeText({ text: formatBadgeValue(trackedPrice) });
         const targetHit = settings.alertEnabled && isTargetHit(trackedPrice, settings.targetPrice, settings.alertDirection);
         await chrome.action.setBadgeBackgroundColor({
-            color: targetHit ? '#16a34a' : '#ffb000'
+            color: targetHit ? '#16a34a' : '#f7b928'
         });
 
         if (settings.alertEnabled && settings.targetPrice > 0) {
