@@ -3,21 +3,21 @@
   "currency": "INR",
   "region": "Kerala",
   "grams_per_pavan": 8,
-  "rate_date": "2026-12-29",
-  "updated_at": "2026-12-29T09:23:34+05:30",
+  "rate_date": "2026-12-30",
+  "updated_at": "2026-12-30T09:29:09+05:30",
   "source": "ponn.in",
   "rates": {
     "k24": {
-      "per_gram": 12720,
-      "per_pavan": 101760
+      "per_gram": 12535,
+      "per_pavan": 100280
     },
     "k22": {
-      "per_gram": 11655,
-      "per_pavan": 93240
+      "per_gram": 11485,
+      "per_pavan": 91880
     },
     "k18": {
-      "per_gram": 9540,
-      "per_pavan": 76320
+      "per_gram": 9400,
+      "per_pavan": 75200
     }
   },
   "history": [
@@ -433,6 +433,13 @@
       "k22_gram": 11655,
       "k22_pavan": 93240,
       "k18_gram": 9540
+    },
+    {
+      "date": "2026-12-30",
+      "k24_gram": 12535,
+      "k22_gram": 11485,
+      "k22_pavan": 91880,
+      "k18_gram": 9400
     }
   ]
 }
